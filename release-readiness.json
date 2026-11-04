@@ -14,11 +14,12 @@
       "PDF page navigation and scaling retained from unchanged verified reader",
       "no downloadable chapter links"
     ],
-    "limits": "Responsive browser testing, not physical phone testing."
+    "limits": "Responsive browser testing, not physical phone testing.",
+    "semester_correction": "Teacher confirmed 2027 first half. Historical 2026 syllabus/calendar remain reference documents; no slide publication. Text-only term correction, existing layout and reader checks retained."
   },
   "sha256": {
     "dist/.nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "dist/index.html": "8535dd716717e253d67c658e56075335dc935d40e1f8b6441fea149213cfa887",
+    "dist/index.html": "25358bcdebbd0c6dffccc71ae5cc918fc62d4d7192f7027150a3ddb33ca12560",
     "dist/materials.json": "f60e484bcf94aa551e6f70f7e047d74b73a23826516709e27d9354b962e573b4",
     "dist/reader.css": "6d5e49f98f83403bf26cadf53541f97567dde09544b3e0e0dc69b028fe7d1354",
     "dist/reader.html": "e58715646965664f5ea200465ae08be28e207d2f85952c37347fba091623afe2",
@@ -28,7 +29,7 @@
     "dist/site.css": "9d59583f2721bac46b51ba52f9caee384905ac66ce8ecddee69bf938296fd4cc",
     "dist/site.js": "79e376f3a103d44531a3cac76aae73749288c83eea2e72c87c04c08457e7e69e",
     "dist/sitemap.xml": "93f97045bdc2ecf02a2e38383049c2f9e77af3d3cf27accff3ce60ea9b288a75",
-    "index.template.html": "307a39287d2a4a1095646d9ad0183c2c7282da9e527618b74b1f5b57f17eb90a",
+    "index.template.html": "d7b10461f476cca837a6f53e93d58a2127f462a332d01d70339672bbbd0a40fa",
     "materials.json": "68301e275b8ee2918f05bda545d59fd8a3c65565bbe0c4a8e916d409a8eaf9b4",
     "reader.css": "6d5e49f98f83403bf26cadf53541f97567dde09544b3e0e0dc69b028fe7d1354",
     "reader.html": "e58715646965664f5ea200465ae08be28e207d2f85952c37347fba091623afe2",
