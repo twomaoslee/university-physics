@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-04",
+  "website_visuals": "passed",
+  "reader_operation": "passed",
+  "review_scope": {
+    "publication": "Website scaffold and two teaching documents only; all nine chapters awaiting HTML. No slide PDF, PPTX, slide assets, exercise resources, or slide full-text index.",
+    "content": "Overview, summaries, hours, grading and textbook checked against supplied material. Syllabus/calendar PDFs unchanged.",
+    "desktop": "Homepage, pending chapter labels, curriculum, overview and teaching-document entries.",
+    "mobile": "Chapter keyword filtering and pending states, responsive layout, syllabus reading and document drawer.",
+    "operation": [
+      "unit filtering",
+      "chapter description search",
+      "PDF reading of teaching documents",
+      "PDF page navigation and scaling retained from unchanged verified reader",
+      "no downloadable chapter links"
+    ],
+    "limits": "Responsive browser testing, not physical phone testing."
+  },
+  "sha256": {
+    "dist/.nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dist/index.html": "8535dd716717e253d67c658e56075335dc935d40e1f8b6441fea149213cfa887",
+    "dist/materials.json": "f60e484bcf94aa551e6f70f7e047d74b73a23826516709e27d9354b962e573b4",
+    "dist/reader.css": "6d5e49f98f83403bf26cadf53541f97567dde09544b3e0e0dc69b028fe7d1354",
+    "dist/reader.html": "e58715646965664f5ea200465ae08be28e207d2f85952c37347fba091623afe2",
+    "dist/reader.js": "81ac72ec8408d28f6209db97e6eef50be3aa308a4fda8747a588cf9ba495228e",
+    "dist/robots.txt": "65feae16653e83407ad60467af117b777d4e4382ff6ed644fa0597b16bbcd82c",
+    "dist/search-index.json": "f768aa69f26b66ed028cd47b07c48fd347e166a59128d6aec769ef63e1431eb1",
+    "dist/site.css": "9d59583f2721bac46b51ba52f9caee384905ac66ce8ecddee69bf938296fd4cc",
+    "dist/site.js": "79e376f3a103d44531a3cac76aae73749288c83eea2e72c87c04c08457e7e69e",
+    "dist/sitemap.xml": "93f97045bdc2ecf02a2e38383049c2f9e77af3d3cf27accff3ce60ea9b288a75",
+    "index.template.html": "307a39287d2a4a1095646d9ad0183c2c7282da9e527618b74b1f5b57f17eb90a",
+    "materials.json": "68301e275b8ee2918f05bda545d59fd8a3c65565bbe0c4a8e916d409a8eaf9b4",
+    "reader.css": "6d5e49f98f83403bf26cadf53541f97567dde09544b3e0e0dc69b028fe7d1354",
+    "reader.html": "e58715646965664f5ea200465ae08be28e207d2f85952c37347fba091623afe2",
+    "reader.js": "81ac72ec8408d28f6209db97e6eef50be3aa308a4fda8747a588cf9ba495228e",
+    "scripts/build.py": "2ba77eceda10869ace42ce280efd2ecbdc2863167b2cbe4e3acba30ad4f3e59f",
+    "site.css": "9d59583f2721bac46b51ba52f9caee384905ac66ce8ecddee69bf938296fd4cc",
+    "site.js": "79e376f3a103d44531a3cac76aae73749288c83eea2e72c87c04c08457e7e69e"
+  }
+}

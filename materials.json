@@ -1,0 +1,108 @@
+[
+  {
+    "id": "chapter00",
+    "number": 0,
+    "title": "绪论",
+    "unit": "力学",
+    "description": "物理学的形成与发展、物理与技术、课程内容与学习方法。通过物理学故事认识模型、实验与理论的作用，练习以研究者的心态提出问题。",
+    "topics": "物理学的发展 科学方法 模型 实验 理论",
+    "kind": "chapter",
+    "status": "awaiting_html"
+  },
+  {
+    "id": "chapter01",
+    "number": 1,
+    "title": "质点运动学",
+    "unit": "力学",
+    "description": "从参考系和运动方程出发描述质点运动，联系位移、速度与加速度。运用微积分、运动叠加与圆周运动的角量描述，处理曲线运动和相对运动。",
+    "topics": "运动的描述 运动叠加原理 圆周运动 相对运动",
+    "kind": "chapter",
+    "status": "awaiting_html"
+  },
+  {
+    "id": "chapter02",
+    "number": 2,
+    "title": "质点动力学",
+    "unit": "力学",
+    "description": "分析力与运动变化的关系，学习牛顿运动定律、动能定理、动量定理和角动量定理。根据系统与约束选择守恒定律，求解碰撞及其他力学问题。",
+    "topics": "牛顿运动定律 动能定理 机械能守恒 动量定理 动量守恒 角动量定理",
+    "kind": "chapter",
+    "status": "awaiting_html"
+  },
+  {
+    "id": "chapter03",
+    "number": 3,
+    "title": "刚体力学",
+    "unit": "力学",
+    "description": "把质点运动拓展到有大小和形状的物体，研究刚体定轴转动与进动。引入转动惯量、力矩和转动动能，使用转动定律与角动量守恒分析转动。",
+    "topics": "刚体运动学 转动定律 转动动能 角动量定理 刚体的进动",
+    "kind": "chapter",
+    "status": "awaiting_html"
+  },
+  {
+    "id": "chapter05",
+    "number": 5,
+    "title": "机械振动",
+    "unit": "振动、波与光",
+    "description": "研究简谐振动的运动、能量与合成，并讨论阻尼振动、受迫振动和共振。利用旋转矢量与相位描述振动，为波的传播和叠加建立基础。",
+    "topics": "简谐振动 旋转矢量 振动的能量 振动的合成 拍 阻尼 受迫振动 共振",
+    "kind": "chapter",
+    "status": "awaiting_html"
+  },
+  {
+    "id": "chapter06",
+    "number": 6,
+    "title": "机械波",
+    "unit": "振动、波与光",
+    "description": "从局部振动理解波的传播，建立平面简谐波函数。用叠加原理分析干涉与驻波，结合惠更斯原理和多普勒效应理解波的传播现象。",
+    "topics": "波函数 波的能量 惠更斯原理 衍射 反射 折射 波的干涉 驻波 多普勒效应",
+    "kind": "chapter",
+    "status": "awaiting_html"
+  },
+  {
+    "id": "chapter08",
+    "number": 8,
+    "title": "波动光学",
+    "unit": "振动、波与光",
+    "description": "以光程与相干条件分析双缝、薄膜等干涉现象，研究单缝、光栅和晶体中的衍射。引入偏振、马吕斯定律与布儒斯特定律，理解光的波动性质及其测量。",
+    "topics": "光的相干性 分波阵面干涉 分振幅干涉 杨氏双缝 牛顿环 迈克尔逊 单缝衍射 光栅 X射线 偏振",
+    "kind": "chapter",
+    "status": "awaiting_html"
+  },
+  {
+    "id": "chapter09",
+    "number": 9,
+    "title": "统计物理基础",
+    "unit": "热学",
+    "description": "从大量分子的微观运动解释气体的压强、温度和内能。引入统计分布、能量均分、麦克斯韦速率分布与玻尔兹曼分布，理解宏观规律和输运过程的微观来源。",
+    "topics": "统计物理 理想气体 压强 温度 内能 自由度 能量均分 麦克斯韦速率分布 玻尔兹曼分布 输运 平均自由程",
+    "kind": "chapter",
+    "status": "awaiting_html"
+  },
+  {
+    "id": "chapter10",
+    "number": 10,
+    "title": "热力学基础",
+    "unit": "热学",
+    "description": "用内能、功和热量描述系统的能量交换，分析理想气体的基本过程与循环。结合热力学第二定律、熵和统计意义，理解过程方向及热机效率的限制。",
+    "topics": "热力学第一定律 等容 等压 等温 绝热 循环 卡诺循环 热机 制冷 热力学第二定律 熵增加原理",
+    "kind": "chapter",
+    "status": "awaiting_html"
+  },
+  {
+    "id": "syllabus",
+    "title": "教学大纲",
+    "source": "2026年大学物理B（一）一般类教学大纲.pdf",
+    "file": "pdf/syllabus.pdf",
+    "description": "2026 年一般类课程大纲：课程目标、教学要求、学时安排与考核方式。",
+    "kind": "document"
+  },
+  {
+    "id": "calendar",
+    "title": "教学日历",
+    "source": "2026中南大学大学物理（一）教学日历.pdf",
+    "file": "pdf/calendar.pdf",
+    "description": "原文件同时收录一般类（64 学时）和信息类（56 学时）的教学安排。",
+    "kind": "document"
+  }
+]
