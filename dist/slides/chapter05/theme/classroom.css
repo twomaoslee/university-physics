@@ -1,0 +1,11 @@
+/* Keep the original question and answer on the slide; the network UI has its own column. */
+.reveal .classroom-slot{display:none}
+.reveal .qo-classroom-inline:focus{outline:none}
+.reveal .qo-classroom-inline .question{display:grid;grid-template-columns:minmax(0,1fr) 222px;gap:10px 22px;align-items:start}
+.reveal .qo-classroom-inline .question .stem{grid-column:1/-1}
+.reveal .qo-classroom-inline .question .reference,.reveal .qo-classroom-inline .question .mc-options{grid-column:1}
+.reveal .qo-classroom-inline .mc-options{column-gap:12px}
+.reveal .qo-classroom-inline button.mc-option{padding-inline:12px}
+.reveal .qo-classroom-inline .classroom-slot{display:block;grid-column:2;grid-row:2/span 2;border-left:1px solid #c7d4df;padding-left:16px;min-width:0}
+.reveal .qo-classroom-inline .classroom-slot iframe{display:block;border:0;width:100%;max-width:100%;max-height:none;height:360px;margin:0;background:transparent}
+@media print{.reveal .qo-classroom-inline .question{display:flex}.reveal .qo-classroom-inline .classroom-slot{display:none!important}}

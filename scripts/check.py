@@ -1,15 +1,39 @@
 #!/usr/bin/env python3
-"""Verify published allowlist, exact PDF bytes, metadata, and local entry points."""
+"""Verify the published materials, assets, and student entry points."""
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit,unquote,parse_qs
 import hashlib,json,re
+from slides import PRIVATE_REFERENCE, SPEAKER_NOTES, digest, references, relative_target
 SITE=Path(__file__).resolve().parents[1];DIST=SITE/'dist'
 source=json.loads((SITE/'materials.json').read_text());public=json.loads((DIST/'materials.json').read_text());byid={m['id']:m for m in public}
 documents=[m for m in public if m['kind']=='document']
 assert {m['id'] for m in documents}=={'syllabus','calendar'}
 chapters=[m for m in public if m['kind']=='chapter']
-assert len(chapters)==9 and all(m['status']=='awaiting_html' and 'file' not in m and 'source' not in m for m in chapters)
+assert [m['number'] for m in chapters]==[0,1,2,3,5,6,8,9,10]
+assert len({m['file'] for m in chapters})==len(chapters)
+state=json.loads((SITE/'material-state.json').read_text())['sha256']
+home=(DIST/'index.html').read_text()
+for m in chapters:
+    number=f'{m["number"]:02d}'
+    assert m['status']=='published' and m['video_status']=='pending' and 'source' not in m
+    assert m['file']==f'slides/chapter{number}/lecture{number}.html'
+    path=DIST/m['file']
+    assert digest(path)==m['sha256']==state[m['file']]
+    chapter=path.parent.resolve()
+    for published in chapter.rglob('*'):
+        if published.suffix.lower() not in {'.html','.svg','.css'}:continue
+        text=published.read_text()
+        if published.suffix.lower()=='.html':
+            assert not PRIVATE_REFERENCE.search(text) and not SPEAKER_NOTES.search(text),published
+        for link in references(published,text):
+            relative_target(published,link,chapter)
+    card=re.search(r'<article class="lecture" id="'+m['id']+r'".*?</article>',home).group()
+    assert f'href="{m["file"]}"' in card and '科普视频 · 待发布' in card,m['id']
+assert 'HTML 课件待发布' not in home
+assert {path.name for path in (DIST/'slides').iterdir()}=={f'chapter{m["number"]:02d}' for m in chapters}
+assert not (DIST/'videos').exists() and not any('科普' in path.name for path in DIST.rglob('*'))
+
 assert len(public)==len(source)==len(byid)
 assert set((DIST/'pdf').glob('*.pdf'))=={DIST/m['file'] for m in documents}
 for m in (m for m in source if m['kind']=='document'):
@@ -17,7 +41,7 @@ for m in (m for m in source if m['kind']=='document'):
  assert hashlib.sha256(data).hexdigest()==p['sha256']
  original=SITE.parent/m['source']
  if original.is_file():assert data==original.read_bytes(),m['id']
- expected=json.loads((SITE/'material-state.json').read_text())['sha256'][m['file']]
+ expected=state[m['file']]
  assert p['sha256']==expected,m['id']
  assert p['pages']>0
 class Links(HTMLParser):
@@ -53,11 +77,11 @@ assert not list(DIST.rglob('chapter*.pdf'))
 for path in DIST.rglob('*'):
  if path.is_file():
   assert path.stat().st_size<95*1024*1024,path
-  assert path.suffix.lower() not in ('.pptx','.zip','.py','.docx'),path
+  assert path.suffix.lower() not in ('.pptx','.ppt','.zip','.py','.docx','.md','.qmd'),path
 acceptance_path=SITE/'release-readiness.json'
 if acceptance_path.exists():
  acceptance=json.loads(acceptance_path.read_text())
  assert acceptance['website_visuals']=='passed' and acceptance['reader_operation']=='passed'
  for relative,digest in acceptance['sha256'].items():
   assert hashlib.sha256((SITE/relative).read_bytes()).hexdigest()==digest,relative
-print(f'PASS: {len(documents)} exact-source teaching PDFs; 9 pending HTML chapters; no slide PDFs, {len(index)} searchable pages, valid static links and reader IDs; local PDF.js assets present.')
+print(f'PASS: {len(documents)} exact-source teaching PDFs; 9 HTML chapters with pending science-video entries; no slide PDFs, {len(index)} searchable pages, valid static links and reader IDs; local PDF.js assets present.')

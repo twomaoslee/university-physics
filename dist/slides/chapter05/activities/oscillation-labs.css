@@ -1,0 +1,51 @@
+.reveal .osc-lab {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  width: 100%; height: 534px; gap: 10px;
+  color: #243e4c; text-align: left;
+  font: 22px/1.32 "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.reveal .osc-lab * { box-sizing: border-box; }
+.reveal .osc-lab .osc-task {
+  margin: 0; padding: 9px 15px; color: #1c3d51; background: #eef5fa;
+  border-left: 4px solid #1674a4; font-size: 25px; line-height: 1.35;
+}
+.reveal .osc-lab .osc-panels { display: grid; grid-template-columns: 1fr 1.05fr; gap: 18px; min-height: 0; }
+.reveal .osc-lab .osc-panel {
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-width: 0; min-height: 0;
+  border: 1px solid #c6d8e4; border-top: 3px solid #1775a7; background: #fafcfd; padding: 10px 13px;
+}
+.reveal .osc-lab .osc-panel h3 {
+  margin: 0; font: inherit; font-size: 26px; font-weight: 650; color: #125d88;
+  letter-spacing: 0; text-transform: none;
+}
+.reveal .osc-lab .osc-panel svg { display: block; width: 100%; height: 100%; max-width: none; max-height: none; }
+.reveal .osc-lab .osc-read { font-size: 21px; color: #274955; min-height: 30px; font-variant-numeric: tabular-nums; }
+.reveal .osc-lab .osc-controls, .reveal .osc-lab .osc-clock {
+  display: flex; gap: 10px; align-items: center; flex-wrap: nowrap; min-height: 44px;
+}
+.reveal .osc-lab .osc-clock { border-top: 1px solid #bbced9; padding-top: 5px; }
+.reveal .osc-lab button, .reveal .osc-lab select {
+  margin: 0; padding: 5px 11px; border: 1px solid #88aabe; border-radius: 4px;
+  background: #fff; color: #185f85; font: inherit; line-height: 1.3; cursor: pointer;
+}
+.reveal .osc-lab button[aria-pressed="true"] { background: #176a99; border-color: #176a99; color: #fff; }
+.reveal .osc-lab label { display: inline-flex; gap: 8px; align-items: center; white-space: nowrap; }
+.reveal .osc-lab input { accent-color: #1677a8; }
+.reveal .osc-lab input[type="range"] { flex: 1; min-width: 60px; }
+.reveal .osc-lab input[type="checkbox"] { width: 19px; height: 19px; }
+.reveal .osc-lab output { color: #145b81; font-variant-numeric: tabular-nums; }
+.reveal .osc-lab .osc-clock output { min-width: 64px; }
+.reveal .osc-lab :is(button,input,select):focus-visible { outline: 3px solid #1979a7; outline-offset: 2px; }
+.reveal .osc-lab .osc-legend { display: inline-flex; gap: 20px; align-items: center; padding-left: 3px; }
+.reveal .osc-lab .osc-legend span { white-space: nowrap; }
+.reveal .osc-lab .osc-legend i { display: inline-block; width: 27px; vertical-align: middle; margin-right: 6px; border-top: 3px solid; }
+
+.reveal [data-oscillation="energy"] .osc-panel:first-child svg text {font-size:23px}
+.reveal [data-oscillation="energy"] .osc-panel:nth-child(2) svg text {font-size:21px}
+.reveal [data-oscillation="energy"] .osc-read { min-height: 59px; }
+.reveal .osc-lab .osc-record {
+  display: grid; grid-template-columns: auto 1.28fr 1fr 1fr; align-items: baseline;
+  gap: 10px; font-size: 20px; border-top: 1px solid #d4e0e6; padding: 1px 0;
+}
+.reveal .osc-lab .osc-record b { color: #145e82; }

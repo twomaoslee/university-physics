@@ -1,0 +1,41 @@
+[data-turntable] { box-sizing:border-box; width:100%; display:grid; gap:14px; color:#203e55; font: 23px/1.35 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; text-align:left; container-type:inline-size; }
+[data-turntable] *, [data-turntable] *::before, [data-turntable] *::after { box-sizing:border-box; }
+[data-turntable] .model-prompt { margin:0; padding:9px 14px; background:#edf5fa; border-left:4px solid #0070b9; font:inherit; }
+[data-turntable] .model-main { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:20px; align-items:center; }
+[data-turntable] svg { width:100%; height:auto; display:block; max-height:340px; font:20px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; fill:#203e55; background:#f7fafc; border:1px solid #d7e4ed; }
+[data-turntable] .model-values { margin:0; display:grid; gap:0; align-content:center; line-height:1.3; }
+[data-turntable] .model-values>div { display:flex; align-items:baseline; justify-content:space-between; gap:7px; border-bottom:1px solid #d7e4ed; padding:12px 2px; }
+[data-turntable] .model-values dt, [data-turntable] .model-values dd { margin:0; font:inherit; }
+[data-turntable] .model-values dd { color:#005f9d; font-weight:650; font-variant-numeric:tabular-nums; white-space:nowrap; }
+[data-turntable] .model-controls { display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px; border-top:1px solid #ccdde8; padding:12px 0 0; }
+[data-turntable] .model-controls label { display:inline-flex; align-items:center; gap:9px; font:inherit; }
+[data-turntable] .model-controls input { width:132px; margin:0; accent-color:#0070b9; }
+[data-turntable] .model-controls output { min-width:3.2em; color:#005f9d; font:inherit; font-variant-numeric:tabular-nums; }
+[data-turntable] button { min-height:41px; padding:5px 15px; background:#fff; border:1px solid #88abc3; border-radius:4px; color:#005f9d; font:inherit; cursor:pointer; }
+[data-turntable] button:hover:not(.model-primary):not([aria-pressed="true"]) { background:#e4f2fa; }
+[data-turntable] button[aria-pressed="true"], [data-turntable] .model-primary { background:#006aa9; border-color:#006aa9; color:white; }
+[data-turntable] .model-note { margin:0; min-height:1.35em; color:#425d71; font:0.9em/1.35 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; }
+[data-turntable] :is(button,input):focus-visible { outline:2px solid #155b8a; outline-offset:2px; }
+@container (max-width:650px) { [data-turntable] .model-main { grid-template-columns:1fr; gap:4px; } [data-turntable] .model-values>div { padding:2px; } }
+@media print { [data-turntable] .model-controls { display:none; } }
+
+.reveal #l03-turntable-energy .s-body { gap:12px; }
+.reveal #l03-turntable-energy .s-body :is(td,th) { padding:12px 8px; font-size:25px; }
+[data-turntable] .model-main { grid-template-columns:minmax(0,1.02fr) minmax(0,1fr); }
+[data-turntable] .model-main table { width:100%; border-collapse:collapse; font:inherit; }
+[data-turntable] .model-main :is(td,th) { padding:9px 5px; text-align:right; font:inherit; white-space:nowrap; border-bottom:1px solid #ccdde8; }
+[data-turntable] .model-main :is(td,th):first-child { text-align:left; }
+[data-turntable] .model-main th { color:#005f9d; font-weight:650; }
+[data-turntable] .model-main thead th { background:#e7f1f8; color:#16486a; }
+[data-turntable] .model-main {grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);align-items:stretch;gap:18px}
+[data-turntable] .model-main svg {height:100%;min-height:290px;max-height:336px}
+[data-turntable] .group-title {fill:#125b84;font-size:23px;font-weight:650}
+[data-turntable] .model-main table {font-size:22px;align-self:center}
+[data-turntable] .model-controls {gap:12px}
+[data-turntable] button:disabled {color:#486475;border-color:#b9cbd5;background:#eff4f6;cursor:default}
+.reveal #l03-turntable-energy .s-body :is(td,th) {padding:6px 8px}
+.reveal #l03-gyro-precession-lab .s-body {gap:15px;padding:0;}
+.reveal #l03-gyro-precession-lab .s-body>p:first-child {font-size:28px;}
+.reveal #l03-gyro-precession-lab .gyro-angle-figure {width:100%;height:auto;}
+.reveal #l03-gyro-precession-lab .gyro-model {font-size:25px;color:#405a6c;}
+.reveal #l03-gyro-precession-lab .result {padding:10px 17px;font-size:27px;}

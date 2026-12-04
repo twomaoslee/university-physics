@@ -8,7 +8,8 @@
 
 蓝白课程首页、章节介绍与筛选、课程安排、教材与考核信息、教学大纲与教学日历。
 
-教师明确要求暂不上传本地课件，后续制作 HTML 课件。当前九个章节均显示“HTML 课件待发布”，没有课件 PDF、PPTX、课件素材或课件正文搜索数据；练习和复习文件也留在本地。
+绪论及八个章节提供在线 HTML 课件，含原有课堂互动与内嵌演示。各章科普视频入口标示待发布。
+课件 PDF、PPTX、课件正文搜索数据、练习及复习文件留在本地。
 
 ## 维护
 
@@ -17,7 +18,7 @@ python3 scripts/build.py
 python3 scripts/check.py
 ```
 
-materials.json 是内容与发布范围的唯一清单。chapter 只包含章节介绍、关键词与待发布状态；document 当前仅有大纲和日历，source 路径相对上一级课程目录。将来发布 HTML 课件时，应按教师确认的范围扩展清单与资源打包，不得重新挂出旧课件 PDF。
+materials.json 是内容与发布范围的唯一清单。chapter 指向相邻 Quarto 课件目录里的已渲染 HTML，并记录科普视频状态。构建从已授权的 HTML 追踪其引用的公开资源，去除教师备注并保留课堂演示。document 仅有大纲和日历，source 路径相对上一级课程目录。
 
 首页在 index.template.html 与 site.css；章节搜索只筛选介绍和关键词。reader.* 使用本地 PDF.js 5.4.449 显示两份教学文件，支持手机、跳页、缩放和当前文件搜索；保留 Mozilla、字体与 CMap/WASM 的许可证，不依赖外部 CDN。
 

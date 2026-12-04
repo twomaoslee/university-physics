@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 355" role="img" aria-labelledby="t d">
+<title id="t">超声速声源的波面切线与马赫角</title><desc id="d">源从 O 匀速移动到 S。波面圆以 O 为圆心，半径 OQ 垂直于从 S 作出的切线 SQ。角 QSO 为马赫角。</desc>
+<style>text{font:20px sans-serif;fill:#29495e}.name{font:bold 22px sans-serif}.axis{stroke:#9bb4c3;stroke-dasharray:5 5}.wave{stroke:#17729e}.tangent{stroke:#177769}</style>
+<rect x="1" y="1" width="538" height="353" rx="6" fill="#f7fbfd" stroke="#d0dee7"/>
+<g fill="none" stroke-width="3">
+<path class="axis" d="M20 177H510"/>
+<circle class="wave" cx="160" cy="177" r="100"/>
+<circle cx="263" cy="177" r="62.55" stroke="#93bbcd"/>
+<circle cx="366" cy="177" r="25.09" stroke="#93bbcd"/>
+<path class="tangent" d="M196.36 83.85L435 177 196.36 270.15"/>
+<path d="M160 177L196.36 83.85" class="wave"/>
+<path d="M160 177H435" stroke="#a45727"/>
+<path d="M192.72 93.16l9.32 3.64 3.63-9.32" stroke="#637f8d" stroke-width="2"/>
+<path d="M378 177 A57 57 0 0 1 381.9 156.27" stroke="#a45727" stroke-width="2"/>
+</g>
+<g fill="#195b83"><circle cx="160" cy="177" r="5"/><circle cx="196.36" cy="83.85" r="5"/></g><circle fill="#a45727" cx="435" cy="177" r="6"/>
+<text class="name" x="143" y="205">O</text><text class="name" x="185" y="68">Q</text><text class="name" x="442" y="198">S</text>
+<text x="354" y="165">μ</text><text x="125" y="119">u Δt</text><text x="267" y="207">vₛ Δt</text><text x="270" y="325" text-anchor="middle">蓝圆为先前发出的波面截线，绿线为包络的截线</text>
+</svg>

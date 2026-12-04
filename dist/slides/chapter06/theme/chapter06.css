@@ -1,0 +1,109 @@
+/* Chapter layout presets; course typography is inherited without font-size overrides. */
+.reveal .lecture-slide .guide-steps{grid-template-columns:1fr 1fr;gap:20px 32px}
+.reveal .lecture-slide .guide-steps>li{grid-template-columns:42px minmax(0,1fr);gap:14px}
+.reveal .lecture-slide .section-index-layout{grid-template-columns:190px minmax(0,1fr);gap:50px}
+.reveal .lecture-slide .section-index-list{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.reveal .lecture-slide a.section-entry{padding:12px 18px;gap:12px}
+.reveal .s-nav{gap:18px}
+.reveal .s-body .columns{align-items:start}
+.reveal .s-body .column{gap:18px}
+.reveal .s-body .column img{width:100%;height:340px;object-fit:contain}
+.reveal .s-body .column:has(>p>img){justify-content:flex-start}
+.reveal .s-body img.wide-figure{width:100%;height:380px;object-fit:contain}
+.reveal .s-body img.full-figure{width:100%;height:510px;object-fit:contain}
+.reveal .s-body img.short-figure{width:100%;height:240px;object-fit:contain}
+.reveal .s-body .picture-pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.reveal .s-body .picture-pair img{height:360px;width:100%;object-fit:contain}
+.reveal .s-body .equation{flex-shrink:0}
+.reveal .katex{font-size:1em}.reveal .katex-display{margin:0}
+.reveal .media-slide .s-body{justify-content:flex-start}
+.reveal .course-video{width:100%;height:430px;object-fit:contain;background:#f2f4f6}
+.reveal .video-pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.reveal .video-pair .course-video{height:365px}
+.reveal .media-action{font:inherit;background:white;border:2px solid #0070c0;color:#0070c0;padding:8px 18px;cursor:pointer}
+.reveal .long-equations .s-body{gap:12px}
+.reveal .question-box{background:#e9edf1;padding:20px 24px;line-height:1.4}
+.reveal .formula-pair{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.reveal .formula-pair>div{background:#f2f4f6;padding:20px 24px}
+.reveal .closing-slide .source-closing{width:1280px;height:720px;object-fit:contain;background:#ededed;max-width:none;max-height:none}
+.reveal .s-body .column img.half-figure{height:190px}
+.reveal .s-body .three-columns{grid-template-columns:repeat(3,minmax(0,1fr))}
+.reveal .compact-figures .s-body .column img{height:240px}
+.reveal .media-slide .course-video{height:390px}
+.reveal .media-slide .video-pair .course-video{height:340px}
+.reveal .sound-table .s-body :is(td,th){padding:5px 16px}
+.reveal .s-body .column img.half-figure{height:190px}
+.reveal .s-body .column img.tiny-figure{height:150px}
+.reveal .s-body img.diagram-strip{height:155px;width:100%;object-fit:contain}
+/* Short derivations retain their natural spacing and share the usable canvas. */
+
+.reveal .compact-relationships .s-body .column{gap:8px}
+.reveal .compact-relationships .equation{margin:6px 0}
+.reveal .compact-relationships .s-body .column img{height:280px}
+.reveal .compact-visual .s-body img.short-figure{height:190px}
+.reveal .shock-slide .video-pair .course-video{height:260px}
+.reveal .human-demo{display:flex;align-items:center}
+.reveal .human-demo img{height:340px;width:100%;object-fit:contain}
+/* Seven guide entries retain 30px type and two lines of qualitative findings. */
+.reveal .lecture-slide.guide-slide .guide-steps{row-gap:8px}
+.reveal .lecture-slide.guide-slide .guide-steps h3{margin-bottom:4px}
+.reveal .lecture-slide.guide-slide .guide-steps p{line-height:1.3}
+.reveal .context-media .course-video{height:330px}
+
+/* Content-linked comparisons use the existing type sizes and natural block heights. */
+.reveal .slice-comparison .s-body .column img{height:200px}
+.reveal .energy-comparison .s-body .column img{height:230px}
+.reveal .applications .s-body .column img{height:220px}
+.reveal .applications .s-body ul{columns:1}
+
+.reveal .s-body .column img.short-figure{height:240px}
+.reveal .slice-comparison .s-body .column img{height:200px}
+.reveal .frequency-applications .application-pictures img{height:160px}
+
+.reveal :is(.coordinate-answer,.muffler-answer) .s-body .column img.short-figure{height:180px}
+
+.reveal .wall-context .s-body img.short-figure{height:200px}
+
+/* Conceptual closure and labelled comparisons share content, never stretch empty containers. */
+.reveal .opening-closure .s-body .column img{height:250px}
+.reveal .applications .s-body .column img{height:160px}
+
+.reveal .local-amplitudes .s-body .column img{height:240px}
+.reveal .interference-extrema .s-body .column img.short-figure{height:200px}
+.reveal .boundary-comparison .s-body .column img.short-figure{height:190px}
+
+/* 2026-11-25: role-matched rows and source-linked figure layouts; fixed course type. */
+.reveal .wave-types .s-body .column img{height:160px}
+.reveal .wave-model .s-body .column img{height:220px}
+.reveal .quantity-comparison .s-body .quantity-card{display:grid;grid-template-rows:41px 72px 216px auto;gap:12px}
+.reveal .quantity-comparison .quantity-card>h3{margin:0}
+.reveal .quantity-comparison .quantity-card>.equation{margin:0;align-self:center}
+.reveal .quantity-comparison .quantity-explanation p+p{margin-top:12px}
+.reveal .slice-comparison .s-body .slice-card{display:grid;grid-template-rows:41px 78px 180px 62px 106px;gap:10px}
+.reveal .slice-comparison .slice-card>h3{margin:0}
+.reveal .slice-comparison .slice-card>.equation{margin:0;align-self:center}
+.reveal .slice-comparison .s-body .slice-card img{height:180px}
+.reveal .slice-comparison .slice-card>.result{align-self:stretch}
+.reveal .phase-answer .s-body .columns{grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr)}
+.reveal .phase-answer .s-body .column img{height:280px}
+.reveal .phase-vector-answer .s-body .column img.half-figure{height:255px}
+.reveal .propagation-views .s-body .definition{padding:16px 22px;text-align:center}
+.reveal .s-body img.propagation-figure{height:220px;width:100%;object-fit:contain}
+.reveal .huygens-principle .s-body .column img{height:260px}
+.reveal .s-body img.construction-flow{height:180px;width:100%;object-fit:contain}
+.reveal .huygens-fronts .s-body .column img{height:395px}
+.reveal .standing-phase .s-body .column img{height:340px}
+.reveal .boundary-comparison .s-body .column img.short-figure{height:185px}
+.reveal .doppler-signs .s-body .columns{align-items:stretch}
+.reveal .doppler-signs .s-body .column{gap:12px}
+.reveal .doppler-signs .s-body .columns>.column.definition{padding:18px 22px}
+.reveal .doppler-signs .s-body .column>h3{margin-bottom:4px}
+.reveal .doppler-signs .s-body .column>p+p{margin-top:0}
+
+/* Specified posters return on pause/Esc/leave; native controls remain exposed. */
+.reveal .media-preview{position:relative;width:100%;margin:0}
+.reveal .media-preview .course-video{display:block;margin:0;max-width:none}
+.reveal .s-body .media-preview img.media-poster{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;background:#f2f4f6;pointer-events:none;clip-path:inset(0 0 60px 0);visibility:hidden}
+.reveal .media-preview[data-preview="true"] img.media-poster{visibility:visible}
+
+.reveal .s-body .column img.mach-geometry-figure { width:100%; height:290px; object-fit:contain; }

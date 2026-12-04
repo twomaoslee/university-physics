@@ -1,6 +1,15 @@
 {
-  "updated": "2026-11-04",
+  "updated": "2026-12-04",
   "sha256": {
+    "slides/chapter00/lecture00.html": "14c9edd65ca22b31dc36f1cc22b74e9bc2772ccd45f6728490c0dcc3072af9b7",
+    "slides/chapter01/lecture01.html": "c4aa5d81544769ad93503787fcb8c5731c4ce537d41f3a1ad5181048247e5d82",
+    "slides/chapter02/lecture02.html": "2f9bbd36563ff804f4cff01ab84a559548e2fc4ce45854f5a98d443898f06be0",
+    "slides/chapter03/lecture03.html": "794d77edf2f5ff2425c60b34fdc09788b368888761015a8317fc8dac6ff79cf1",
+    "slides/chapter05/lecture05.html": "01f2a426540163d83f1b094e871af62cfa7fbaeb207a1235107169439a1644e0",
+    "slides/chapter06/lecture06.html": "41a6a602e45772399e9c843ea53624516cb30b9991bd7c526f204cd416770fc4",
+    "slides/chapter08/lecture08.html": "fcc2c9308668e46d380033abaa46cc30faceb3f5a861daeef638bfd73c18b6b6",
+    "slides/chapter09/lecture09.html": "795c628f1186f7f2523ca89a0b443dc7748b6a7a55d61bdfc0e9fe73eb615a67",
+    "slides/chapter10/lecture10.html": "edc1ae0d57e168d33674d09aa34141eb2b13bc994d27f03d06b9f9c75a5d4d4a",
     "pdf/syllabus.pdf": "c964990250808be3a1e0e1e8c218bffb723e006b8d6eb2781cb6edbe7fb0cb4c",
     "pdf/calendar.pdf": "97632590ad8039ed2371cc66d139ff3f68ef545a4fed4f67b9bf4e843e4723a1"
   }

@@ -1,0 +1,21 @@
+/* Native interactive activities; independent of the content source. */
+.reveal .lecture-slide .s-lab{width:1208px;height:544px;position:relative;font-size:30px;line-height:1.35}
+.reveal .lecture-slide .lab-context{height:48px;display:flex;align-items:center;gap:16px}
+.reveal .lecture-slide .lab-context.phase-context{height:64px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.reveal .lecture-slide .lab-context.phase-context>div{display:flex;align-items:center;gap:15px;font-size:30px}
+.reveal .lecture-slide .lab-controls{height:56px;display:flex;align-items:center;gap:16px;background:#f2f4f6;padding:8px 16px}
+.reveal .lecture-slide .lab-controls :is(button,input,output,label){font:inherit;font-size:30px}
+.reveal .lecture-slide .lab-controls button{border:1px solid #9eb6c8;background:white;color:#006db8;padding:6px 14px;line-height:1.2;cursor:pointer;border-radius:4px}
+.reveal .lecture-slide .lab-controls button:disabled{opacity:.4;cursor:default}
+.reveal .lecture-slide .lab-controls output{margin-left:auto;color:#0070c0;font-variant-numeric:tabular-nums}
+.reveal .lecture-slide .lab-controls input{min-width:100px;flex:1;accent-color:#0070c0}
+.reveal .lecture-slide .lab-controls.phase-controls{height:56px}
+.reveal .lecture-slide .lab-charts{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:8px}
+.reveal .lecture-slide .lab-chart-title{font-size:30px;color:#0070c0;height:40px;line-height:1.3}
+.reveal .lecture-slide .lab-charts svg{display:block;width:100%;height:290px;overflow:visible}
+.reveal .lecture-slide .lab-charts svg text{font:30px 'Source Sans Pro','PingFang SC',sans-serif}
+.reveal .lecture-slide .lab-stat{font-size:30px;text-align:center;line-height:1.3;min-height:40px;font-variant-numeric:tabular-nums;color:#293e50}
+.reveal .lecture-slide .lab-foot{font-size:30px;color:#607487;border-top:1px solid #d4dfe7;padding-top:4px;margin-top:4px;line-height:1}
+.reveal .lecture-slide .lab-key-b{color:#0070c0}.reveal .lecture-slide .lab-key-c{color:#607487}
+.reveal .lecture-slide .lab-legend-b{border-bottom:3px solid #0070c0}.reveal .lecture-slide .lab-legend-c{border-bottom:3px dashed #717f8e}
+

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="302" viewBox="0 0 1200 302" role="img" aria-labelledby="title desc">
+<title id="title">同一陀螺在两种自转速率下的进动角</title>
+<desc id="desc">侧视图表示共同的三十度倾角。两个俯视图分别画出起始时和零点一秒后的轴向。两箭头长度相同，仅表示方向。</desc>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;fill:#213f53}.head{font-size:26px;font-weight:650}.small{font-size:24px;fill:#516b7a}.angle{font-size:27px;font-weight:650;fill:#9d5119}.initial{stroke:#6a8290;stroke-width:2.5;stroke-dasharray:8 5;fill:none}.final{stroke:#006da8;stroke-width:3.8;fill:none}</style>
+<defs><marker id="axis-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.3" markerHeight="3.3" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#006da8"/></marker></defs>
+<rect x="1" y="1" width="1198" height="300" rx="3" fill="#f6fafc" stroke="#cfdee7"/>
+<path d="M 340 15 V 231 M 764 15 V 231" stroke="#d2e0e9" stroke-width="1.5"/>
+<text x="24" y="34" class="head">侧视 · 共同起始姿态</text>
+<g transform="translate(5 0)">
+<path d="M 51 211 H 235" stroke="#899ba6" stroke-width="2"/>
+<path d="M 105 202 V 49" class="initial"/>
+<g transform="rotate(30 105 202)">
+  <path d="M 105 202 L 60 106 Q 105 89 150 106 Z" fill="#c7deed" stroke="#4c7f9c" stroke-width="2"/>
+  <ellipse cx="105" cy="106" rx="45" ry="10" fill="#e1edf4" stroke="#4c7f9c" stroke-width="2"/>
+  <path class="final" d="M 105 202 V 43" marker-end="url(#axis-arrow)"/>
+</g>
+<circle cx="105" cy="202" r="4.4" fill="#27455a"/>
+<path d="M 105 143 A 59 59 0 0 1 134.5 150.9045" stroke="#a95517" stroke-width="2.5" fill="none"/>
+<text x="108" y="135" class="angle">30°</text>
+<text x="17" y="66" class="small">竖直线</text><text x="194" y="79" class="small">自转轴</text>
+<text x="50" y="234" class="small">固定支点 O</text>
+</g>
+ <g transform="translate(365 0)" class="top-panel" data-spin="150">
+ <text x="15" y="34" class="head">俯视 · 自转 150 rad/s</text>
+ <path d="M 32 177 H 289 A 257 257 0 0 0 275.4091 94.5318 Z" fill="#e4f1f7"/>
+ <path class="initial" d="M 32 177 H 312"/>
+ <path d="M 166 177 A 134 134 0 0 0 158.9137 134.0010" stroke="#a95517" fill="none" stroke-width="3"/>
+ <path class="final" d="M 32 177 L 275.4091 94.5318" marker-end="url(#axis-arrow)"/>
+ <circle cx="32" cy="177" r="4.4" fill="#27455a"/>
+ <text x="28" y="203" class="small">O</text>
+ <text x="317" y="205" text-anchor="end" class="small">起始轴向</text>
+ <text x="242.17" y="148.36" text-anchor="middle" class="angle">18.7°</text>
+ </g>
+ <g transform="translate(791 0)" class="top-panel" data-spin="300">
+ <text x="15" y="34" class="head">俯视 · 自转 300 rad/s</text>
+ <path d="M 32 177 H 289 A 257 257 0 0 0 285.5795 135.2097 Z" fill="#e4f1f7"/>
+ <path class="initial" d="M 32 177 H 312"/>
+ <path d="M 166 177 A 134 134 0 0 0 164.2166 155.2105" stroke="#a95517" fill="none" stroke-width="3"/>
+ <path class="final" d="M 32 177 L 285.5795 135.2097" marker-end="url(#axis-arrow)"/>
+ <circle cx="32" cy="177" r="4.4" fill="#27455a"/>
+ <text x="28" y="203" class="small">O</text>
+ <text x="317" y="205" text-anchor="end" class="small">起始轴向</text>
+ <text x="244.29" y="165.62" text-anchor="middle" class="angle">9.4°</text>
+ </g>
+<path d="M 17 245 H 1183" stroke="#ccdde7"/>
+<text x="26" y="281" font-size="24" font-weight="600">俯视读图</text>
+<path d="M 150 273 h 44" class="initial"/><text x="207" y="281" class="small">起始轴向</text>
+<path d="M 351 273 h 44" class="final" marker-end="url(#axis-arrow)"/><text x="414" y="281" class="small">0.10 s 后的轴向</text>
+<text x="669" y="281" font-size="24" fill="#29485c">两条方向线的夹角就是进动角。</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="520" viewBox="0 0 500 520">
+<defs><marker id="blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#0070c0"/></marker><marker id="red" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#bd332e"/></marker></defs>
+<rect width="500" height="520" fill="white"/>
+<g font-family="STIX Two Text,Times New Roman,serif" font-size="27" fill="#172a3a">
+<path d="M70 446H440" stroke="#657783" stroke-width="3"/>
+<path d="M150 430V46" stroke="#687e8e" stroke-dasharray="8 7" stroke-width="2"/>
+<text x="70" y="56" font-family="PingFang SC,sans-serif" font-size="22">竖直方向</text>
+<g transform="rotate(32 150 430)">
+<path d="M150 430L78 236Q150 170 222 236Z" fill="#daeaf4" stroke="#0070c0" stroke-width="3"/>
+<ellipse cx="150" cy="236" rx="72" ry="24" fill="#b5d5ea" stroke="#0070c0" stroke-width="3"/>
+<path d="M150 430V45" stroke="#0070c0" stroke-width="4" marker-end="url(#blue)"/>
+</g>
+<path d="M150 360A70 70 0 0 1 187 371" fill="none" stroke="#333" stroke-width="2"/>
+<text x="163" y="347" font-style="italic">θ</text>
+<circle cx="150" cy="430" r="5" fill="#172a3a"/><text x="120" y="468" font-style="italic">O</text>
+<circle cx="245.4" cy="277.4" r="6" fill="#bd332e"/>
+<text x="267" y="271" font-style="italic">C</text>
+<path d="M245.4 277.4V400" stroke="#bd332e" stroke-width="4" marker-end="url(#red)"/>
+<text x="261" y="373" font-style="italic">mg</text>
+<text x="180" y="300" font-style="italic">d</text>
+<text x="365" y="120" font-style="italic">L ≈ Iω</text>
+<text x="333" y="172" font-family="PingFang SC,sans-serif" font-size="22">对称自转轴</text>
+<circle cx="373" cy="330" r="14" fill="none" stroke="#bd332e" stroke-width="2"/><path d="M366 323L380 337M380 323L366 337" stroke="#bd332e" stroke-width="2"/>
+<text x="396" y="339" font-style="italic">M</text>
+<text x="312" y="381" font-family="PingFang SC,sans-serif" font-size="22">力矩指向纸内</text>
+<text x="45" y="505" font-family="PingFang SC,sans-serif" font-size="22">轴、质心与重力矩示意</text>
+</g></svg>

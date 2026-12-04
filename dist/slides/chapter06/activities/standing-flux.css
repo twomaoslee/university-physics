@@ -1,0 +1,43 @@
+.reveal .standing-flux {
+  width:100%; height:534px; box-sizing:border-box;
+  display:grid; grid-template-rows:auto minmax(0,1fr) auto auto; gap:10px;
+  font-family:"PingFang SC","Microsoft YaHei",sans-serif; color:#203d4d; text-align:left;
+}
+.standing-flux *, .standing-flux *::before {box-sizing:border-box}
+.reveal .standing-flux .flux-task {
+  margin:0; padding:8px 14px; border-left:4px solid #1675a8; background:#edf5fa; font-size:24px; line-height:1.35;
+}
+.standing-flux .flux-pair {display:grid; grid-template-columns:1fr 1fr; gap:18px; min-height:0}
+.standing-flux .flux-panel {
+  display:grid; grid-template-rows:auto minmax(0,1fr) auto; min-height:0; padding:8px 11px;
+  border:1px solid #bdd3df; border-top:3px solid #1776a5; background:#fbfdfe;
+}
+.reveal .standing-flux .flux-head {display:flex; justify-content:space-between; gap:12px; align-items:baseline}
+.reveal .standing-flux .flux-head h3 {margin:0; font:650 25px/1.24 "PingFang SC","Microsoft YaHei",sans-serif; color:#12638d}
+.standing-flux [data-phase-value] {font-size:21px; font-variant-numeric:tabular-nums; color:#385667}
+.standing-flux .flux-chart {width:100%; height:100%; max-width:none; max-height:none; display:block}
+.standing-flux .flux-chart text {font:17px "PingFang SC","Microsoft YaHei",sans-serif; fill:#304d5e}
+.standing-flux .flux-chart .axis {stroke:#90a9b7; stroke-width:1.4}
+.standing-flux .flux-chart .guide {stroke:#a2b9c4; stroke-width:1.2; stroke-dasharray:4 4}
+.standing-flux .flux-chart .density-label {font-size:18px}
+.standing-flux .flux-chart [data-arrow-name] {font-size:18px;font-weight:600;stroke:#fafcfd;stroke-width:4px;paint-order:stroke}
+.standing-flux .flux-chart [data-arrow-name="velocity"] {fill:#176d94}
+.standing-flux .flux-chart [data-arrow-name="force"] {fill:#a25629}
+.standing-flux .flux-chart .wave, .standing-flux .flux-chart .kinetic, .standing-flux .flux-chart .elastic {
+  fill:none; stroke-width:3.4; stroke-linecap:round; stroke-linejoin:round;
+}
+.standing-flux .flux-chart .wave {stroke:#176d94}
+.standing-flux .flux-chart .kinetic {stroke:#137667}
+.standing-flux .flux-chart .elastic {stroke:#a25629;stroke-dasharray:8 4}
+.reveal .standing-flux .flux-readout {margin:0;padding:5px 6px;border-top:1px solid #d0dfe6;display:flex;justify-content:space-between;gap:6px;font-size:20px;line-height:1.35}
+.standing-flux .flux-readout b {color:#105c76;font-weight:620}
+.standing-flux .flux-controls {display:flex;align-items:center;gap:12px;font-size:21px;line-height:1.3}
+.standing-flux button {font:inherit;color:#10597d;border:1px solid #90afc2;border-radius:4px;background:white;padding:5px 12px;cursor:pointer}
+.standing-flux button:hover {background:#e4f1f7}
+.standing-flux input[type="range"] {flex:1;min-width:80px;accent-color:#1675a8}
+.standing-flux :focus-visible {outline:3px solid #1476a1;outline-offset:2px}
+.reveal .standing-flux .flux-note {margin:0;font-size:20px;line-height:1.35;color:#355264}
+
+.standing-flux .flux-location {display:flex;align-items:center;gap:8px;margin-left:auto}
+.standing-flux .flux-location[hidden] {display:none}
+.standing-flux button[aria-pressed="true"] {background:#126794;border-color:#126794;color:white}

@@ -1,0 +1,159 @@
+.doppler-page {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  overflow: clip;
+  background: #edf2f5;
+  font-family: "Source Sans Pro", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.doppler-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1280px;
+  height: 720px;
+  padding: 23px 36px 24px;
+  box-sizing: border-box;
+  background: #fff;
+  transform: translate(-50%, -50%) scale(var(--doppler-scale, 1));
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 16px;
+}
+.doppler-stage header p {
+  margin: 0;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #78afc5;
+  color: #4c6376;
+  font-size: 19px;
+}
+.doppler-stage h1 {
+  margin: 10px 0 0;
+  font-size: 42px;
+  font-weight: 650;
+  color: #0070c0;
+}
+.doppler-lab {
+  width: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: 12px;
+  color: #202122;
+  text-align: left;
+}
+.reveal .s-body .doppler-lab { height: 534px; }
+.doppler-lab .doppler-prompt {
+  margin: 0;
+  padding: 8px 14px;
+  border-left: 4px solid #0070c0;
+  background: #eef5fb;
+  font-size: 27px;
+  line-height: 1.35;
+}
+.doppler-prompt strong { color: #0070c0; margin-right: 14px; }
+.doppler-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  min-height: 0;
+}
+.doppler-panel {
+  min-height: 0;
+  padding: 9px 12px 8px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  border: 1px solid #cfdee8;
+  border-top: 3px solid #0070c0;
+  background: #f6f9fb;
+}
+.doppler-panel header {
+  margin: 0 8px;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+.doppler-lab .doppler-panel h3 {
+  margin: 0;
+  color: #0070c0;
+  font-family: inherit;
+  font-size: 28px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.doppler-panel header span { color: #4c6376; font-size: 20px; }
+.doppler-lab svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-width: none;
+  max-height: none;
+}
+.doppler-lab svg text { fill: #314a61; font-size: 20px; }
+.doppler-lab .axis { stroke: #6d879b; stroke-width: 1.5; }
+.doppler-lab .grid { stroke: #cbdce8; stroke-width: 1; }
+.doppler-lab .front { stroke: #559bc8; stroke-width: 3; stroke-linecap: round; }
+.doppler-lab .separation { fill: none; stroke: #53778e; stroke-width: 1.7; }
+.doppler-lab .source { fill: #935110; stroke: #fff; stroke-width: 1.7; }
+.doppler-lab .receiver { fill: #005a9c; stroke: #fff; stroke-width: 1.7; }
+.doppler-lab .source-label { fill: #935110; font-weight: 650; }
+.doppler-lab .receiver-label { fill: #005a9c; font-weight: 650; }
+.doppler-lab .arrival { fill: #005a9c; }
+.doppler-lab .cursor { stroke: #527897; stroke-width: 1.5; stroke-dasharray: 4 4; }
+.doppler-lab .doppler-values {
+  margin: 0;
+  padding: 5px 0 0;
+  border-top: 1px solid #dbe6ee;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  color: #4c6376;
+  text-align: center;
+}
+.doppler-lab .doppler-values div + div { border-left: 1px solid #dbe6ee; }
+.doppler-lab .doppler-values dt { font-size: 20px; }
+.doppler-lab .doppler-values dd {
+  margin: 2px 0 0;
+  color: #005a9c;
+  font-size: 24px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.doppler-controls {
+  display: grid;
+  grid-template-columns: 106px 101px auto minmax(0, 1fr) 105px;
+  gap: 12px;
+  align-items: center;
+  font-size: 21px;
+}
+.doppler-lab button {
+  box-sizing: border-box;
+  height: 45px;
+  padding: 0 8px;
+  border: 1px solid #86a8c1;
+  border-radius: 4px;
+  background: #fff;
+  color: #005a9c;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.doppler-lab button:hover { background: #e8f3fb; }
+.doppler-lab .doppler-play, .doppler-lab button[aria-pressed="true"] {
+  border-color: #0070c0;
+  background: #0070c0;
+  color: #fff;
+  font-weight: 650;
+}
+.doppler-lab button:focus-visible, .doppler-lab input:focus-visible {
+  outline: 2px solid #174c7e;
+  outline-offset: 3px;
+}
+.doppler-speeds, .doppler-time { display: flex; gap: 7px; align-items: center; white-space: nowrap; }
+.doppler-speeds { margin: 0 5px; }
+.doppler-speeds button { min-width: 40px; }
+.doppler-time label { color: #4c6376; }
+.doppler-time input { flex: 1; min-width: 0; height: 30px; margin: 0; accent-color: #0070c0; cursor: ew-resize; }
+.doppler-clock { justify-self: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.doppler-lab .doppler-model { margin: 0; color: #4c6376; font-size: 20px; line-height: 1.25; }
+@media print { .doppler-controls { display: none; } }

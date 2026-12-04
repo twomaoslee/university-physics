@@ -1,0 +1,2584 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head>
+<script src="lecture06_files/libs/clipboard/clipboard.min.js"></script>
+<script src="lecture06_files/libs/quarto-html/tabby.min.js"></script>
+<script src="lecture06_files/libs/quarto-html/popper.min.js"></script>
+<script src="lecture06_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="lecture06_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="lecture06_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="lecture06_files/libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.37">
+
+  <title>大学物理 · 第六章：机械波</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="lecture06_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="lecture06_files/libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="lecture06_files/libs/revealjs/dist/theme/quarto-2740581606dc327e82f18f789b69d8a0.css">
+  <link rel="stylesheet" href="theme/course.css">
+  <link rel="stylesheet" href="theme/chapter06.css">
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+  <link rel="stylesheet" href="theme/modules.css">
+  <link rel="stylesheet" href="theme/classroom.css">
+  <link rel="stylesheet" href="activities/doppler-compare.css">
+  <link rel="stylesheet" href="activities/boundary-lab.css">
+  <link rel="stylesheet" href="activities/wave-experiments.css">
+  <link rel="stylesheet" href="activities/standing-flux.css">
+  <script defer="" src="assets/katex/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+  <link href="lecture06_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="lecture06_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="lecture06_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="lecture06_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <style id="b1-lab-interface">
+  @media screen {
+    .reveal .lecture-slide .course-interactive {
+      --lab-ink: #173b50;
+      --lab-blue: #08679c;
+      --lab-line: #bfced8;
+      --lab-field: #f5f9fc;
+      --lab-action-width: 118px;
+    }
+
+    .reveal .lecture-slide .course-interactive > :is(.model-prompt,.train-prompt,.settling-prompt,.kepler-prompt,.gyro-task,.osc-task,.lab-task,.res-prompt,.flux-task,.wx-prompt,.doppler-prompt,.optics-question,.michelson-prompt,.stats-prompt,.tl-prompt) {
+      color: var(--lab-ink);
+      background: #edf5f9;
+      border-left: 4px solid var(--lab-blue);
+      text-align: left;
+    }
+
+    .reveal .lecture-slide .course-interactive :is(.lab-panel,.train-panel,.kepler-panel,.osc-panel,.flux-panel,.wx-panel,.doppler-panel,.optics-panel,.michelson-panel,.stats-panel,.tl-panel,.res-panel,.gyro-chart) {
+      background-color: var(--lab-field);
+      border-color: #cedbe3;
+      border-top: 3px solid #387c9d;
+      border-radius: 3px;
+    }
+
+    .reveal .lecture-slide .course-interactive h3 { color: #174b66; }
+    .reveal .lecture-slide .course-interactive button {
+      box-sizing: border-box;
+      min-height: 40px;
+      border: 1px solid #9bb5c5;
+      border-radius: 5px;
+      background-color: #fff;
+      color: #174d69;
+      font-family: inherit;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .reveal .lecture-slide .course-interactive button:hover:enabled { background-color: #e4f1f7; }
+    .reveal .lecture-slide .course-interactive button[aria-pressed="true"] {
+      border-color: #4384a7;
+      background-color: #deedf5;
+      color: #124e6e;
+      font-weight: 650;
+    }
+    .reveal .lecture-slide .course-interactive button:is([data-play],[data-kepler-play],[data-action="play"],.train-play,.doppler-play,.michelson-run) {
+      width: var(--lab-action-width);
+      flex: 0 0 var(--lab-action-width);
+      min-height: 44px;
+      padding: 4px 8px;
+      background-color: var(--lab-blue);
+      border-color: var(--lab-blue);
+      color: #fff;
+      font-size: 21px;
+      font-weight: 650;
+    }
+    .reveal .lecture-slide .course-interactive button:is([data-play],[data-kepler-play],[data-action="play"],.train-play,.doppler-play,.michelson-run):hover:enabled {
+      background-color: #074f79;
+    }
+    .reveal .lecture-slide .course-interactive button:is([data-play],[data-kepler-play],[data-action="play"],.train-play,.doppler-play,.michelson-run) + button {
+      min-width: 118px;
+      min-height: 44px;
+      padding: 4px 8px;
+      font-size: 21px;
+    }
+    .reveal .lecture-slide .course-interactive button:disabled {
+      border-color: #d2dce2;
+      background-color: #eff3f5;
+      color: #617887;
+    }
+    .reveal .lecture-slide .course-interactive :is(button,input,select):focus-visible {
+      outline: 3px solid #0b688f;
+      outline-offset: 3px;
+    }
+    .reveal .lecture-slide .course-interactive input { accent-color: var(--lab-blue); }
+    .reveal .lecture-slide .course-interactive :is(.train-controls,.kepler-controls,.doppler-controls) {
+      grid-template-columns: var(--lab-action-width) max-content auto minmax(0,1fr) max-content;
+    }
+    .reveal .lecture-slide .course-interactive .michelson-controls {
+      grid-template-columns: var(--lab-action-width) max-content minmax(0,1fr) max-content;
+    }
+    .reveal .lecture-slide .course-interactive .osc-key {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      border-top: 1px solid var(--lab-line);
+    }
+    .reveal .lecture-slide [data-oscillation="fourier"] .osc-controls > [data-reset],
+    .reveal .lecture-slide .optics-controls > [data-optics-reset] { margin-left: auto; }
+  }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="l06-cover" class="title-slide slide level1 cover lecture-slide" data-section="none">
+<h1>机械波：振动的传播与叠加</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="cover-art"><svg class="science-plot" viewbox="0 0 1100 290" role="img" aria-label="两面镜之间第一与第二驻波的空间分布；曲线高度为示意" xmlns="http://www.w3.org/2000/svg"><line x1="65" y1="48" x2="65" y2="242" stroke="#bdcbd8" stroke-width="2"></line><line x1="485" y1="48" x2="485" y2="242" stroke="#bdcbd8" stroke-width="2"></line><line x1="65" y1="145" x2="485" y2="145" stroke="#bdcbd8" stroke-width="2"></line><path d="M65.00,145.00 L67.10,143.87 L69.20,142.74 L71.30,141.61 L73.40,140.48 L75.50,139.35 L77.60,138.22 L79.70,137.10 L81.80,135.98 L83.90,134.86 L86.00,133.74 L88.10,132.62 L90.20,131.51 L92.30,130.40 L94.40,129.29 L96.50,128.19 L98.60,127.09 L100.70,126.00 L102.80,124.91 L104.90,123.83 L107.00,122.75 L109.10,121.68 L111.20,120.61 L113.30,119.55 L115.40,118.50 L117.50,117.45 L119.60,116.41 L121.70,115.37 L123.80,114.34 L125.90,113.32 L128.00,112.31 L130.10,111.31 L132.20,110.31 L134.30,109.33 L136.40,108.35 L138.50,107.38 L140.60,106.42 L142.70,105.47 L144.80,104.53 L146.90,103.60 L149.00,102.68 L151.10,101.77 L153.20,100.87 L155.30,99.98 L157.40,99.11 L159.50,98.24 L161.60,97.39 L163.70,96.54 L165.80,95.71 L167.90,94.89 L170.00,94.09 L172.10,93.29 L174.20,92.51 L176.30,91.75 L178.40,90.99 L180.50,90.25 L182.60,89.52 L184.70,88.81 L186.80,88.11 L188.90,87.42 L191.00,86.75 L193.10,86.09 L195.20,85.45 L197.30,84.82 L199.40,84.21 L201.50,83.61 L203.60,83.03 L205.70,82.46 L207.80,81.91 L209.90,81.37 L212.00,80.85 L214.10,80.34 L216.20,79.85 L218.30,79.38 L220.40,78.92 L222.50,78.48 L224.60,78.06 L226.70,77.65 L228.80,77.26 L230.90,76.88 L233.00,76.52 L235.10,76.18 L237.20,75.86 L239.30,75.55 L241.40,75.26 L243.50,74.99 L245.60,74.73 L247.70,74.50 L249.80,74.28 L251.90,74.07 L254.00,73.89 L256.10,73.72 L258.20,73.57 L260.30,73.43 L262.40,73.32 L264.50,73.22 L266.60,73.14 L268.70,73.08 L270.80,73.04 L272.90,73.01 L275.00,73.00 L277.10,73.01 L279.20,73.04 L281.30,73.08 L283.40,73.14 L285.50,73.22 L287.60,73.32 L289.70,73.43 L291.80,73.57 L293.90,73.72 L296.00,73.89 L298.10,74.07 L300.20,74.28 L302.30,74.50 L304.40,74.73 L306.50,74.99 L308.60,75.26 L310.70,75.55 L312.80,75.86 L314.90,76.18 L317.00,76.52 L319.10,76.88 L321.20,77.26 L323.30,77.65 L325.40,78.06 L327.50,78.48 L329.60,78.92 L331.70,79.38 L333.80,79.85 L335.90,80.34 L338.00,80.85 L340.10,81.37 L342.20,81.91 L344.30,82.46 L346.40,83.03 L348.50,83.61 L350.60,84.21 L352.70,84.82 L354.80,85.45 L356.90,86.09 L359.00,86.75 L361.10,87.42 L363.20,88.11 L365.30,88.81 L367.40,89.52 L369.50,90.25 L371.60,90.99 L373.70,91.75 L375.80,92.51 L377.90,93.29 L380.00,94.09 L382.10,94.89 L384.20,95.71 L386.30,96.54 L388.40,97.39 L390.50,98.24 L392.60,99.11 L394.70,99.98 L396.80,100.87 L398.90,101.77 L401.00,102.68 L403.10,103.60 L405.20,104.53 L407.30,105.47 L409.40,106.42 L411.50,107.38 L413.60,108.35 L415.70,109.33 L417.80,110.31 L419.90,111.31 L422.00,112.31 L424.10,113.32 L426.20,114.34 L428.30,115.37 L430.40,116.41 L432.50,117.45 L434.60,118.50 L436.70,119.55 L438.80,120.61 L440.90,121.68 L443.00,122.75 L445.10,123.83 L447.20,124.91 L449.30,126.00 L451.40,127.09 L453.50,128.19 L455.60,129.29 L457.70,130.40 L459.80,131.51 L461.90,132.62 L464.00,133.74 L466.10,134.86 L468.20,135.98 L470.30,137.10 L472.40,138.22 L474.50,139.35 L476.60,140.48 L478.70,141.61 L480.80,142.74 L482.90,143.87 L485.00,145.00" fill="none" stroke="#0070c0" stroke-width="4"></path><text x="275.0" y="30" text-anchor="middle" fill="#526b80">模式 m = 1</text><text x="65" y="278" text-anchor="middle" fill="#526b80">0</text><text x="485" y="278" text-anchor="middle" fill="#526b80">L</text><line x1="615" y1="48" x2="615" y2="242" stroke="#bdcbd8" stroke-width="2"></line><line x1="1035" y1="48" x2="1035" y2="242" stroke="#bdcbd8" stroke-width="2"></line><line x1="615" y1="145" x2="1035" y2="145" stroke="#bdcbd8" stroke-width="2"></line><path d="M615.00,145.00 L617.10,142.74 L619.20,140.48 L621.30,138.22 L623.40,135.98 L625.50,133.74 L627.60,131.51 L629.70,129.29 L631.80,127.09 L633.90,124.91 L636.00,122.75 L638.10,120.61 L640.20,118.50 L642.30,116.41 L644.40,114.34 L646.50,112.31 L648.60,110.31 L650.70,108.35 L652.80,106.42 L654.90,104.53 L657.00,102.68 L659.10,100.87 L661.20,99.11 L663.30,97.39 L665.40,95.71 L667.50,94.09 L669.60,92.51 L671.70,90.99 L673.80,89.52 L675.90,88.11 L678.00,86.75 L680.10,85.45 L682.20,84.21 L684.30,83.03 L686.40,81.91 L688.50,80.85 L690.60,79.85 L692.70,78.92 L694.80,78.06 L696.90,77.26 L699.00,76.52 L701.10,75.86 L703.20,75.26 L705.30,74.73 L707.40,74.28 L709.50,73.89 L711.60,73.57 L713.70,73.32 L715.80,73.14 L717.90,73.04 L720.00,73.00 L722.10,73.04 L724.20,73.14 L726.30,73.32 L728.40,73.57 L730.50,73.89 L732.60,74.28 L734.70,74.73 L736.80,75.26 L738.90,75.86 L741.00,76.52 L743.10,77.26 L745.20,78.06 L747.30,78.92 L749.40,79.85 L751.50,80.85 L753.60,81.91 L755.70,83.03 L757.80,84.21 L759.90,85.45 L762.00,86.75 L764.10,88.11 L766.20,89.52 L768.30,90.99 L770.40,92.51 L772.50,94.09 L774.60,95.71 L776.70,97.39 L778.80,99.11 L780.90,100.87 L783.00,102.68 L785.10,104.53 L787.20,106.42 L789.30,108.35 L791.40,110.31 L793.50,112.31 L795.60,114.34 L797.70,116.41 L799.80,118.50 L801.90,120.61 L804.00,122.75 L806.10,124.91 L808.20,127.09 L810.30,129.29 L812.40,131.51 L814.50,133.74 L816.60,135.98 L818.70,138.22 L820.80,140.48 L822.90,142.74 L825.00,145.00 L827.10,147.26 L829.20,149.52 L831.30,151.78 L833.40,154.02 L835.50,156.26 L837.60,158.49 L839.70,160.71 L841.80,162.91 L843.90,165.09 L846.00,167.25 L848.10,169.39 L850.20,171.50 L852.30,173.59 L854.40,175.66 L856.50,177.69 L858.60,179.69 L860.70,181.65 L862.80,183.58 L864.90,185.47 L867.00,187.32 L869.10,189.13 L871.20,190.89 L873.30,192.61 L875.40,194.29 L877.50,195.91 L879.60,197.49 L881.70,199.01 L883.80,200.48 L885.90,201.89 L888.00,203.25 L890.10,204.55 L892.20,205.79 L894.30,206.97 L896.40,208.09 L898.50,209.15 L900.60,210.15 L902.70,211.08 L904.80,211.94 L906.90,212.74 L909.00,213.48 L911.10,214.14 L913.20,214.74 L915.30,215.27 L917.40,215.72 L919.50,216.11 L921.60,216.43 L923.70,216.68 L925.80,216.86 L927.90,216.96 L930.00,217.00 L932.10,216.96 L934.20,216.86 L936.30,216.68 L938.40,216.43 L940.50,216.11 L942.60,215.72 L944.70,215.27 L946.80,214.74 L948.90,214.14 L951.00,213.48 L953.10,212.74 L955.20,211.94 L957.30,211.08 L959.40,210.15 L961.50,209.15 L963.60,208.09 L965.70,206.97 L967.80,205.79 L969.90,204.55 L972.00,203.25 L974.10,201.89 L976.20,200.48 L978.30,199.01 L980.40,197.49 L982.50,195.91 L984.60,194.29 L986.70,192.61 L988.80,190.89 L990.90,189.13 L993.00,187.32 L995.10,185.47 L997.20,183.58 L999.30,181.65 L1001.40,179.69 L1003.50,177.69 L1005.60,175.66 L1007.70,173.59 L1009.80,171.50 L1011.90,169.39 L1014.00,167.25 L1016.10,165.09 L1018.20,162.91 L1020.30,160.71 L1022.40,158.49 L1024.50,156.26 L1026.60,154.02 L1028.70,151.78 L1030.80,149.52 L1032.90,147.26 L1035.00,145.00" fill="none" stroke="#0070c0" stroke-width="4"></path><text x="825.0" y="30" text-anchor="middle" fill="#526b80">模式 m = 2</text><text x="615" y="278" text-anchor="middle" fill="#526b80">0</text><text x="1035" y="278" text-anchor="middle" fill="#526b80">L</text></svg>
+</div><div class="cover-stack"><p class="cover-course">大学物理</p><p class="cover-kicker">第六章</p><p class="cover-title">机械波：振动的传播与叠加</p><p class="cover-author">李梓民<br>中南大学物理学院<br>zimin.li@csu.edu.cn</p><p class="cover-web">2027年上半年</p></div>
+</div>
+
+</section>
+<section id="l06-guide" class="title-slide slide level1 guide-slide lecture-slide" data-section="none">
+<h1>本讲导读</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<ol class="guide-steps"><li><span class="guide-number">01</span><div><h3 id="机械波的基本概念">机械波的基本概念</h3>
+<p>比较横波和纵波；频率由波源决定，波速由介质性质决定。</p></div></li><li><span class="guide-number">02</span><div><h3 id="平面简谐波的波函数">平面简谐波的波函数</h3>
+<p>从传播延迟建立波函数：沿传播方向，下游质点的振动滞后。</p></div></li><li><span class="guide-number">03</span><div><h3 id="波的能量">波的能量</h3>
+<p>分析质元能量与波强；同介质、同频率下，波强与振幅平方成正比。</p></div></li><li><span class="guide-number">04</span><div><h3 id="惠更斯原理">惠更斯原理</h3>
+<p>波面各点都可视为子波源；由子波构造新波面，解释衍射、反射和折射。</p></div></li><li><span class="guide-number">05</span><div><h3 id="波的干涉">波的干涉</h3>
+<p>比较波程差与相位差；相干波叠加形成稳定的加强与减弱分布。</p></div></li><li><span class="guide-number">06</span><div><h3 id="驻波">驻波</h3>
+<p>同频、等振幅的反向波叠加，形成位置固定的波节与波腹。</p></div></li><li><span class="guide-number">07</span><div><h3 id="多普勒效应">多普勒效应</h3>
+<p>分析波源与观察者的运动；速度小于波速时，相互接近使接收频率升高。</p></div></li></ol>
+</div>
+</section>
+
+<section id="l06-nav-concepts" class="title-slide slide level1 section-index lecture-slide" data-section="concepts" data-source-page="2,3">
+<h1>机械波的基本概念</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="active">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="section-index-layout"><div class="section-index-title"><div class="section-index-cn">目录</div><div class="section-index-en">CONTENTS</div></div><nav class="section-index-list"><a class="section-entry is-current" href="#/l06-nav-concepts"><span class="section-number">01</span>基本概念</a><a class="section-entry " href="#/l06-nav-function"><span class="section-number">02</span>波函数</a><a class="section-entry " href="#/l06-nav-energy"><span class="section-number">03</span>波的能量</a><a class="section-entry " href="#/l06-nav-huygens"><span class="section-number">04</span>惠更斯原理</a><a class="section-entry " href="#/l06-nav-interference"><span class="section-number">05</span>波的干涉</a><a class="section-entry " href="#/l06-nav-standing"><span class="section-number">06</span>驻波</a><a class="section-entry " href="#/l06-nav-doppler"><span class="section-number">07</span>多普勒效应</a></nav></div>
+<div class="section-bridge">
+<p>振动怎样从一处传到另一处？先区分传播方向与介质质点的运动方向。</p>
+</div>
+</div>
+</section>
+
+<section id="l06-p004" class="title-slide slide level1 lecture-slide" data-section="concepts" data-source-page="4">
+<h1>从雷声与地震提出问题</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="active">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p><strong>为什么先看到闪电，再听到雷声？</strong></p>
+<p><img data-src="assets/source/image2.png"></p>
+</div><div class="column">
+<p><strong>如何利用地震波探测地球内部结构？</strong></p>
+<p><img data-src="assets/source/image3.png"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l06-p005" class="title-slide slide level1 wave-types lecture-slide" data-section="concepts" data-source-page="5">
+<h1>波动是振动或扰动的传播</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="active">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="definition">
+<h3>波动</h3>
+<p>振动或扰动在空间以一定速度传播的过程，称为<strong>波动</strong>，简称波。</p>
+</div>
+<div class="columns pair">
+<div class="column">
+<p><strong>机械波</strong>：机械振动或扰动在介质中的传播，如声波、水波和地震波。</p>
+<p><img data-src="assets/source/image10.gif"></p>
+</div><div class="column">
+<p><strong>电磁波</strong>：变化电场和变化磁场在空间传播，如无线电波、光波和X射线。</p>
+<p><img data-src="assets/source/image221.jpeg"></p>
+</div></div>
+<div class="fragment result" data-fragment-index="0">
+<p>机械波的传播需要介质；电磁波可以在真空中传播。二者均属于经典波。</p>
+</div>
+</div>
+</section>
+
+<section id="l06-p006" class="title-slide slide level1 wave-model lecture-slide" data-section="concepts" data-source-page="6">
+<h1>简谐波帮助我们研究波动的普遍性质</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="active">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p>各类波的具体物理机制不同，但都能发生<strong>叠加、干涉和衍射</strong>。</p>
+<p>电子、质子、中子等微观粒子也能发生干涉和衍射，其波动性称为<strong>物质波</strong>。</p>
+</div><div class="column">
+<p><img data-src="assets/source/image222.gif"></p>
+<p>机械波的叠加示例。</p>
+</div></div>
+<div class="definition">
+<h3>简谐波</h3>
+<p>简谐振动在空间的传播，称为简谐波，它是最简单的波。</p>
+</div>
+<p>本章以机械波中的简谐波为例，研究波动的普遍性质。</p>
+</div>
+</section>
+
+<section id="l06-p007" class="title-slide slide level1 lecture-slide" data-section="concepts" data-source-page="7">
+<h1>介质中的振动依次传播</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="active">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p><img data-src="assets/source/propagation-sequence.svg"></p>
+</div><div class="column">
+<p><img data-src="assets/source/image4.gif"></p>
+<p>观察一个质点的运动与整个波形的运动。</p>
+</div></div>
+</div>
+</section>
+
+<section id="l06-p008" class="title-slide slide level1 lecture-slide" data-section="concepts" data-source-page="8">
+<h1>波源与弹性介质共同产生机械波</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="active">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<p>弹性介质的质元受到扰动后发生振动，质元之间的<strong>弹性联系</strong>使振动依次传播。</p>
+<div class="definition">
+<p>机械波的产生条件：</p>
+<ol type="1">
+<li>有作机械振动的物体，即<strong>波源</strong>；</li>
+<li>有能够传播振动的介质，即<strong>弹性介质</strong>。</li>
+</ol>
+</div>
+<div class="fragment result" data-fragment-index="0">
+<p>“上游”的振动状态在较晚时刻于“下游”重现。波动传播的是振动状态，介质质点在各自平衡位置附近振动。</p>
+</div>
+</div>
+</section>
+
+<section id="l06-p009" class="title-slide slide level1 lecture-slide" data-section="concepts" data-source-page="9">
+<h1>横波：振动方向垂直于传播方向</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="active">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p><strong>横波</strong>的质点振动方向与波的传播方向垂直，如绳波。</p>
+<p>固体内部的弹性横波依靠切变弹性恢复力传播。</p>
+<div class="result">
+<p>横波具有交替出现的<strong>波峰与波谷</strong>。</p>
+</div>
+</div><div class="column">
+<p><img data-src="assets/source/image5.gif" class="half-figure"></p>
+<p><img data-src="assets/source/image4.gif" class="half-figure"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l06-p010" class="title-slide slide level1 media-slide lecture-slide" data-section="concepts" data-source-page="10">
+<h1>横波的例子：人浪</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="active">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<p>人上下运动，人浪沿看台传播：振动方向与传播方向垂直。</p>
+<div class="video-pair">
+<div>
+<video id="v-human" class="course-video" controls="" preload="metadata" poster="assets/source/image7.png" src="assets/source/media1.mp4">
+</video>
+<button class="media-action course-interactive" data-play-media="v-human">
+播放人浪视频
+</button>
+</div>
+<div class="human-demo">
+<img src="assets/source/image6.gif" alt="观众人浪原课件动图">
+</div>
+</div>
+</div>
+</section>
+
+<section id="l06-p011" class="title-slide slide level1 lecture-slide" data-section="concepts" data-source-page="11">
+<h1>纵波：振动方向平行于传播方向</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="active">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p><strong>纵波</strong>的质点振动方向与波的传播方向平行，如声波。</p>
+<p>固体、液体、气体中都能传播纵波。</p>
+<div class="result">
+<p>纵波具有交替出现的<strong>密部与疏部</strong>。</p>
+</div>
+<p><img data-src="assets/source/image8.jpeg" class="tiny-figure"></p>
+</div><div class="column">
+<p><img data-src="assets/source/image9.gif" class="half-figure"></p>
+<p><img data-src="assets/source/image10.gif" class="half-figure"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l06-p012" class="title-slide slide level1 media-slide context-media lecture-slide" data-section="concepts" data-source-page="12">
+<h1>麦浪：观察扰动图样的传播</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="active">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<p>观察麦浪图样怎样传播。仅凭这一图样不能判定纵波；纵波须满足质点振动方向平行于传播方向，如前页弹簧的疏密波。</p>
+<video id="v-longitudinal" class="course-video" controls="" preload="metadata" poster="assets/source/image11.png" src="assets/source/media2.mp4">
+</video>
+<button class="media-action course-interactive" data-play-media="v-longitudinal">
+播放
+</button>
+</div>
+</section>
+
+<section id="l06-p013" class="title-slide slide level1 lecture-slide" data-section="concepts" data-source-page="13">
+<h1>振动曲线与波动曲线描述不同对象</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="active">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<ol type="1">
+<li>各质元不随波逐流。</li>
+<li>上游振动依次带动下游振动。</li>
+<li>沿传播方向，相位依次落后。</li>
+<li>波源完成一次全振动，就发出一个完整波形。</li>
+</ol>
+</div><div class="column">
+<p><img data-src="assets/source/vibration-and-wave.svg"></p>
+</div></div>
+<div class="result">
+<p>振动曲线给出一个质点随时间的位移；波动曲线给出同一时刻各处质点的位移。</p>
+</div>
+</div>
+</section>
+
+<section id="l06-p014" class="title-slide slide level1 compact-figures lecture-slide" data-section="concepts" data-source-page="14">
+<h1>用波面与波线描述传播几何</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="active">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<p><strong>波线</strong>：表示传播方向的射线。<strong>波面（波阵面）</strong>：同一时刻相位相同的点组成的面。</p>
+<p><strong>波前</strong>：波源最初的振动状态所到达的最前面的波面。</p>
+<div class="columns pair">
+<div class="column">
+<p><img data-src="assets/source/image13.png"></p>
+<p><strong>平面波</strong>的波面是平面。</p>
+</div><div class="column">
+<p><img data-src="assets/source/image12.png"></p>
+<p><strong>球面波</strong>的波面是球面。</p>
+</div></div>
+<p>在各向同性均匀介质中，波线垂直于波面。</p>
+</div>
+</section>
+
+<section id="l06-p015" class="title-slide slide level1 lecture-slide" data-section="concepts" data-source-page="15">
+<h1>从不同角度给机械波分类</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="active">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>分类依据</th>
+<th>波的类型</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>质点振动相对传播的方向</td>
+<td>横波垂直，纵波平行</td>
+</tr>
+<tr class="even">
+<td>波面形状</td>
+<td>平面波、球面波、柱面波</td>
+</tr>
+<tr class="odd">
+<td>波形复杂程度</td>
+<td>简谐波、复波</td>
+</tr>
+<tr class="even">
+<td>持续时间</td>
+<td>连续波、脉冲波</td>
+</tr>
+<tr class="odd">
+<td>是否传播</td>
+<td>行波、驻波</td>
+</tr>
+</tbody>
+</table>
+<p>这些分类描述不同特征，可以同时用于同一列波。</p>
+</div>
+</section>
+
+<section id="l06-p016" class="title-slide slide level1 lecture-slide" data-section="concepts" data-source-page="16">
+<h1>波长反映空间周期性</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="active">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="definition">
+<p><strong>波长</strong> <span class="math inline">\lambda</span>：在同一时刻，沿一条波线相邻两个同相点之间的距离，如图中相邻两个斜率为正的过零点。</p>
+</div>
+<p><img data-src="assets/source/wavelength.svg" class="short-figure"></p>
+<div class="result">
+<p>波源完成一次全振动时，波向前传播一个波长。</p>
+</div>
+</div>
+</section>
+
+<section id="l06-p017" class="title-slide slide level1 quantity-comparison lecture-slide" data-section="concepts" data-source-page="17,18">
+<h1>周期、波速与波长怎样联系？</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="active">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column quantity-card">
+<h3 id="周期与频率">周期与频率</h3>
+<div class="equation"><span class="math display">T=\frac{2\pi}{\omega}=\frac{1}{\nu}.</span></div>
+<div class="quantity-explanation">
+<p><strong>周期</strong> <span class="math inline">T</span>：一个完整波形通过固定点所需的时间，也就是波传播一个波长所需的时间。</p>
+<p><strong>频率</strong> <span class="math inline">\nu</span>：单位时间通过固定点的完整波形数。</p>
+</div>
+<div class="result">
+<p>波的周期和频率等于波源的振动周期和频率；它们与介质性质无关。</p>
+</div>
+</div><div class="column">
+<div class="fragment quantity-card" data-fragment-index="0">
+<h3 id="波速与波长">波速与波长</h3>
+<div class="equation"><span class="math display">u=\frac{\lambda}{T}=\lambda\nu.</span></div>
+<div class="quantity-explanation">
+<p><strong>波速</strong> <span class="math inline">u</span>：某一振动状态（相位）在介质中传播的速度，也称为相速度。</p>
+<p>在本章的无色散弹性波模型中，波速由介质的弹性和惯性决定，与频率无关。</p>
+</div>
+<div class="result">
+<p>频率由波源决定，波速由介质决定，波长由二者共同决定。</p>
+</div>
+</div>
+</div></div>
+</div>
+</section>
+
+<section id="l06-medium-motion" class="title-slide slide level1 lecture-slide" data-section="concepts">
+<h1>横波与纵波中的质点运动和波形传播</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="active">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="wave-experiment course-interactive" data-wave-experiment="medium">
+
+</div>
+</div>
+</section>
+
+<section id="l06-p019" class="title-slide slide level1 compact-relationships lecture-slide" data-section="concepts" data-source-page="19">
+<h1>介质的弹性与惯性决定波速</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="active">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p>细长固体棒中的纵波：</p>
+<div class="equation"><span class="math display">u=\sqrt{\frac{E}{\rho}}.</span></div>
+<p>固体中的弹性横波：</p>
+<div class="equation"><span class="math display">u=\sqrt{\frac{G}{\rho}}.</span></div>
+<p>液体、气体中的纵波：</p>
+<div class="equation"><span class="math display">u=\sqrt{\frac{K}{\rho}}.</span></div>
+</div><div class="column">
+<p><span class="math inline">E</span>：杨氏模量；<span class="math inline">G</span>：切变模量；<span class="math inline">K</span>：体积模量；<span class="math inline">\rho</span>：密度。</p>
+<p><img data-src="assets/source/image18.png"></p>
+<p>在同一岩层中，地震纵波通常比横波快。监测站可用先到的纵波触发预警。</p>
+</div></div>
+</div>
+</section>
+
+<section id="l06-p019-context" class="title-slide slide level1 opening-closure lecture-slide" data-section="concepts" data-source-page="4,19">
+<h1>用传播速度与波的类型回答开场两问</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="active">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p><strong>为什么先看到闪电，再听到雷声？</strong></p>
+<p><img data-src="assets/source/image2.png"></p>
+<p>光的传播速度远大于声速。对同一次放电，光先到达，声音后到达；距离越远，通常间隔越长。</p>
+</div><div class="column">
+<p><strong>如何利用地震波探测内部结构？</strong></p>
+<p><img data-src="assets/source/image3.png"></p>
+<p>由地震波到达时间与传播路径推断内部波速。横波不能在液体中传播；某些路径无横波到达，是地球外核为液态的重要证据。</p>
+</div></div>
+</div>
+</section>
+
+<section id="l06-nav-function" class="title-slide slide level1 section-index lecture-slide" data-section="function" data-source-page="20">
+<h1>平面简谐波的波函数</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="active">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="section-index-layout"><div class="section-index-title"><div class="section-index-cn">目录</div><div class="section-index-en">CONTENTS</div></div><nav class="section-index-list"><a class="section-entry " href="#/l06-nav-concepts"><span class="section-number">01</span>基本概念</a><a class="section-entry is-current" href="#/l06-nav-function"><span class="section-number">02</span>波函数</a><a class="section-entry " href="#/l06-nav-energy"><span class="section-number">03</span>波的能量</a><a class="section-entry " href="#/l06-nav-huygens"><span class="section-number">04</span>惠更斯原理</a><a class="section-entry " href="#/l06-nav-interference"><span class="section-number">05</span>波的干涉</a><a class="section-entry " href="#/l06-nav-standing"><span class="section-number">06</span>驻波</a><a class="section-entry " href="#/l06-nav-doppler"><span class="section-number">07</span>多普勒效应</a></nav></div>
+<div class="section-bridge">
+<p>把传播延迟写进振动方程，就能描述不同位置、不同时间的位移。</p>
+</div>
+</div>
+</section>
+
+<section id="l06-p021" class="title-slide slide level1 lecture-slide" data-section="function" data-source-page="21">
+<h1>波函数同时依赖位置与时间</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="active">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<p><strong>简谐波</strong>：波源以及介质中各质点均作简谐振动。</p>
+<p>任何复杂波可以分解为简谐波的叠加；波面为平面的简谐波称为<strong>平面简谐波</strong>。</p>
+<div class="definition">
+<p>一维波函数 <span class="math inline">y=y(x,t)</span> 给出平衡位置为 <span class="math inline">x</span> 的质点在时刻 <span class="math inline">t</span> 的振动位移。</p>
+</div>
+<p>以下考察无衰减的平面简谐波。已知传播速度和一点的振动，怎样求另一点的振动？</p>
+<p><img data-src="assets/source/wave-origin.svg" class="short-figure"></p>
+</div>
+</section>
+
+<section id="l06-p022" class="title-slide slide level1 lecture-slide" data-section="function" data-source-page="22">
+<h1>正向传播意味着下游振动延迟</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="active">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p>波沿 <span class="math inline">x</span> 轴正向传播，原点的振动为</p>
+<div class="equation"><span class="math display">y_O=A\cos(\omega t+\varphi).</span></div>
+<p>传播到下游 <span class="math inline">x&gt;0</span> 处所需时间为 <span class="math inline">\Delta t=x/u</span>。</p>
+<p>该处在 <span class="math inline">t</span> 时刻重现原点的较早状态 <span class="math inline">y_O(t-x/u)</span>。</p>
+</div><div class="column">
+<p><img data-src="assets/source/wave-origin.svg"></p>
+</div></div>
+<div class="fragment result" data-fragment-index="0">
+<div class="equation"><span class="math display">y(x,t)=A\cos\!\left[\omega\left(t-\frac{x}{u}\right)+\varphi\right].</span></div>
+</div>
+</div>
+</section>
+
+<section id="l06-p023" class="title-slide slide level1 lecture-slide" data-section="function" data-source-page="23">
+<h1>负向传播时相位中的空间项变号</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="active">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<p>沿 <span class="math inline">x</span> 轴负向传播，<span class="math inline">x&gt;0</span> 处的振动比原点提前 <span class="math inline">x/u</span>。</p>
+<div class="columns pair">
+<div class="column">
+<p>沿 <span class="math inline">x</span> 正向传播：</p>
+<div class="equation"><span class="math display">y=A\cos\!\left[\omega\left(t-\frac{x}{u}\right)+\varphi\right].</span></div>
+<p>沿 <span class="math inline">x</span> 负向传播：</p>
+<div class="equation"><span class="math display">y=A\cos\!\left[\omega\left(t+\frac{x}{u}\right)+\varphi\right].</span></div>
+</div><div class="column">
+<p><img data-src="assets/source/wave-negative.svg"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l06-p024" class="title-slide slide level1 lecture-slide" data-section="function" data-source-page="24">
+<h1>角波数表示单位长度的相位变化</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="active">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<p>由 <span class="math inline">\omega=2\pi/T</span>、<span class="math inline">u=\lambda/T</span>，定义<strong>角波数</strong></p>
+<div class="equation"><span class="math display">k=\frac{\omega}{u}=\frac{2\pi}{\lambda}.</span></div>
+<div class="result">
+<p>沿 <span class="math inline">x</span> 正向传播的简谐波：</p>
+<div class="equation"><span class="math display">y(x,t)=A\cos(\omega t-kx+\varphi).</span></div>
+</div>
+<p>沿传播方向每增加一个波长，相位落后 <span class="math inline">2\pi</span>。</p>
+<p><img data-src="assets/source/phase-distance.svg" class="diagram-strip"></p>
+</div>
+</section>
+
+<section id="l06-p025" class="title-slide slide level1 lecture-slide" data-section="function" data-source-page="25">
+<h1>练习一：坐标原点改变时怎样写波函数？</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="active">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="question-box">
+<p>一列平面简谐波沿 <span class="math inline">x</span> 正向传播，已知 <span class="math inline">P</span> 点振动为 <span class="math inline">y_P=A\cos(\omega t+\varphi)</span>。</p>
+<ol type="1">
+<li>分别按图中的两种坐标写波函数；</li>
+<li>写出位于 <span class="math inline">P</span> 点下游、距 <span class="math inline">P</span> 为 <span class="math inline">b</span> 的 <span class="math inline">Q</span> 点振动方程。</li>
+</ol>
+</div>
+<p><img data-src="assets/source/ex-coordinate.svg" class="short-figure"></p>
+</div>
+</section>
+
+<section id="l06-p026" class="title-slide slide level1 coordinate-answer lecture-slide" data-section="function" data-source-page="26,27">
+<h1>练习一：坐标改变，传播延迟不变</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="active">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p><strong>坐标一：原点与 <span class="math inline">P</span> 重合</strong></p>
+<div class="equation"><span class="math display">y_O=A\cos(\omega t+\varphi).</span></div>
+<div class="equation"><span class="math display">y=A\cos\!\left[\omega\left(t-\frac{x}{u}\right)+\varphi\right].</span></div>
+<p><strong>坐标二：<span class="math inline">P</span> 的坐标为 <span class="math inline">l</span></strong></p>
+<div class="equation"><span class="math display">y_O=A\cos\!\left[\omega\left(t+\frac{l}{u}\right)+\varphi\right].</span></div>
+<div class="equation"><span class="math display">y=A\cos\!\left[\omega\left(t-\frac{x-l}{u}\right)+\varphi\right].</span></div>
+</div><div class="column">
+<p><img data-src="assets/source/ex-coordinate.svg" class="short-figure"></p>
+<div class="fragment" data-fragment-index="0">
+<p>坐标一中 <span class="math inline">x_Q=b</span>，坐标二中 <span class="math inline">x_Q=l+b</span>。</p>
+<p>分别代入各自的波函数，都得到</p>
+<div class="equation"><span class="math display">y_Q=A\cos\!\left[\omega\left(t-\frac{b}{u}\right)+\varphi\right].</span></div>
+<div class="result">
+<p><span class="math inline">Q</span> 点重复 <span class="math inline">P</span> 点在 <span class="math inline">b/u</span> 之前的振动；坐标改变不改变这一传播延迟。</p>
+</div>
+</div>
+</div></div>
+</div>
+</section>
+
+<section id="l06-p028" class="title-slide slide level1 slice-comparison lecture-slide" data-section="function" data-source-page="28,29">
+<h1>固定位置看振动，固定时刻看波形</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="active">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column slice-card">
+<h3 id="固定位置-xx_0质点振动">固定位置
+<span class="math inline">x=x_0</span>：质点振动</h3>
+<div class="equation"><span class="math display">y(t)=A\cos\!\left[\omega t+\left(\varphi-\frac{2\pi x_0}{\lambda}\right)\right].</span></div>
+<p><img data-src="assets/source/fixed-x.svg"></p>
+<p><span class="math inline">x_0</span> 处初相为 <span class="math inline">\varphi-2\pi x_0/\lambda</span>。</p>
+<div class="result">
+<p>沿正向传播，<span class="math inline">x_0</span> 越大，相位落后越多。</p>
+</div>
+</div><div class="column">
+<div class="fragment slice-card" data-fragment-index="0">
+<h3 id="固定时刻-tt_0位移分布">固定时刻
+<span class="math inline">t=t_0</span>：位移分布</h3>
+<div class="equation"><span class="math display">y(x)=A\cos[\omega(t_0-x/u)+\varphi].</span></div>
+<p><img data-src="assets/source/fixed-t.svg"></p>
+<p>相位差为 <span class="math inline">\Delta\varphi=\varphi_2-\varphi_1=-\frac{2\pi}{\lambda}(x_2-x_1)</span>。</p>
+<div class="result">
+<p>若 <span class="math inline">\Delta x=\lambda</span>，两质点的振动状态相同；波长是空间周期。</p>
+</div>
+</div>
+</div></div>
+</div>
+</section>
+
+<section id="l06-wave-views" class="title-slide slide level1 lecture-slide" data-section="function">
+<h1>行波的空间波形与质点振动</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="active">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<iframe data-wave-views="" src="activities/wave-views.html?embed=1" title="右行简谐波：空间波形与质点 P 的时间曲线" style="display:block;width:100%;height:534px;max-width:none;max-height:none;border:0">
+</iframe>
+<script src="activities/wave-views-embed.js" defer=""></script>
+</div>
+</section>
+
+<section id="l06-p030" class="title-slide slide level1 compact-visual lecture-slide" data-section="function" data-source-page="30,31">
+<h1>同一振动状态随波形向前移动</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="active">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<p>经过 <span class="math inline">\Delta t</span>，原先在 <span class="math inline">x</span> 处的状态传播到 <span class="math inline">x+u\Delta t</span>：</p>
+<div class="equation"><span class="math display">\begin{aligned}
+y(x+u\Delta t,t+\Delta t)
+&amp;=A\cos\!\left[\omega\left(t+\Delta t-\frac{x+u\Delta t}{u}\right)+\varphi\right]\\
+&amp;=y(x,t).
+\end{aligned}</span></div>
+<p><img data-src="assets/source/wave-translation.svg" class="short-figure"></p>
+<div class="result">
+<p>波形整体沿传播方向平移 <span class="math inline">\Delta x=u\Delta t</span>，这类波称为<strong>行波</strong>。</p>
+</div>
+</div>
+</section>
+
+<section id="l06-p032" class="title-slide slide level1 lecture-slide" data-section="function" data-source-page="32">
+<h1>练习二：由某时刻波形求波函数</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="active">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<div class="question-box">
+<p>长线上的简谐横波向左传播，波速为 <span class="math inline">20\,\mathrm{m/s}</span>。图为 <span class="math inline">t=0</span> 的波形。</p>
+<p>求振幅、波长、周期、波函数及质点振动速度。</p>
+</div>
+</div><div class="column">
+<p><img data-src="assets/source/ex-left-wave.svg"></p>
+</div></div>
+<div class="fragment" data-fragment-index="0">
+<div class="equation"><span class="math display">A=0.040\,\mathrm m,\quad\lambda=0.40\,\mathrm m,\quad T=\frac{\lambda}{u}=0.020\,\mathrm s.</span></div>
+</div>
+</div>
+</section>
+
+<section id="l06-p033" class="title-slide slide level1 phase-answer lecture-slide" data-section="function" data-source-page="33">
+<h1>练习二：由传播方向确定原点运动方向</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="active">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p><span class="math inline">t=0</span> 时原点向上运动，故 <span class="math inline">\varphi=-\pi/2</span>；向左传播使用 <span class="math inline">t+x/u</span>。</p>
+<p><img data-src="assets/source/ex-left-wave.svg"></p>
+</div><div class="column">
+<div class="equation"><span class="math display">y=0.040\cos\!\left(100\pi t+5\pi x-\frac{\pi}{2}\right)\,\mathrm m.</span></div>
+<div class="fragment" data-fragment-index="0">
+<p>质点振动速度为</p>
+<div class="equation"><span class="math display">v=\frac{\partial y}{\partial t}=4\pi\cos(100\pi t+5\pi x)\,\mathrm{m/s}.</span></div>
+</div>
+</div></div>
+<div class="fragment result" data-fragment-index="1">
+<p>波速为 <span class="math inline">20\,\mathrm{m/s}</span>；质点速度随位置和时间变化，其最大值约为 <span class="math inline">12.6\,\mathrm{m/s}</span>。</p>
+</div>
+</div>
+</section>
+
+<section id="l06-p034" class="title-slide slide level1 reference-coordinate lecture-slide" data-section="function" data-source-page="34">
+<h1>练习三：由非原点的振动求波函数</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="active">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="question-box">
+<p>平面简谐波沿 <span class="math inline">x</span> 正向传播，波长为 <span class="math inline">\lambda</span>。在 <span class="math inline">x_0=\lambda/4</span> 处，<span class="math inline">y_{x_0}=A\cos\omega t</span>。</p>
+<p>写出波函数，并在同一坐标图中画出 <span class="math inline">t=T</span> 与 <span class="math inline">t=5T/4</span> 的波形。</p>
+</div>
+<div class="fragment" data-fragment-index="0">
+<p><span class="math inline">x</span> 处相对于 <span class="math inline">x_0</span> 的传播延迟为 <span class="math inline">(x-\lambda/4)/u</span>，因此</p>
+<div class="equation"><span class="math display">y=A\cos\!\left[\omega\left(t-\frac{x-\lambda/4}{u}\right)\right]
+=A\cos\!\left(\omega t-\frac{2\pi x}{\lambda}+\frac{\pi}{2}\right).</span></div>
+<p><img data-src="assets/source/ex-reference-coordinate.svg" class="diagram-strip"></p>
+<p>代回已知位置 <span class="math inline">x=x_0=\lambda/4</span>，空间项与附加初相抵消，恢复 <span class="math inline">y_{x_0}=A\cos\omega t</span>。</p>
+</div>
+</div>
+</section>
+
+<section id="l06-p035" class="title-slide slide level1 lecture-slide" data-section="function" data-source-page="35">
+<h1>练习三：四分之一周期后平移四分之一波长</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="active">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="equation"><span class="math display">t=T:\quad y=A\sin\frac{2\pi x}{\lambda}.</span></div>
+<div class="equation"><span class="math display">t=\frac{5T}{4}:\quad y=-A\cos\frac{2\pi x}{\lambda}.</span></div>
+<p><img data-src="assets/source/ex-phase-wave.svg" class="short-figure"></p>
+<div class="result">
+<p>后一个波形由前一个波形沿传播方向平移 <span class="math inline">\lambda/4</span> 得到。</p>
+</div>
+</div>
+</section>
+
+<section id="l06-p036" class="title-slide slide level1 lecture-slide" data-section="function" data-source-page="36">
+<h1>练习四：由两个时刻的波形判断传播</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="active">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<div class="question-box">
+<p>I 为初始波形，II 为 <span class="math inline">0.50\,\mathrm s</span> 后的波形。 周期 <span class="math inline">T&gt;1\,\mathrm s</span>，振幅 <span class="math inline">A=0.010\,\mathrm m</span>。</p>
+<p>求波函数和 <span class="math inline">x_A=1.0\,\mathrm{cm}</span> 处的振动方程。</p>
+</div>
+</div><div class="column">
+<p><img data-src="assets/source/ex-two-curves.svg"></p>
+</div></div>
+<div class="fragment" data-fragment-index="0">
+<p><span class="math inline">0.50\,\mathrm s</span> 小于半个周期，波形平移不足半个波长。图中左移需 <span class="math inline">3.0\,\mathrm{cm}</span>，故取右移 <span class="math inline">1.0\,\mathrm{cm}</span>。</p>
+<p><span class="math inline">\lambda=0.040\,\mathrm m</span>，<span class="math inline">u=0.010/0.50=0.020\,\mathrm{m/s}</span>，故 <span class="math inline">T=2.0\,\mathrm s</span>，<span class="math inline">\omega=\pi\,\mathrm{rad/s}</span>。</p>
+</div>
+</div>
+</section>
+
+<section id="l06-p037" class="title-slide slide level1 phase-vector-answer lecture-slide" data-section="function" data-source-page="37">
+<h1>练习四：原点初相与指定点的振动</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="active">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p>原点初始位移为零且向下运动，初相为 <span class="math inline">\varphi=\pi/2</span>。</p>
+<div class="equation"><span class="math display">y_O=0.010\cos\!\left(\pi t+\frac{\pi}{2}\right)\,\mathrm m.</span></div>
+</div><div class="column">
+<p><img data-src="assets/source/phase-vector.svg" class="half-figure"></p>
+</div></div>
+<div class="equation"><span class="math display">y=0.010\cos\!\left[\pi\left(t-\frac{x}{0.020}\right)+\frac{\pi}{2}\right]\,\mathrm m.</span></div>
+<div class="fragment result" data-fragment-index="0">
+<p>代入 <span class="math inline">x_A=0.010\,\mathrm m</span>：</p>
+<div class="equation"><span class="math display">y_A=0.010\cos(\pi t)\,\mathrm m.</span></div>
+</div>
+</div>
+</section>
+
+<section id="l06-p038" class="title-slide slide level1 long-equations lecture-slide" data-section="function" data-source-page="38">
+<h1>波函数满足波动微分方程</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="active">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<p>从 <span class="math inline">y=A\cos[\omega(t-x/u)+\varphi]</span> 分别对时间和空间求二阶偏导：</p>
+<div class="equation"><span class="math display">\frac{\partial^2y}{\partial t^2}=-A\omega^2\cos\!\left[\omega\left(t-\frac{x}{u}\right)+\varphi\right],</span></div>
+<div class="equation"><span class="math display">\frac{\partial^2y}{\partial x^2}=-\frac{A\omega^2}{u^2}\cos\!\left[\omega\left(t-\frac{x}{u}\right)+\varphi\right].</span></div>
+<div class="fragment result" data-fragment-index="0">
+<div class="equation"><span class="math display">\frac{\partial^2y}{\partial x^2}=\frac1{u^2}\frac{\partial^2y}{\partial t^2}.</span></div>
+</div>
+</div>
+</section>
+
+<section id="l06-p039" class="title-slide slide level1 lecture-slide" data-section="function" data-source-page="39">
+<h1>三维空间中的波动方程</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="active">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<p>物理量 <span class="math inline">\psi(x,y,z,t)</span> 在三维均匀介质中传播时，波动方程为</p>
+<div class="equation"><span class="math display">\frac{\partial^2\psi}{\partial x^2}+\frac{\partial^2\psi}{\partial y^2}+\frac{\partial^2\psi}{\partial z^2}
+=\frac1{u^2}\frac{\partial^2\psi}{\partial t^2}.</span></div>
+<p>定义<strong>拉普拉斯算符</strong></p>
+<div class="equation"><span class="math display">\nabla^2=\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}+\frac{\partial^2}{\partial z^2}.</span></div>
+<div class="result">
+<div class="equation"><span class="math display">\nabla^2\psi=\frac1{u^2}\frac{\partial^2\psi}{\partial t^2}.</span></div>
+</div>
+<p>该形式可用于力学量或电学量等不同物理量的波动。</p>
+</div>
+</section>
+
+<section id="l06-nav-energy" class="title-slide slide level1 section-index lecture-slide" data-section="energy" data-source-page="40">
+<h1>波的能量</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="active">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="section-index-layout"><div class="section-index-title"><div class="section-index-cn">目录</div><div class="section-index-en">CONTENTS</div></div><nav class="section-index-list"><a class="section-entry " href="#/l06-nav-concepts"><span class="section-number">01</span>基本概念</a><a class="section-entry " href="#/l06-nav-function"><span class="section-number">02</span>波函数</a><a class="section-entry is-current" href="#/l06-nav-energy"><span class="section-number">03</span>波的能量</a><a class="section-entry " href="#/l06-nav-huygens"><span class="section-number">04</span>惠更斯原理</a><a class="section-entry " href="#/l06-nav-interference"><span class="section-number">05</span>波的干涉</a><a class="section-entry " href="#/l06-nav-standing"><span class="section-number">06</span>驻波</a><a class="section-entry " href="#/l06-nav-doppler"><span class="section-number">07</span>多普勒效应</a></nav></div>
+<div class="section-bridge">
+<p>质元之间相互作用，使振动状态传播，也使能量在介质中传递。</p>
+</div>
+</div>
+</section>
+
+<section id="l06-p041" class="title-slide slide level1 propagation-views lecture-slide" data-section="energy" data-source-page="41">
+<h1>机械波同时传播振动状态、相位与能量</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="active">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<p>机械振动通过弹性介质传播，形成机械波。同一过程可从三个角度认识：</p>
+<div class="columns three-columns pair">
+<div class="definition">
+<p>振动状态的传播</p>
+</div><div class="definition">
+<p>相位的传播</p>
+</div><div class="definition">
+<p>能量的传播</p>
+</div>
+</div>
+<p><img data-src="assets/source/image4.gif" class="propagation-figure"></p>
+<div class="result">
+<p>在本章无色散平面简谐波模型中，三者的传播速度均等于波速 <span class="math inline">u</span>。</p>
+</div>
+</div>
+</section>
+
+<section id="l06-p042" class="title-slide slide level1 lecture-slide" data-section="energy" data-source-page="42">
+<h1>介质元的动能由振动速度决定</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="active">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p>考察直棒中的平面简谐纵波，体积元 <span class="math inline">\Delta V=S\Delta x</span>，质量为</p>
+<div class="equation"><span class="math display">\Delta m=\rho\Delta V.</span></div>
+<p>令 <span class="math inline">\theta=\omega(t-x/u)+\varphi</span>，则</p>
+<div class="equation"><span class="math display">v=\frac{\partial y}{\partial t}=-A\omega\sin\theta.</span></div>
+</div><div class="column">
+<p><img data-src="assets/source/image34.png"></p>
+</div></div>
+<div class="result">
+<div class="equation"><span class="math display">\Delta E_k=\frac12v^2\Delta m=\frac12\rho A^2\omega^2\sin^2\theta\,\Delta V.</span></div>
+</div>
+</div>
+</section>
+
+<section id="l06-p043" class="title-slide slide level1 long-equations lecture-slide" data-section="energy" data-source-page="43">
+<h1>介质元的弹性势能由相对形变决定</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="active">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<p>沿用直棒中的纵波。固定某一时刻 <span class="math inline">t</span>，质元两端的位移之差是棒段的伸长量：</p>
+<div class="equation"><span class="math display">\Delta y=y(x+\Delta x,t)-y(x,t),\qquad
+\frac{\Delta y}{\Delta x}\approx\frac{\partial y}{\partial x}.</span></div>
+<p>位移的斜率给出应变。正应力为杨氏模量 <span class="math inline">E</span> 乘应变，乘截面积 <span class="math inline">S</span> 得到轴向内力。</p>
+<div class="equation"><span class="math display">\begin{aligned}
+ F &amp;= ES\frac{\Delta y}{\Delta x}=k\Delta y,\qquad k=\frac{ES}{\Delta x},\\
+ \Delta E_p&amp;=\frac12k(\Delta y)^2
+    =\frac12ES\Delta x\left(\frac{\partial y}{\partial x}\right)^2.
+\end{aligned}</span></div>
+<p>又有 <span class="math inline">\Delta V=S\Delta x</span>、<span class="math inline">u^2=E/\rho</span> 和 <span class="math inline">\partial y/\partial x=(A\omega/u)\sin\theta</span>，因此</p>
+<div class="fragment result" data-fragment-index="0">
+<div class="equation"><span class="math display">\Delta E_p=\frac12\rho A^2\omega^2\sin^2\theta\,\Delta V.</span></div>
+</div>
+</div>
+</section>
+
+<section id="l06-p044" class="title-slide slide level1 energy-comparison lecture-slide" data-section="energy" data-source-page="44,45">
+<h1>行波质元的动能与势能为什么同相？</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="active">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<div class="equation"><span class="math display">\Delta E_k=\Delta E_p=\frac12\rho A^2\omega^2\sin^2\theta\,\Delta V.</span></div>
+<div class="equation"><span class="math display">\Delta E=\Delta E_k+\Delta E_p=\rho A^2\omega^2\sin^2\theta\,\Delta V.</span></div>
+<div class="result">
+<p>同一质元的动能、势能在任一时刻相等，总能量随时间周期变化。</p>
+</div>
+<p>单个质元与相邻质元交换能量，并非孤立体系，机械能不守恒。</p>
+</div><div class="column">
+<div class="fragment" data-fragment-index="0">
+<p><strong>最大位移处</strong>：位移曲线的空间斜率为零，两端的位移几乎相同。此处 <span class="math inline">v=0</span>、应变为零，故 <span class="math inline">\Delta E_k=\Delta E_p=0</span>。</p>
+<p><strong>平衡位置处</strong>：振动速度和局部应变的绝对值最大，动能、势能均最大。</p>
+<p><img data-src="assets/source/energy-shape.svg"></p>
+</div>
+</div></div>
+</div>
+</section>
+
+<section id="l06-p046" class="title-slide slide level1 energy-density lecture-slide" data-section="energy" data-source-page="46,47">
+<h1>从瞬时形变到平均能量密度</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="active">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p>取 <span class="math inline">\varphi=0</span>，<span class="math inline">\theta=\omega(t-x/u)</span>。</p>
+<div class="equation"><span class="math display">y=A\cos\theta,\qquad v=-A\omega\sin\theta.</span></div>
+<p>当 <span class="math inline">\theta=(2n+1)\pi/2</span>，质点经过平衡位置，<span class="math inline">|v|=A\omega</span> 最大。</p>
+<div class="equation"><span class="math display">\left|\frac{\partial y}{\partial x}\right|=\left|\frac{A\omega}{u}\sin\theta\right|=\frac{A\omega}{u}.</span></div>
+<div class="result">
+<p>此时弹性形变也最大；同理，动能最小时势能也最小。</p>
+</div>
+</div><div class="column">
+<div class="fragment" data-fragment-index="0">
+<p><strong>能量密度</strong>是单位体积介质中的波动能量：</p>
+<div class="equation"><span class="math display">w=\frac{\Delta E}{\Delta V}=\rho A^2\omega^2\sin^2\!\left[\omega\left(t-\frac{x}{u}\right)+\varphi\right].</span></div>
+<p>在一个周期内取平均：</p>
+<div class="equation"><span class="math display">\overline w=\frac1T\int_0^T w\,\mathrm dt.</span></div>
+<div class="result">
+<div class="equation"><span class="math display">\overline w=\frac12\rho A^2\omega^2.</span></div>
+</div>
+</div>
+</div></div>
+</div>
+</section>
+
+<section id="l06-p048" class="title-slide slide level1 lecture-slide" data-section="energy" data-source-page="48">
+<h1>能流与波强描述单位时间传递的能量</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="active">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p><strong>能流</strong>：单位时间通过某面积的能量。</p>
+<div class="equation"><span class="math display">\mathrm dP=wu\,\mathrm dS_\perp.</span></div>
+<p>平均能流：</p>
+<div class="equation"><span class="math display">\mathrm d\overline P=\overline w u\,\mathrm dS_\perp.</span></div>
+</div><div class="column">
+<p><img data-src="assets/source/energy-flux.svg"></p>
+</div></div>
+<div class="result">
+<p><strong>平均能流密度（波强）</strong></p>
+<div class="equation"><span class="math display">I=\frac{\mathrm d\overline P}{\mathrm dS_\perp}=\overline w u=\frac12\rho u\omega^2A^2.</span></div>
+</div>
+</div>
+</section>
+
+<section id="l06-p049" class="title-slide slide level1 lecture-slide" data-section="energy" data-source-page="49">
+<h1>实际介质吸收使振幅与强度衰减</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="active">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p>能流与能流密度的关系：</p>
+<div class="equation"><span class="math display">\overline P=\int\vec I\cdot\mathrm d\vec S.</span></div>
+<p>振幅的吸收规律：</p>
+<div class="equation"><span class="math display">\mathrm dA=-\alpha A\,\mathrm dx,\quad A=A_0e^{-\alpha x}.</span></div>
+<p>由于 <span class="math inline">I\propto A^2</span>，</p>
+<div class="equation"><span class="math display">I=I_0e^{-2\alpha x}.</span></div>
+</div><div class="column">
+<p><img data-src="assets/source/absorption.svg"></p>
+<p><span class="math inline">\alpha</span> 为吸收系数，与介质性质、温度及频率有关。</p>
+</div></div>
+</div>
+</section>
+
+<section id="l06-p050" class="title-slide slide level1 lecture-slide" data-section="energy" data-source-page="50">
+<h1>练习：平面波的振幅怎样随传播距离变化？</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="active">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="question-box">
+<p>不考虑吸收，在均匀、各向同性介质中，证明平面波振幅保持不变；再求球面简谐波振幅随距离的变化及波函数。</p>
+</div>
+<div class="columns pair">
+<div class="column">
+<div class="fragment" data-fragment-index="0">
+<p>平面波的两波面面积相等，<span class="math inline">S_1=S_2</span>。</p>
+<p>由能量守恒，<span class="math inline">I_1S_1T=I_2S_2T</span>。</p>
+<p>故 <span class="math inline">I_1=I_2</span>，进而 <span class="math inline">A_1=A_2</span>。</p>
+</div>
+</div><div class="column">
+<p><img data-src="assets/source/plane-conservation.svg"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l06-p051" class="title-slide slide level1 lecture-slide" data-section="energy" data-source-page="51">
+<h1>球面波的振幅与距离成反比</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="active">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p>球面面积为 <span class="math inline">S=4\pi r^2</span>。由能量守恒，</p>
+<div class="equation"><span class="math display">I_1S_1=I_2S_2,</span></div>
+<div class="equation"><span class="math display">A_1^2r_1^2=A_2^2r_2^2.</span></div>
+<p>因此 <span class="math inline">A(r)\propto1/r</span>、<span class="math inline">I(r)\propto1/r^2</span>。</p>
+</div><div class="column">
+<p><img data-src="assets/source/sphere-conservation.svg"></p>
+</div></div>
+<div class="result">
+<p>球面简谐波可写为</p>
+<div class="equation"><span class="math display">y(r,t)=\frac{C}{r}\cos\!\left[\omega\left(t-\frac r u\right)+\varphi\right].</span></div>
+</div>
+</div>
+</section>
+
+<section id="l06-p052" class="title-slide slide level1 lecture-slide" data-section="energy" data-source-page="52">
+<h1>由频率区分可听声、超声与次声</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="active">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<p>空气中的声波是由声振动激起的纵波；纵波可在固体、液体、气体中传播。</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>频率范围</th>
+<th>名称</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\nu&lt;20\,\mathrm{Hz}</span></td>
+<td>次声波</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">20\,\mathrm{Hz}\le\nu\le20\,\mathrm{kHz}</span></td>
+<td>通常的可听声范围</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\nu&gt;20\,\mathrm{kHz}</span></td>
+<td>超声波</td>
+</tr>
+</tbody>
+</table>
+<p>听觉还取决于声音强度与个体差异。</p>
+</div>
+</section>
+
+<section id="l06-p053" class="title-slide slide level1 lecture-slide" data-section="energy" data-source-page="53">
+<h1>声强与频率共同影响听觉</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="active">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<p><strong>声强</strong>是垂直于传播方向的单位面积上的平均能流：</p>
+<div class="equation"><span class="math display">I=\frac12\rho u\omega^2A^2.</span></div>
+<p><strong>听阈</strong>是人耳能听到的最低声强。例如：</p>
+<ul>
+<li><span class="math inline">100\,\mathrm{Hz}</span>：约 <span class="math inline">10^{-8}\,\mathrm{W/m^2}</span>；</li>
+<li><span class="math inline">1000\,\mathrm{Hz}</span>：约 <span class="math inline">10^{-12}\,\mathrm{W/m^2}</span>。</li>
+</ul>
+<p><strong>痛阈</strong>是人耳能忍受的最高声强；对 <span class="math inline">1000\,\mathrm{Hz}</span> 声波，约为 <span class="math inline">1\,\mathrm{W/m^2}</span>。</p>
+</div>
+</section>
+
+<section id="l06-p054" class="title-slide slide level1 lecture-slide" data-section="energy" data-source-page="54">
+<h1>声强级使用对数标度</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="active">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<p>声强范围很宽，因此用对数标度。参考声强为 <span class="math inline">I_0=10^{-12}\,\mathrm{W/m^2}</span>。</p>
+<div class="definition">
+<p><strong>声强级</strong></p>
+<div class="equation"><span class="math display">L=\lg\frac{I}{I_0}\;(\mathrm B)=10\lg\frac{I}{I_0}\;(\mathrm{dB}).</span></div>
+</div>
+<p>分贝（dB）是贝尔的十分之一。约 <span class="math inline">1\,\mathrm{dB}</span> 是可分辨声强级差的量级。</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">声强和参考值之比</th>
+<th style="text-align: right;"><span class="math inline">I/I_0=1</span></th>
+<th style="text-align: right;"><span class="math inline">I/I_0=10</span></th>
+<th style="text-align: right;"><span class="math inline">I/I_0=100</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">声强级</td>
+<td style="text-align: right;"><span class="math inline">0\,\mathrm{dB}</span></td>
+<td style="text-align: right;"><span class="math inline">10\,\mathrm{dB}</span></td>
+<td style="text-align: right;"><span class="math inline">20\,\mathrm{dB}</span></td>
+</tr>
+</tbody>
+</table>
+<p>声强每变为原来的十倍，声强级增加 <span class="math inline">10\,\mathrm{dB}</span>。</p>
+</div>
+</section>
+
+<section id="l06-p055" class="title-slide slide level1 sound-table lecture-slide" data-section="energy" data-source-page="55">
+<h1>常见声音的声强与声强级</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="active">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>声音</th>
+<th style="text-align: right;">声强 / <span class="math inline">\mathrm{W/m^2}</span></th>
+<th style="text-align: right;">声强级 / dB</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>引起听觉伤害的声音</td>
+<td style="text-align: right;"><span class="math inline">100</span></td>
+<td style="text-align: right;">140</td>
+</tr>
+<tr class="even">
+<td>炮声</td>
+<td style="text-align: right;"><span class="math inline">1</span></td>
+<td style="text-align: right;">120</td>
+</tr>
+<tr class="odd">
+<td>引起痛觉的声音</td>
+<td style="text-align: right;"><span class="math inline">1</span></td>
+<td style="text-align: right;">120</td>
+</tr>
+<tr class="even">
+<td>钻岩机或铆钉机</td>
+<td style="text-align: right;"><span class="math inline">10^{-2}</span></td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="odd">
+<td>闹市车声</td>
+<td style="text-align: right;"><span class="math inline">10^{-5}</span></td>
+<td style="text-align: right;">70</td>
+</tr>
+<tr class="even">
+<td>通常的谈话</td>
+<td style="text-align: right;"><span class="math inline">10^{-6}</span></td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr class="odd">
+<td>耳语</td>
+<td style="text-align: right;"><span class="math inline">10^{-10}</span></td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td>树叶沙沙声</td>
+<td style="text-align: right;"><span class="math inline">10^{-11}</span></td>
+<td style="text-align: right;">10</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="l06-p056" class="title-slide slide level1 frequency-applications lecture-slide" data-section="energy" data-source-page="56,57">
+<h1>超声与次声：频率怎样影响传播和应用？</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="active">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p><strong>超声：高频、短波长</strong></p>
+<p>频率高、波长短、定向性好；在一些材料中穿透能力强，在杂质和介质分界面处反射明显。</p>
+<div class="columns three-columns application-pictures pair">
+<div class="column">
+<p><img data-src="assets/source/image166.jpeg"></p>
+<p><strong>声呐</strong></p>
+</div><div class="column">
+<p><img data-src="assets/source/image167.gif"></p>
+<p><strong>B超检查</strong></p>
+</div><div class="column">
+<p><img data-src="assets/source/image168.jpeg"></p>
+<p><strong>超声探伤</strong></p>
+</div></div>
+</div><div class="column">
+<div class="fragment" data-fragment-index="0">
+<p><strong>次声：低频、长波长</strong></p>
+<p>次声波频率低、波长长，遇到与其波长相比很大的障碍物时，才会出现显著的几何反射与折射。</p>
+<p>在适当的大气条件下，低频声吸收较弱，可以传播很远，并可绕过建筑物等障碍。</p>
+<p>与周围物体共振时，可以发生显著的能量交换。</p>
+<p>人体低频振动也可测量：研究者记录耳道内低于 <span class="math inline">20\,\mathrm{Hz}</span> 的声压变化，提取心率和心律信息。</p>
+</div>
+</div></div>
+</div>
+</section>
+
+<section id="l06-nav-huygens" class="title-slide slide level1 section-index lecture-slide" data-section="huygens" data-source-page="58">
+<h1>惠更斯原理</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="active">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="section-index-layout"><div class="section-index-title"><div class="section-index-cn">目录</div><div class="section-index-en">CONTENTS</div></div><nav class="section-index-list"><a class="section-entry " href="#/l06-nav-concepts"><span class="section-number">01</span>基本概念</a><a class="section-entry " href="#/l06-nav-function"><span class="section-number">02</span>波函数</a><a class="section-entry " href="#/l06-nav-energy"><span class="section-number">03</span>波的能量</a><a class="section-entry is-current" href="#/l06-nav-huygens"><span class="section-number">04</span>惠更斯原理</a><a class="section-entry " href="#/l06-nav-interference"><span class="section-number">05</span>波的干涉</a><a class="section-entry " href="#/l06-nav-standing"><span class="section-number">06</span>驻波</a><a class="section-entry " href="#/l06-nav-doppler"><span class="section-number">07</span>多普勒效应</a></nav></div>
+<div class="section-bridge">
+<p>已知某时刻的波前，用子波构造下一时刻的波前，研究传播方向的变化。</p>
+</div>
+</div>
+</section>
+
+<section id="l06-p059" class="title-slide slide level1 huygens-principle lecture-slide" data-section="huygens" data-source-page="59">
+<h1>波前上每一点都可以作为子波波源</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="active">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<div class="definition">
+<p><strong>惠更斯原理</strong>：波前上的各点都可看作发射子波的波源；以后任一时刻，这些子波的包络面就是新的波前。</p>
+</div>
+</div><div class="column">
+<p><img data-src="assets/source/image213.png"></p>
+</div></div>
+<p><img data-src="assets/source/huygens-construction.svg" class="construction-flow"></p>
+</div>
+</section>
+
+<section id="l06-p060" class="title-slide slide level1 huygens-fronts lecture-slide" data-section="huygens" data-source-page="60">
+<h1>用子波构造平面波与球面波的新波前</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="active">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<p>经过 <span class="math inline">\Delta t</span>，每个子波的半径为 <span class="math inline">u\Delta t</span>；作各子波的公共包络面。</p>
+<div class="columns pair">
+<div class="column">
+<p><img data-src="assets/source/huygens-plane.svg"></p>
+</div><div class="column">
+<p><img data-src="assets/source/huygens-sphere.svg"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l06-p061" class="title-slide slide level1 lecture-slide" data-section="huygens" data-source-page="61">
+<h1>衍射使波绕过障碍物边缘</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="active">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="definition">
+<p><strong>衍射</strong>：波在传播过程中遇到障碍物时，绕过其边缘向后传播的现象。</p>
+</div>
+<div class="columns pair">
+<div class="column">
+<p><img data-src="assets/source/image220.gif"></p>
+<p>计算机模拟的水波衍射。</p>
+</div><div class="column">
+<p><img data-src="assets/source/diffraction-house.svg"></p>
+<p>“室内讲话，墙外有耳”。</p>
+</div></div>
+</div>
+</section>
+
+<section id="l06-p062" class="title-slide slide level1 lecture-slide" data-section="huygens" data-source-page="62">
+<h1>缝宽与波长之比决定衍射是否显著</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="active">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<p><img data-src="assets/source/diffraction-widths.svg" class="wide-figure"></p>
+<div class="result">
+<p>衍射是否显著主要取决于缝宽或障碍尺寸 <span class="math inline">a</span> 与波长之比 <span class="math inline">a/\lambda</span>；尺寸与波长相近时，衍射更明显。</p>
+</div>
+</div>
+</section>
+
+<section id="l06-p063" class="title-slide slide level1 lecture-slide" data-section="huygens" data-source-page="63">
+<h1>思考：在山后听广播与看电视，哪个更容易？</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="active">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="question-box">
+<p>广播台和电视台都在山前。广播无线电波波长约为 <span class="math inline">200\text{—}600\,\mathrm m</span>，电视无线电波波长约为 <span class="math inline">1\text{—}10\,\mathrm m</span>。按衍射解释山后的接收差别。</p>
+</div>
+<p><img data-src="assets/source/image221.jpeg" class="short-figure"></p>
+<div class="fragment result" data-fragment-index="0">
+<p>广播波长较长，与山体尺度更接近，绕射更明显，因此在该比较条件下听广播更容易。</p>
+</div>
+</div>
+</section>
+
+<section id="l06-p064" class="title-slide slide level1 lecture-slide" data-section="huygens" data-source-page="64">
+<h1>由惠更斯作图得到反射定律</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="active">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p><img data-src="assets/source/reflection.svg"></p>
+</div><div class="column">
+<p>平面波入射到两介质界面；入射波面与界面均垂直于图面。</p>
+<p><span class="math inline">A</span> 先到界面并发出反射子波。经过 <span class="math inline">\Delta t</span>，入射波从 <span class="math inline">B</span> 到 <span class="math inline">C</span>；以 <span class="math inline">A</span> 为中心的子波传播到 <span class="math inline">D</span>。两段路程都是 <span class="math inline">u\Delta t</span>：</p>
+<div class="equation"><span class="math display">BC=AD,\qquad AC\sin i=AC\sin r.</span></div>
+<p>两个直角三角形共用 <span class="math inline">AC</span>，其中 <span class="math inline">i,r</span> 分别是入射角与反射角。故</p>
+<div class="result">
+<p><strong>反射角等于入射角。</strong></p>
+</div>
+</div></div>
+</div>
+</section>
+
+<section id="l06-p065" class="title-slide slide level1 lecture-slide" data-section="huygens" data-source-page="65">
+<h1>折射角由两介质波速比决定</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="active">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p>由作图几何关系：</p>
+<div class="equation"><span class="math display">BC=u_1\Delta t=AC\sin i,</span></div>
+<div class="equation"><span class="math display">AD=u_2\Delta t=AC\sin r.</span></div>
+<p>因此</p>
+<div class="equation"><span class="math display">\frac{\sin i}{\sin r}=\frac{u_1}{u_2}=n_{21}.</span></div>
+</div><div class="column">
+<p><img data-src="assets/source/refraction.svg"></p>
+</div></div>
+<p><span class="math inline">n_{21}</span> 为介质2相对于介质1的折射率，对给定两介质及所讨论波为定值。</p>
+</div>
+</section>
+
+<section id="l06-nav-interference" class="title-slide slide level1 section-index lecture-slide" data-section="interference" data-source-page="66">
+<h1>波的干涉</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="active">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="section-index-layout"><div class="section-index-title"><div class="section-index-cn">目录</div><div class="section-index-en">CONTENTS</div></div><nav class="section-index-list"><a class="section-entry " href="#/l06-nav-concepts"><span class="section-number">01</span>基本概念</a><a class="section-entry " href="#/l06-nav-function"><span class="section-number">02</span>波函数</a><a class="section-entry " href="#/l06-nav-energy"><span class="section-number">03</span>波的能量</a><a class="section-entry " href="#/l06-nav-huygens"><span class="section-number">04</span>惠更斯原理</a><a class="section-entry is-current" href="#/l06-nav-interference"><span class="section-number">05</span>波的干涉</a><a class="section-entry " href="#/l06-nav-standing"><span class="section-number">06</span>驻波</a><a class="section-entry " href="#/l06-nav-doppler"><span class="section-number">07</span>多普勒效应</a></nav></div>
+<div class="section-bridge">
+<p>先把两列波在同一点引起的振动相加，再由相位差判断稳定的加强和减弱。</p>
+</div>
+</div>
+</section>
+
+<section id="l06-p067" class="title-slide slide level1 lecture-slide" data-section="interference" data-source-page="67,68">
+<h1>线性波相遇时叠加，相遇后各自传播</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="active">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p>几列波相遇后，仍保持各自原有的频率、波长、振动方向和传播方向。</p>
+<div class="result">
+<p>在相遇处，各质点的位移等于各列波单独引起的位移之和。</p>
+</div>
+<p>例如，多种声音同时传播，我们仍能分辨各个声源。</p>
+</div><div class="column">
+<div class="fragment" data-fragment-index="0">
+<p><strong>振动叠加</strong>讨论一个质点；<strong>波的叠加</strong>同时发生在相遇区域内的许多质点上。</p>
+<p>波强较小、介质响应近似线性时，波动方程满足线性关系，叠加原理成立。</p>
+</div>
+<p><img data-src="assets/source/image222.gif" class="short-figure"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l06-p069" class="title-slide slide level1 lecture-slide" data-section="interference" data-source-page="69">
+<h1>相干波形成稳定的加强与减弱分布</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="active">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p>两列波满足：</p>
+<ul>
+<li>频率相同；</li>
+<li>振动方向相同；</li>
+<li>相遇点的相位差恒定。</li>
+</ul>
+<p>其叠加使某些点始终加强，另一些点始终减弱或抵消，这称为<strong>干涉</strong>。</p>
+</div><div class="column">
+<p><img data-src="assets/source/interference-fronts.svg"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l06-p070" class="title-slide slide level1 local-amplitudes lecture-slide" data-section="interference" data-source-page="70">
+<h1>从波源相位和传播路程求相遇点振动</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="active">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p>波源振动：</p>
+<div class="equation"><span class="math display">y_{10}=A_{10}\cos(\omega t+\varphi_1),</span></div>
+<div class="equation"><span class="math display">y_{20}=A_{20}\cos(\omega t+\varphi_2).</span></div>
+<p>传播到 <span class="math inline">P</span> 点，振幅记为 <span class="math inline">A_1,A_2</span>：</p>
+<div class="equation"><span class="math display">y_1=A_1\cos(\omega t+\varphi_1-kr_1),</span></div>
+<div class="equation"><span class="math display">y_2=A_2\cos(\omega t+\varphi_2-kr_2).</span></div>
+</div><div class="column">
+<p><img data-src="assets/source/interference-paths.svg"></p>
+<p><span class="math inline">A_1,A_2</span> 是到达 <span class="math inline">P</span> 的振幅，须计入传播衰减；并非源振幅 <span class="math inline">A_{10},A_{20}</span>。</p>
+<p><span class="math inline">P</span> 点同方向、同频率振动叠加：</p>
+<div class="equation"><span class="math display">y=y_1+y_2=A\cos(\omega t+\varphi).</span></div>
+</div></div>
+</div>
+</section>
+
+<section id="l06-p071" class="title-slide slide level1 long-equations lecture-slide" data-section="interference" data-source-page="71">
+<h1>相位差决定合振幅与合强度</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="active">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<p>相遇点的相位差为</p>
+<div class="equation"><span class="math display">\Delta\varphi=\varphi_2-\varphi_1-\frac{2\pi}{\lambda}(r_2-r_1).</span></div>
+<p>合振幅满足</p>
+<div class="equation"><span class="math display">A^2=A_1^2+A_2^2+2A_1A_2\cos\Delta\varphi.</span></div>
+<div class="fragment result" data-fragment-index="0">
+<p>若两波同频、同振动方向且沿同一方向传播，<span class="math inline">I\propto A^2</span> 给出该方向的平均能流密度：</p>
+<div class="equation"><span class="math display">I=I_1+I_2+2\sqrt{I_1I_2}\cos\Delta\varphi.</span></div>
+<p>反向传播形成驻波时，不能用局部振幅平方代替净能流。</p>
+</div>
+</div>
+</section>
+
+<section id="l06-p072" class="title-slide slide level1 lecture-slide" data-section="interference" data-source-page="72">
+<h1>非相干叠加与相干叠加的强度不同</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="active">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<p>沿用两波同向传播、同振动方向的条件，强度关系为：</p>
+<p><strong>非相干波</strong>：干涉项的时间平均为零，</p>
+<div class="equation"><span class="math display">I=I_1+I_2.</span></div>
+<p><strong>相干波</strong>：保留固定的相位差，</p>
+<div class="equation"><span class="math display">I=I_1+I_2+2\sqrt{I_1I_2}\cos\Delta\varphi.</span></div>
+<div class="result">
+<p>同频率、同振动方向、相位差恒定，才能形成稳定的干涉分布。</p>
+</div>
+</div>
+</section>
+
+<section id="l06-p073" class="title-slide slide level1 long-equations interference-extrema lecture-slide" data-section="interference" data-source-page="73">
+<h1>相长与相消干涉的条件</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="active">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<p>同频、同振动方向的两波，在相遇点有以下合振幅；强度式另限两波同向传播。</p>
+<div class="columns pair">
+<div class="column">
+<p><strong>相长：同相叠加</strong></p>
+<div class="equation"><span class="math display">\Delta\varphi=2n\pi,\quad A_{\max}=A_1+A_2.</span></div>
+<div class="equation"><span class="math display">I_{\max}=(\sqrt{I_1}+\sqrt{I_2})^2.</span></div>
+<p><img data-src="assets/source/interference-constructive.svg" class="short-figure"></p>
+</div><div class="column">
+<p><strong>相消：反相叠加</strong></p>
+<div class="equation"><span class="math display">\Delta\varphi=(2n+1)\pi,\quad A_{\min}=|A_1-A_2|.</span></div>
+<div class="equation"><span class="math display">I_{\min}=(\sqrt{I_1}-\sqrt{I_2})^2.</span></div>
+<p><img data-src="assets/source/interference-destructive.svg" class="short-figure"></p>
+</div></div>
+<p>图示两波在观察点等幅；只有到达振幅相等，反相时才完全抵消。<span class="math inline">n\in\mathbb Z</span>。</p>
+</div>
+</section>
+
+<section id="l06-p074" class="title-slide slide level1 lecture-slide" data-section="interference" data-source-page="74">
+<h1>同相波源的干涉条件可用波程差表示</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="active">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<p>定义<strong>波程差</strong> <span class="math inline">\delta=r_2-r_1</span>。</p>
+<div class="equation"><span class="math display">\Delta\varphi=\varphi_2-\varphi_1-\frac{2\pi\delta}{\lambda}.</span></div>
+<p>同相波源满足 <span class="math inline">\varphi_2=\varphi_1</span>，于是</p>
+<div class="equation"><span class="math display">\begin{aligned}
+\delta=n\lambda&amp;\quad\text{相长干涉},\\
+\delta=(2n+1)\frac\lambda2&amp;\quad\text{相消干涉},\qquad n\in\mathbb Z.
+\end{aligned}</span></div>
+<div class="result">
+<p>空间位置通过波程差决定干涉加强或减弱；波源非同相时，还须保留源相位差。</p>
+</div>
+</div>
+</section>
+
+<section id="l06-p075" class="title-slide slide level1 lecture-slide" data-section="interference" data-source-page="75">
+<h1>练习：两反相波源之间哪些点静止？</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="active">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="question-box">
+<p><span class="math inline">A,B</span> 两波源振幅相等、频率均为 <span class="math inline">100\,\mathrm{Hz}</span>，相位差为 <span class="math inline">\pi</span>，相距 <span class="math inline">30\,\mathrm m</span>。波速为 <span class="math inline">400\,\mathrm{m/s}</span>。</p>
+<p>采用不计几何扩散与吸收的一维波模型。求两波源连线之间因相消干涉而静止的各点位置。</p>
+</div>
+<p><img data-src="assets/source/image239.png" class="short-figure"></p>
+</div>
+</section>
+
+<section id="l06-p076" class="title-slide slide level1 lecture-slide" data-section="interference" data-source-page="75,76">
+<h1>两列波在同一点的路程分别为两段距离</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="active">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<p>在题设不衰减的一维模型中，两波到各点的振幅仍相等。取 <span class="math inline">A</span> 为原点，<span class="math inline">B</span> 坐标为 <span class="math inline">30\,\mathrm m</span>，<span class="math inline">0&lt;x&lt;30\,\mathrm m</span>。</p>
+<div class="equation"><span class="math display">y_A=A\cos(\omega t+\varphi+\pi-kx),</span></div>
+<div class="equation"><span class="math display">y_B=A\cos[\omega t+\varphi-k(30-x)].</span></div>
+<div class="fragment" data-fragment-index="0">
+<p><span class="math inline">\lambda=u/\nu=4\,\mathrm m</span>。相消条件为</p>
+<div class="equation"><span class="math display">\pi-\frac{2\pi x}{\lambda}+\frac{2\pi(30-x)}{\lambda}=(2n+1)\pi.</span></div>
+</div>
+<div class="fragment result" data-fragment-index="1">
+<div class="equation"><span class="math display">x=15+2n\;\mathrm m\quad\Rightarrow\quad x=1,3,5,\ldots,29\;\mathrm m.</span></div>
+</div>
+</div>
+</section>
+
+<section id="l06-p077" class="title-slide slide level1 lecture-slide" data-section="interference" data-source-page="77">
+<h1>练习：不同路程与反相波源共同决定干涉</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="active">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<div class="question-box">
+<p>两相干波源频率均为 <span class="math inline">100\,\mathrm{Hz}</span>；<span class="math inline">S_1</span> 为波峰时 <span class="math inline">S_2</span> 为波谷。两波到达 <span class="math inline">P</span> 点的振幅均为 <span class="math inline">5\,\mathrm{cm}</span>。</p>
+<p>波速 <span class="math inline">10\,\mathrm{m/s}</span>，图中两直角边为 <span class="math inline">15\,\mathrm m</span>、<span class="math inline">20\,\mathrm m</span>。求 <span class="math inline">P</span> 点干涉结果。</p>
+</div>
+</div><div class="column">
+<p><img data-src="assets/source/ex-interference-triangle.svg"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l06-p077-answer" class="title-slide slide level1 lecture-slide" data-section="interference" data-source-page="77">
+<h1>练习：奇数倍的相位差产生完全相消</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="active">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p>由直角三角形得 <span class="math inline">r_1=15\,\mathrm m</span>、<span class="math inline">r_2=25\,\mathrm m</span>。</p>
+<div class="equation"><span class="math display">\lambda=\frac u\nu=0.10\,\mathrm m,\qquad\varphi_2-\varphi_1=\pi.</span></div>
+<div class="equation"><span class="math display">\Delta\varphi=\pi-2\pi\frac{25-15}{0.10}=-199\pi.</span></div>
+<div class="result">
+<p>两波在 <span class="math inline">P</span> 点反相，且振幅相等，故合振幅 <span class="math inline">A=0</span>，发生完全相消干涉。</p>
+</div>
+</div><div class="column">
+<p><img data-src="assets/source/ex-interference-triangle.svg"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l06-p078" class="title-slide slide level1 muffler-answer lecture-slide" data-section="interference" data-source-page="78,79">
+<h1>练习：干涉消声器需要多大的路程差？</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="active">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<div class="question-box">
+<p>声波在 <span class="math inline">A</span> 点分成两路，在 <span class="math inline">B</span> 点相遇。要消除 <span class="math inline">300\,\mathrm{Hz}</span> 的排气噪声，弯道与直管的长度差至少为多少？声速为 <span class="math inline">340\,\mathrm{m/s}</span>。</p>
+</div>
+<p><img data-src="assets/source/ex-muffler.svg" class="short-figure"></p>
+<p>理想化假设：两路到 <span class="math inline">B</span> 等幅，除路程外无附加相位差。先写相消条件。</p>
+</div><div class="column">
+<div class="fragment" data-fragment-index="0">
+<p>两路声波的源相位相同，故相消条件为</p>
+<div class="equation"><span class="math display">\Delta r=(2n+1)\frac\lambda2,\qquad n=0,1,2,\ldots.</span></div>
+<p>最小正路程差对应 <span class="math inline">n=0</span>：</p>
+<div class="equation"><span class="math display">\begin{aligned}\Delta r_{\min}&amp;=\frac\lambda2=\frac u{2\nu}\\&amp;=\frac{340}{2\times300}\,\mathrm m\approx0.57\,\mathrm m.\end{aligned}</span></div>
+<div class="result">
+<p>串联不同长度差的管道，可针对不同频率实现消声。</p>
+</div>
+</div>
+</div></div>
+</div>
+</section>
+
+<section id="l06-nav-standing" class="title-slide slide level1 section-index lecture-slide" data-section="standing" data-source-page="80">
+<h1>驻波</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="active">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="section-index-layout"><div class="section-index-title"><div class="section-index-cn">目录</div><div class="section-index-en">CONTENTS</div></div><nav class="section-index-list"><a class="section-entry " href="#/l06-nav-concepts"><span class="section-number">01</span>基本概念</a><a class="section-entry " href="#/l06-nav-function"><span class="section-number">02</span>波函数</a><a class="section-entry " href="#/l06-nav-energy"><span class="section-number">03</span>波的能量</a><a class="section-entry " href="#/l06-nav-huygens"><span class="section-number">04</span>惠更斯原理</a><a class="section-entry " href="#/l06-nav-interference"><span class="section-number">05</span>波的干涉</a><a class="section-entry is-current" href="#/l06-nav-standing"><span class="section-number">06</span>驻波</a><a class="section-entry " href="#/l06-nav-doppler"><span class="section-number">07</span>多普勒效应</a></nav></div>
+<div class="section-bridge">
+<p>反向传播的相干波可以形成固定的波节和波腹；用边界条件确定允许的振动模式。</p>
+</div>
+</div>
+</section>
+
+<section id="l06-p081" class="title-slide slide level1 lecture-slide" data-section="standing" data-source-page="81">
+<h1>用图样“看见”声音</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="active">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<p>板上的细沙聚成线条，标出振幅很小的位置。接下来用一维驻波解释静止点怎样形成。</p>
+<p><img data-src="assets/source/image240.gif" class="wide-figure"></p>
+</div>
+</section>
+
+<section id="l06-p082" class="title-slide slide level1 lecture-slide" data-section="standing" data-source-page="82">
+<h1>两列相同的反向行波可以形成驻波</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="active">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="definition">
+<p>振幅、频率、波速相同的两列相干波，沿同一直线向相反方向传播，其叠加形成一种特殊干涉现象：<strong>驻波</strong>。</p>
+</div>
+<div class="columns pair">
+<div class="column">
+<p><img data-src="assets/source/image241.gif"></p>
+</div><div class="column">
+<p><img data-src="assets/source/image242.gif"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l06-p083" class="title-slide slide level1 lecture-slide" data-section="standing" data-source-page="83">
+<h1>驻波方程分离为空间因子与时间因子</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="active">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<p>设两反向行波为</p>
+<div class="equation"><span class="math display">y_1=A\cos(\omega t-kx),\qquad y_2=A\cos(\omega t+kx).</span></div>
+<div class="result">
+<div class="equation"><span class="math display">y=y_1+y_2=2A\cos(kx)\cos(\omega t).</span></div>
+</div>
+<p>该函数一般不满足 <span class="math inline">y(x+u\Delta t,t+\Delta t)=y(x,t)</span>，不是平移传播的行波。</p>
+<p>更一般地，若原来两波具有初相 <span class="math inline">\varphi_1,\varphi_2</span>，其合成是</p>
+<div class="equation"><span class="math display">y=2A\cos\!\left(kx+\frac{\varphi_2-\varphi_1}{2}\right)
+\cos\!\left(\omega t+\frac{\varphi_1+\varphi_2}{2}\right).</span></div>
+</div>
+</section>
+
+<section id="l06-p084" class="title-slide slide level1 lecture-slide" data-section="standing" data-source-page="84">
+<h1>驻波各点频率相同，振幅随位置改变</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="active">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<div class="equation"><span class="math display">y=2A\cos(kx)\cos\omega t.</span></div>
+<p>除波节外，各点作同频简谐振动，振幅为</p>
+<div class="equation"><span class="math display">A(x)=|2A\cos(kx)|.</span></div>
+<p>其振动频率等于原行波频率；波节始终静止。</p>
+</div><div class="column">
+<p><img data-src="assets/source/standing-amplitude.svg"></p>
+</div></div>
+<div class="result">
+<p>驻波表现为介质各点的稳定振动，而非波形整体向前传播。</p>
+</div>
+</div>
+</section>
+
+<section id="l06-p085" class="title-slide slide level1 lecture-slide" data-section="standing" data-source-page="85,86">
+<h1>波腹、波节的位置与间距</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="active">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p><strong>波腹：振幅最大</strong></p>
+<div class="equation"><span class="math display">|\cos kx|=1,\quad A(x)=2A,</span></div>
+<div class="equation"><span class="math display">x=n\frac\lambda2,\quad n\in\mathbb Z.</span></div>
+</div><div class="column">
+<p><strong>波节：振幅为零</strong></p>
+<div class="equation"><span class="math display">\cos kx=0,\quad A(x)=0,</span></div>
+<div class="equation"><span class="math display">x=(2n+1)\frac\lambda4.</span></div>
+</div></div>
+<div class="fragment" data-fragment-index="0">
+<div class="columns pair">
+<div class="column">
+<p>相邻波腹或波节间距均为 <span class="math inline">\lambda/2</span>；相邻波腹与波节间距为 <span class="math inline">\lambda/4</span>。</p>
+<p>测量波腹或波节间距可求波长，再由 <span class="math inline">u=\lambda\nu</span> 求波速。</p>
+</div><div class="column">
+<p><img data-src="assets/source/standing-spacing.svg" class="short-figure"></p>
+</div></div>
+</div>
+</div>
+</section>
+
+<section id="l06-p087" class="title-slide slide level1 standing-phase lecture-slide" data-section="standing" data-source-page="87">
+<h1>同一波段同相，相邻波段反相</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="active">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p>驻波 <span class="math inline">y=2A\cos kx\cos\omega t</span> 的时间因子对各点相同，空间因子的符号决定相位。</p>
+<ul>
+<li>同一对相邻波节之间，<span class="math inline">\cos kx</span> 同号，各点振动同相；</li>
+<li>跨过一个波节，<span class="math inline">\cos kx</span> 变号，两侧振动反相。</li>
+</ul>
+</div><div class="column">
+<p><img data-src="assets/source/standing-phase.svg"></p>
+</div></div>
+<div class="result">
+<p>驻波是分段振动：同一波段同时经过平衡位置、同时达到最大位移，相邻波段运动方向相反。</p>
+</div>
+</div>
+</section>
+
+<section id="l06-p088" class="title-slide slide level1 lecture-slide" data-section="standing" data-source-page="88">
+<h1>驻波能量在波节与波腹附近交替集中</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="active">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p>各质点同时经过平衡位置时，介质形变为零：能量为动能，集中在波腹附近。</p>
+<p>各质点同时达到最大位移时，动能为零：弹性势能集中在波节附近。</p>
+<p>一个波段内，动能与势能不断相互转换。</p>
+</div><div class="column">
+<p><img data-src="assets/source/standing-energy.svg"></p>
+</div></div>
+<div class="result">
+<p>理想驻波没有净的平均能流向外传播；局部能量仍在相邻区域间往复交换。</p>
+</div>
+</div>
+</section>
+
+<section id="l06-standing-flux" class="title-slide slide level1 lecture-slide" data-section="standing">
+<h1>驻波的局部能量与瞬时能流</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="active">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="standing-flux course-interactive" data-standing-flux="">
+
+</div>
+</div>
+</section>
+
+<section id="l06-p089" class="title-slide slide level1 lecture-slide" data-section="standing" data-source-page="89">
+<h1>反射相位取决于两介质的特性阻抗</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="active">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<p><strong>特性阻抗</strong> <span class="math inline">Z=\rho u</span>。<span class="math inline">Z</span> 较大者称为波密介质，较小者称为波疏介质。</p>
+<div class="columns pair">
+<div class="column">
+<p>位移波从波疏介质垂直入射到波密介质时，反射位移有 <span class="math inline">\pi</span> 的相位突变，称为<strong>半波损失</strong>。</p>
+<p>固定端极限下形成波节；反射点始终不动。</p>
+</div><div class="column">
+<p><img data-src="assets/source/fixed-reflection.svg"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l06-p090" class="title-slide slide level1 boundary-comparison lecture-slide" data-section="standing" data-source-page="90">
+<h1>由端点约束比较固定端与自由端反射</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="active">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p><strong>固定端：位移必须为零</strong></p>
+<p><img data-src="assets/source/fixed-string-end.svg" class="short-figure"></p>
+<p>入射与反射位移在端点相互抵消：</p>
+<div class="equation"><span class="math display">y_{\mathrm r}=-y_{\mathrm i}\quad\text{（端点处）}.</span></div>
+<p>反射有半波损失，端点为波节。</p>
+</div><div class="column">
+<p><strong>自由端：端点横向合力为零</strong></p>
+<p><img data-src="assets/source/free-string-end.svg" class="short-figure"></p>
+<p>弦在端点斜率为零，反射位移同相：</p>
+<div class="equation"><span class="math display">y_{\mathrm r}=y_{\mathrm i}\quad\text{（端点处）}.</span></div>
+<p>反射无半波损失，端点为波腹。</p>
+</div></div>
+<p>波密到波疏的位移反射不反相，自由端为其极限。“半波损失”仅指反射。</p>
+</div>
+</section>
+
+<section id="l06-pulse-reflection" class="title-slide slide level1 lecture-slide" data-section="standing">
+<h1>弦上位移脉冲的端点反射</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="active">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="wave-experiment course-interactive" data-wave-experiment="pulse">
+
+</div>
+</div>
+</section>
+
+<section id="l06-boundary-lab" class="title-slide slide level1 lecture-slide" data-section="standing">
+<h1>理想弦的端点反射与驻波</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="active">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="boundary-lab course-interactive" data-boundary-lab="">
+
+</div>
+</div>
+</section>
+
+<section id="l06-p091" class="title-slide slide level1 lecture-slide" data-section="standing" data-source-page="91">
+<h1>练习：反射后形成的驻波</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="active">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="question-box">
+<p>入射波在原点的振动为 <span class="math inline">y_O=A\cos\omega t</span>，沿 <span class="math inline">x</span> 正向传播，在距原点 <span class="math inline">d=5\lambda</span> 的刚性墙面反射。</p>
+<p>求驻波方程，以及 <span class="math inline">0\le x\le d</span> 内波节与波腹的位置。</p>
+</div>
+<p><img data-src="assets/source/image265.png" class="short-figure"></p>
+<p>先求入射波在墙面的振动，加入反射相位突变，再写反向传播的反射波。</p>
+</div>
+</section>
+
+<section id="l06-p092a" class="title-slide slide level1 long-equations lecture-slide" data-section="standing" data-source-page="92">
+<h1>由墙面反射相位写出反射波</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="active">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<p>入射波为 <span class="math inline">y_i=A\cos(\omega t-kx)</span>。</p>
+<p>在墙面 <span class="math inline">d=5\lambda</span>，</p>
+<div class="equation"><span class="math display">y_i(d,t)=A\cos(\omega t-10\pi).</span></div>
+<p>刚性反射增加 <span class="math inline">\pi</span> 相位差：</p>
+<div class="equation"><span class="math display">y_r(d,t)=A\cos(\omega t-11\pi).</span></div>
+<p>反射波沿负向传播：</p>
+<div class="equation"><span class="math display">y_r(x,t)=A\cos[\omega t-11\pi-k(d-x)]=-A\cos(\omega t+kx).</span></div>
+</div>
+</section>
+
+<section id="l06-p092b" class="title-slide slide level1 wall-context lecture-slide" data-section="standing" data-source-page="92">
+<h1>叠加入射波与反射波求驻波节点</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="active">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="equation"><span class="math display">\begin{aligned}
+y&amp;=A\cos(\omega t-kx)-A\cos(\omega t+kx)\\
+&amp;=2A\sin(kx)\sin\omega t.
+\end{aligned}</span></div>
+<div class="result">
+<p>波节：<span class="math inline">x=n\lambda/2</span>，<span class="math inline">n=0,1,\ldots,10</span>。</p>
+<p>波腹：<span class="math inline">x=n\lambda/2+\lambda/4</span>，<span class="math inline">n=0,1,\ldots,9</span>。</p>
+</div>
+<p>在本例的合成波中，原点与墙面均为波节。</p>
+<p><img data-src="assets/source/image265.png" class="short-figure"></p>
+</div>
+</section>
+
+<section id="l06-p093" class="title-slide slide level1 lecture-slide" data-section="standing" data-source-page="93">
+<h1>两端固定弦的简正模式</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="active">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p>弦线两端必须为波节，因而弦长只能等于半波长的整数倍：</p>
+<div class="equation"><span class="math display">L=n\frac\lambda2,\qquad n=1,2,3,\ldots.</span></div>
+<p>对应的本征频率为</p>
+<div class="equation"><span class="math display">\nu_n=\frac u{\lambda_n}=n\frac u{2L}.</span></div>
+<p>读右图：<span class="math inline">n=1</span> 时两端之间只有一个波腹，<span class="math inline">\lambda_1=2L</span>；再多放入一个半波，模式编号就增一。</p>
+</div><div class="column">
+<p><img data-src="assets/source/image276.png"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l06-nav-doppler" class="title-slide slide level1 section-index lecture-slide" data-section="doppler" data-source-page="94">
+<h1>多普勒效应</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="active">多普勒效应</a></nav>
+<div class="s-body">
+<div class="section-index-layout"><div class="section-index-title"><div class="section-index-cn">目录</div><div class="section-index-en">CONTENTS</div></div><nav class="section-index-list"><a class="section-entry " href="#/l06-nav-concepts"><span class="section-number">01</span>基本概念</a><a class="section-entry " href="#/l06-nav-function"><span class="section-number">02</span>波函数</a><a class="section-entry " href="#/l06-nav-energy"><span class="section-number">03</span>波的能量</a><a class="section-entry " href="#/l06-nav-huygens"><span class="section-number">04</span>惠更斯原理</a><a class="section-entry " href="#/l06-nav-interference"><span class="section-number">05</span>波的干涉</a><a class="section-entry " href="#/l06-nav-standing"><span class="section-number">06</span>驻波</a><a class="section-entry is-current" href="#/l06-nav-doppler"><span class="section-number">07</span>多普勒效应</a></nav></div>
+<div class="section-bridge">
+<p>波源运动改变介质中的波长，观察者运动改变接收波面的速率；两种作用要分别计算。</p>
+</div>
+</div>
+</section>
+
+<section id="l06-p095" class="title-slide slide level1 media-slide lecture-slide" data-section="doppler" data-source-page="95">
+<h1>汽车经过时为什么“跑调”？</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="active">多普勒效应</a></nav>
+<div class="s-body">
+<video id="v-car" class="course-video" controls="" preload="metadata" poster="assets/source/image283.png" src="assets/source/media3.mp4">
+</video>
+<button class="media-action course-interactive" data-play-media="v-car">
+播放
+</button>
+<p>注意汽车靠近与远离时，接收声音的音调怎样改变。</p>
+</div>
+</section>
+
+<section id="l06-p096" class="title-slide slide level1 lecture-slide" data-section="doppler" data-source-page="96">
+<h1>运动波源前方波长缩短、后方波长增大</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="active">多普勒效应</a></nav>
+<div class="s-body">
+<p><img data-src="assets/source/image284.jpeg" class="wide-figure"></p>
+<p>水面上的运动波源提供了观察波面疏密变化的直观例子。</p>
+</div>
+</section>
+
+<section id="l06-p097" class="title-slide slide level1 lecture-slide" data-section="doppler" data-source-page="97">
+<h1>多普勒效应比较波源频率与接收频率</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="active">多普勒效应</a></nav>
+<div class="s-body">
+<div class="definition">
+<p>波源与观察者运动时，观察者接收到的频率可能高于或低于波源频率，这称为<strong>多普勒效应</strong>。</p>
+</div>
+<p><img data-src="assets/source/doppler-frame.svg" class="short-figure"></p>
+<p><span class="math inline">\nu_S</span>：波源频率；<span class="math inline">\nu_R</span>：接收频率；<span class="math inline">u</span>：波速；<span class="math inline">v_S,v_R</span>：各自相对于介质的速度大小。</p>
+<p>以下先讨论沿波源与观察者连线的运动。</p>
+</div>
+</section>
+
+<section id="l06-p098" class="title-slide slide level1 lecture-slide" data-section="doppler" data-source-page="98">
+<h1>波源静止时，观察者运动改变接收速率</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="active">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p>观察者接近波源，单位时间遇到的波面更多：</p>
+<div class="equation"><span class="math display">\nu_R=\frac{u+v_R}{\lambda}=\frac{u+v_R}{u}\nu_S&gt;\nu_S.</span></div>
+<p>远离波源时：</p>
+<div class="equation"><span class="math display">\nu_R=\frac{u-v_R}{u}\nu_S&lt;\nu_S.</span></div>
+</div><div class="column">
+<p><img data-src="assets/source/image285.png"></p>
+</div></div>
+<div class="result">
+<p>介质中的波长不变；接近取分子加号，远离取减号。</p>
+</div>
+</div>
+</section>
+
+<section id="l06-p099" class="title-slide slide level1 lecture-slide" data-section="doppler" data-source-page="99">
+<h1>观察者静止时，波源运动改变波长</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="active">多普勒效应</a></nav>
+<div class="s-body">
+<p>波源每经过一个周期向观察者移动 <span class="math inline">v_ST</span>，前方波长缩短为</p>
+<div class="equation"><span class="math display">\lambda'=\lambda-v_ST=\frac{u-v_S}{\nu_S}.</span></div>
+<p>因此接近时</p>
+<div class="equation"><span class="math display">\nu_R=\frac u{\lambda'}=\frac{u}{u-v_S}\nu_S&gt;\nu_S.</span></div>
+<div class="result">
+<p>波源远离时，波长增大，<span class="math inline">\nu_R=u\nu_S/(u+v_S)&lt;\nu_S</span>。</p>
+</div>
+</div>
+</section>
+
+<section id="l06-p100" class="title-slide slide level1 media-slide lecture-slide" data-section="doppler" data-source-page="100">
+<h1>波源静止时的同心波面</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="active">多普勒效应</a></nav>
+<div class="s-body">
+<p>观察波源静止时，各方向的波面间距是否相同。</p>
+<video id="v-doppler-a" class="course-video" controls="" preload="metadata" poster="assets/source/image327.png" src="assets/source/media4.mov">
+</video>
+<button class="media-action course-interactive" data-play-media="v-doppler-a">
+播放波源静止演示
+</button>
+</div>
+</section>
+
+<section id="l06-p100b" class="title-slide slide level1 media-slide lecture-slide" data-section="doppler" data-source-page="100">
+<h1>亚声速运动改变前后方波面间距</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="active">多普勒效应</a></nav>
+<div class="s-body">
+<p>波源速度小于波速。与上页比较前方、后方的波面间距，以及接收频率的变化。</p>
+<video id="v-doppler-b" class="course-video" controls="" preload="metadata" poster="assets/source/image328.png" src="assets/source/media5.mov">
+</video>
+<button class="media-action course-interactive" data-play-media="v-doppler-b">
+播放运动波源演示
+</button>
+</div>
+</section>
+
+<section id="l06-p101" class="title-slide slide level1 doppler-signs lecture-slide" data-section="doppler" data-source-page="101">
+<h1>波源与观察者运动的作用分别进入分母与分子</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="active">多普勒效应</a></nav>
+<div class="s-body">
+<div class="result">
+<div class="equation"><span class="math display">\nu_R=\frac{u\pm v_R}{u\mp v_S}\nu_S.</span></div>
+</div>
+<div class="columns pair">
+<div class="column definition">
+<h3 id="分子观察者的运动">分子：观察者的运动</h3>
+<p>向波源运动取 <span class="math inline">+</span>；</p>
+<p>背离波源取 <span class="math inline">-</span>。</p>
+</div><div class="column definition">
+<h3 id="分母波源的运动">分母：波源的运动</h3>
+<p>向观察者运动取 <span class="math inline">-</span>；</p>
+<p>背离观察者取 <span class="math inline">+</span>。</p>
+</div></div>
+<p>两个符号独立判断。公式用于沿连线的亚声速运动，所有速度均相对介质。</p>
+<p>相互接近时接收频率升高，相互远离时降低。</p>
+</div>
+</section>
+
+<section id="l06-doppler-compare" class="title-slide slide level1 lecture-slide" data-section="doppler">
+<h1>波源或观察者运动引起的多普勒效应</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="active">多普勒效应</a></nav>
+<div class="s-body">
+<div class="doppler-lab course-interactive" data-doppler-compare="">
+
+</div>
+</div>
+</section>
+
+<section id="l06-p102" class="title-slide slide level1 lecture-slide" data-section="doppler" data-source-page="102">
+<h1>练习：利用反射超声波测量车速</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="active">多普勒效应</a></nav>
+<div class="s-body">
+<div class="question-box">
+<p>固定波源发出 <span class="math inline">100\,\mathrm{kHz}</span> 的超声波。汽车迎着波源驶来，与波源同处的接收器收到汽车反射波频率为 <span class="math inline">110\,\mathrm{kHz}</span>。</p>
+<p>已知空气中声速为 <span class="math inline">330\,\mathrm{m/s}</span>，求车速。</p>
+</div>
+<p><img data-src="assets/source/car-sensor.svg" class="short-figure"></p>
+<p>以汽车为参照，接收和反射频率一样。先算汽车接收的频率，再把汽车当作移动波源。</p>
+</div>
+</section>
+
+<section id="l06-p103" class="title-slide slide level1 lecture-slide" data-section="doppler" data-source-page="103">
+<h1>反射测速包含两次多普勒频移</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="active">多普勒效应</a></nav>
+<div class="s-body">
+<p>汽车作为观察者接收到</p>
+<div class="equation"><span class="math display">\nu'=\frac{u+v}{u}\nu.</span></div>
+<p>汽车反射后作为向接收器运动的波源：</p>
+<div class="equation"><span class="math display">\nu''=\frac{u}{u-v}\nu'=\frac{u+v}{u-v}\nu.</span></div>
+<div class="fragment result" data-fragment-index="0">
+<div class="equation"><span class="math display">v=\frac{\nu''-\nu}{\nu''+\nu}u
+=\frac{110-100}{110+100}\times330
+\approx15.7\,\mathrm{m/s}\approx56.6\,\mathrm{km/h}.</span></div>
+</div>
+</div>
+</section>
+
+<section id="l06-p104" class="title-slide slide level1 media-slide lecture-slide" data-section="doppler" data-source-page="104">
+<h1>波源达到声速时，前方波面堆积</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="active">多普勒效应</a></nav>
+<div class="s-body">
+<p>当 <span class="math inline">v_S\to u</span>，前方波面间距趋于零；简单的稳态多普勒公式不再适用。</p>
+<video id="v-sonic" class="course-video" controls="" preload="metadata" poster="assets/source/image357.png" src="assets/source/media6.mov">
+</video>
+<button class="media-action course-interactive" data-play-media="v-sonic">
+播放声速边界演示
+</button>
+</div>
+</section>
+
+<section id="l06-p104b" class="title-slide slide level1 media-slide context-media lecture-slide" data-section="doppler" data-source-page="104">
+<h1>超声速波源形成冲击波</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="active">多普勒效应</a></nav>
+<div class="s-body">
+<p><span class="math inline">v_S&gt;u</span> 时，与各球面波相切的圆锥面称为<strong>马赫锥</strong>，实际超声速物体产生的压缩扰动可形成<strong>冲击波</strong>。亚声速的多普勒公式限于声源速率低于声速。</p>
+<video id="v-supersonic" class="course-video" controls="" preload="metadata" poster="assets/source/image358.png" src="assets/source/media7.mov">
+</video>
+<button class="media-action course-interactive" data-play-media="v-supersonic">
+播放超声速演示
+</button>
+</div>
+</section>
+
+<section id="l06-mach-fronts" class="title-slide slide level1 lecture-slide" data-section="doppler">
+<h1>声源运动、波面包络与马赫角</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="active">多普勒效应</a></nav>
+<div class="s-body">
+<div class="wave-experiment course-interactive" data-wave-experiment="mach">
+
+</div>
+</div>
+</section>
+
+<section id="l06-mach-geometry" class="title-slide slide level1 lecture-slide" data-section="doppler">
+<h1>马赫角与声源速率</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="active">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p>均匀静止介质中，点声源以恒定速率 <span class="math inline">v_S&gt;u</span> 沿直线运动，<span class="math inline">u</span> 为声速。设声源从 <span class="math inline">O</span> 移到 <span class="math inline">S</span> 用时 <span class="math inline">\Delta t</span>。</p>
+<p>先前在 <span class="math inline">O</span> 发出的波面半径为 <span class="math inline">OQ=u\Delta t</span>，声源走过 <span class="math inline">OS=v_S\Delta t</span>。从 <span class="math inline">S</span> 引切线，在切点 <span class="math inline">Q</span> 处它与半径垂直。</p>
+</div><div class="column">
+<p><img data-src="assets/source/mach-cone-geometry.svg" class="mach-geometry-figure" alt="马赫锥的轴截面，半径 OQ 垂直于母线 SQ"></p>
+</div></div>
+<div class="result">
+<p>马赫角 <span class="math inline">\mu</span> 是锥面母线与后向轴 <span class="math inline">SO</span> 的夹角。由直角三角形 <span class="math inline">OQS</span>，</p>
+<div class="equation"><span class="math display">\sin\mu=\frac{OQ}{OS}=\frac{u}{v_S}=\frac{1}{M},\qquad M=\frac{v_S}{u}&gt;1.</span></div>
+</div>
+</div>
+</section>
+
+<section id="l06-p105a" class="title-slide slide level1 lecture-slide" data-section="doppler" data-source-page="105">
+<h1>电磁波的多普勒效应需要相对论</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="active">多普勒效应</a></nav>
+<div class="s-body">
+<p>电磁波无需介质。令 <span class="math inline">v</span> 为光源相对接收者的速度大小，<span class="math inline">\varphi</span> 按图定义，则相对论给出</p>
+<div class="equation"><span class="math display">\nu_R=\frac{\sqrt{c^2-v^2}}{c-v\cos\varphi}\nu_S.</span></div>
+<p><img data-src="assets/source/image359.png" class="short-figure"></p>
+<p>当 <span class="math inline">\varphi=\pi/2</span>，仍有 <span class="math inline">\nu_R\ne\nu_S</span>，称为<strong>横向多普勒效应</strong>。</p>
+</div>
+</section>
+
+<section id="l06-p105b" class="title-slide slide level1 lecture-slide" data-section="doppler" data-source-page="105">
+<h1>沿连线接近产生蓝移，远离产生红移</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="active">多普勒效应</a></nav>
+<div class="s-body">
+<p>两者沿连线以速率 <span class="math inline">v</span> 接近时：</p>
+<div class="equation"><span class="math display">\nu_R=\sqrt{\frac{c+v}{c-v}}\nu_S.</span></div>
+<p>两者以速率 <span class="math inline">v</span> 远离时：</p>
+<div class="equation"><span class="math display">\nu_R=\sqrt{\frac{c-v}{c+v}}\nu_S.</span></div>
+<div class="result">
+<p>横向相对运动时，<span class="math inline">\nu_R=\sqrt{1-v^2/c^2}\,\nu_S</span>，频率同样发生变化。</p>
+</div>
+</div>
+</section>
+
+<section id="l06-p106" class="title-slide slide level1 applications lecture-slide" data-section="doppler" data-source-page="106,107">
+<h1>多普勒频移怎样提供运动信息？</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="active">多普勒效应</a></nav>
+<div class="s-body">
+<div class="columns three-columns pair">
+<div class="column">
+<p><img data-src="assets/source/image363.jpeg"></p>
+<p>天体本动可产生多普勒频移；谱线频移提供运动信息。</p>
+</div><div class="column">
+<p><img data-src="assets/source/image365.png"></p>
+<p>布赖恩·施密特（Brian P. Schmidt）</p>
+<p>参与1998年宇宙加速膨胀的发现；2011年获诺贝尔物理学奖。</p>
+</div><div class="column">
+<div class="fragment" data-fragment-index="0">
+<p><strong>频移的应用</strong></p>
+<ul>
+<li>交通：测量车速；</li>
+<li>医学：测量血流速度；</li>
+<li>天文学：研究天体本动；</li>
+<li>防盗：探测目标运动；</li>
+<li>卫星：推断相对运动。</li>
+</ul>
+</div>
+</div></div>
+<p>宇宙膨胀使传播中的光波长随空间尺度增大；这种红移须结合宇宙学模型解释，不能直接套用上一页的相对速度公式。</p>
+</div>
+</section>
+
+<section id="l06-p108" class="title-slide slide level1 long-equations lecture-slide" data-section="none" data-source-page="108">
+<h1>机械波总结：传播、波函数与能量</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<p><strong>波源与介质</strong>：周期 <span class="math inline">T</span> 由波源决定，波速 <span class="math inline">u</span> 由介质决定，<span class="math inline">\lambda=uT</span>。</p>
+<p><strong>平面简谐行波</strong>：</p>
+<div class="equation"><span class="math display">y=A\cos\!\left[\omega\left(t\mp\frac xu\right)+\varphi\right].</span></div>
+<p><strong>正向行波的能量密度与平均波强</strong>：</p>
+<div class="equation"><span class="math display">w=\rho A^2\omega^2\sin^2\!\left[\omega\left(t-\frac xu\right)+\varphi\right],</span></div>
+<div class="equation"><span class="math display">\overline w=\frac12\rho A^2\omega^2,\qquad I=\frac12\rho A^2\omega^2u.</span></div>
+</div>
+</section>
+
+<section id="l06-p109" class="title-slide slide level1 long-equations lecture-slide" data-section="none" data-source-page="109">
+<h1>机械波总结：干涉、驻波与频移</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 06　机械波</span><a href="#/l06-nav-concepts" class="">基本概念</a><a href="#/l06-nav-function" class="">波函数</a><a href="#/l06-nav-energy" class="">波的能量</a><a href="#/l06-nav-huygens" class="">惠更斯原理</a><a href="#/l06-nav-interference" class="">波的干涉</a><a href="#/l06-nav-standing" class="">驻波</a><a href="#/l06-nav-doppler" class="">多普勒效应</a></nav>
+<div class="s-body">
+<p><strong>相干条件</strong>：同频率、同振动方向、相位差恒定。</p>
+<div class="equation"><span class="math display">\Delta\varphi=\varphi_2-\varphi_1-\frac{2\pi}{\lambda}(r_2-r_1).</span></div>
+<p><span class="math inline">\Delta\varphi=2n\pi</span> 时振幅为 <span class="math inline">A_1+A_2</span>；<span class="math inline">\Delta\varphi=(2n+1)\pi</span> 时为 <span class="math inline">|A_1-A_2|</span>。</p>
+<p><strong>驻波</strong>：同频、等振幅的反向行波叠加，波节与波腹固定，相邻波节或波腹间距为 <span class="math inline">\lambda/2</span>。</p>
+<p><strong>机械波的多普勒效应</strong>：</p>
+<div class="equation"><span class="math display">\nu_R=\frac{u\pm v_R}{u\mp v_S}\nu_S.</span></div>
+<p>下一讲把相位差的分析方法用于光的相干叠加，解释光为什么形成干涉条纹。</p>
+</div>
+</section>
+
+<section id="l06-closing" class="title-slide slide level1 closing-slide lecture-slide" data-section="none" data-source-page="110">
+<h1>一键三连</h1>
+<div class="s-body">
+<p><img class="source-closing" src="assets/source/image366.gif" alt="原课件一键三连动画"></p>
+
+<div id="3ade8a4a-fb1d-4a6c-8409-ac45482d5fc9" class="hidden">
+
+</div>
+</div>
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="assets/branding/csu-logo.png" class="slide-logo"></p>
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="lecture06_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="lecture06_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="lecture06_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="lecture06_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="lecture06_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="lecture06_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="lecture06_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="lecture06_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="lecture06_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': false,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: true,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'grid',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0,
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "已复制");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "已复制");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    <script src="theme/media.js"></script>
+    <script src="theme/presentation-focus.js"></script>
+    <script src="theme/deck.js"></script>
+    <script src="theme/classroom.js"></script>
+    <script src="activities/doppler-compare.js"></script>
+    <script src="activities/boundary-lab.js"></script>
+    <script src="activities/wave-experiments.js"></script>
+    <script src="activities/standing-flux.js"></script>
+    
+
+</body></html>

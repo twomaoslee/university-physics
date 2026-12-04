@@ -1,0 +1,28 @@
+/* Semantic modules: definition, result, example, question, alert. */
+.reveal .s-body :is(.block,.definition,.alert){background:var(--lecture-gray);padding:22px 24px;line-height:1.4}
+.reveal .s-body :is(.block,.definition,.alert) .equation{margin:14px 0}
+.reveal .s-body :is(.block,.definition,.alert) .equation:last-child{margin-bottom:0}
+.reveal .s-body :is(.block,.definition,.alert) table+p{margin-top:20px}
+.reveal .s-body .definition{border-left:4px solid var(--lecture-blue);padding-left:20px}
+.reveal .s-body .alert{border-left:4px solid #ba8125;padding-left:20px;background:#faf6ee}
+.reveal .s-body .alert h3{color:#8c5d18}
+.reveal .s-body .result{background:#f0f6fb;border-left:4px solid var(--lecture-blue);color:#006db8;padding:14px 20px;line-height:1.4;font-size:30px;font-weight:650}
+.reveal .s-body .result>p{line-height:inherit}
+.reveal .s-body .example{background:#f2f4f6;border-left:3px solid #8297ab;padding:8px 18px}
+.reveal .s-body :is(.definition,.example,.alert)[data-title]::before{content:attr(data-title);display:block;margin-bottom:12px;font-weight:650;color:var(--lecture-blue)}
+.reveal .mc-slide .s-body{padding-top:6px;gap:12px}
+.reveal .question{display:flex;flex-direction:column;gap:12px;padding:18px 22px;background:#e9edf1;border-top:3px solid #8297ab;font-size:30px}
+.reveal .question .stem p{line-height:1.3}
+.reveal .question .reference{display:flex;flex-direction:column;gap:4px;min-width:0}
+.reveal .question .reference p{line-height:1.25;margin:0}
+.reveal .question .reference .equation{margin:4px 0;line-height:1.2}
+.reveal .question .reference .columns{gap:28px;align-items:start}
+.reveal .question .reference .column{gap:4px}
+.reveal .mc-options{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:1fr;gap:10px 18px;margin:0}
+.reveal button.mc-option{font:inherit;font-size:30px;line-height:1.25;color:#202122;display:flex;align-items:center;gap:14px;text-align:left;border:2px solid #ced7df;background:white;border-radius:5px;padding:10px 14px;cursor:pointer;min-height:70px}
+.reveal .mc-letter{color:var(--lecture-blue);font-weight:650;flex-shrink:0}
+.reveal .mc-option>span:last-child{min-width:0}
+.reveal .mc-option.selected{border-color:var(--lecture-blue);background:#edf5fb}
+.reveal .mc-option.is-correct{border-color:var(--lecture-blue);box-shadow:inset 4px 0 var(--lecture-blue)}
+.reveal .mc-option:focus-visible,.reveal .s-lab :is(button,input):focus-visible{outline:3px solid #91b9db;outline-offset:3px}
+.reveal .mc-slide .result{padding:10px 18px;line-height:1.25;font-weight:500}

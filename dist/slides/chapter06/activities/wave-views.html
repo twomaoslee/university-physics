@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>行波的空间波形与质点振动</title>
+<style>
+  :root {
+    --blue: #0070c0;
+    --ink: #202122;
+    --muted: #4c6376;
+    --rule: #b9cbd8;
+    --grid: #e1ebf2;
+    --field: #f6f9fb;
+    --crest: #97500c;
+    --particle: #005a9c;
+    --stage-height: 720px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+  body {
+    position: fixed;
+    inset: 0;
+    overflow: clip;
+    font-family: "Source Sans Pro", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    background: #edf2f5;
+    color: var(--ink);
+  }
+  .stage {
+    --scale: 1;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 1280px;
+    height: var(--stage-height);
+    padding: 23px 36px 24px;
+    transform: translate(-50%, -50%) scale(var(--scale));
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+    gap: 16px;
+    background: #fff;
+  }
+  header .course {
+    margin: 0;
+    padding: 0 0 5px;
+    font-size: 19px;
+    line-height: 1.25;
+    color: var(--muted);
+    border-bottom: 1px solid #78afc5;
+  }
+  h1 { margin: 10px 0 0; color: var(--blue); font-size: 42px; font-weight: 650; line-height: 1.2; }
+  .prompt {
+    margin: 0;
+    padding: 9px 16px;
+    color: var(--ink);
+    background: #eef5fb;
+    border-left: 4px solid var(--blue);
+    font-size: 30px;
+    line-height: 1.3;
+  }
+  .prompt strong { color: var(--blue); font-weight: 650; }
+  .plots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: 24px; min-height: 0; }
+  .plot {
+    min-width: 0;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    background: var(--field);
+    border: 1px solid #cfdee8;
+    border-top: 3px solid var(--blue);
+    padding: 11px 12px 10px;
+  }
+  .plot h2 { margin: 0 8px 2px; font-size: 29px; line-height: 1.3; font-weight: 650; color: var(--blue); }
+  .plot-note { margin-left: 14px; color: var(--muted); font-size: 19px; font-weight: 400; }
+  svg { display: block; width: 100%; height: 100%; min-height: 0; }
+  .grid { fill: none; stroke: var(--grid); stroke-width: 1.2; }
+  .axis { fill: none; stroke: #6d879b; stroke-width: 1.7; }
+  .axis-text { fill: #3d566c; font-size: 22px; }
+  .axis-title { fill: #314a61; font-size: 23px; }
+  .wave-curve { fill: none; stroke: var(--blue); stroke-width: 3.4; stroke-linecap: round; }
+  .history-curve { fill: none; stroke: var(--particle); stroke-width: 3.4; stroke-linecap: round; }
+  .guide { fill: none; stroke: var(--particle); stroke-width: 2; stroke-dasharray: 6 5; }
+  .crest-guide { stroke: var(--crest); stroke-width: 1.7; }
+  .marker-crest { fill: #fff; stroke: var(--crest); stroke-width: 3.4; }
+  .marker-particle { fill: var(--particle); stroke: #fff; stroke-width: 1.8; }
+  .label-crest, .label-particle {
+    font-size: 23px;
+    font-weight: 650;
+    paint-order: stroke fill;
+    stroke: var(--field);
+    stroke-width: 5px;
+    stroke-linejoin: round;
+  }
+  .label-crest { fill: var(--crest); }
+  .label-particle { fill: var(--particle); }
+  .readouts {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 7px 8px 0;
+    border-top: 1px solid #dbe6ee;
+    white-space: nowrap;
+    font-size: 23px;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+  }
+  .readouts output { margin-left: 5px; font-weight: 650; }
+  .crest { color: var(--crest); }
+  .particle { color: var(--particle); }
+  .controls { display: grid; grid-template-columns: 116px 105px 160px minmax(0, 1fr) 126px; gap: 14px; align-items: center; }
+  button {
+    height: 48px;
+    border: 1.5px solid #86a8c1;
+    border-radius: 3px;
+    background: #fff;
+    color: var(--blue);
+    font: inherit;
+    font-size: 24px;
+    cursor: pointer;
+  }
+  button.primary { color: #fff; border-color: var(--blue); background: var(--blue); font-weight: 650; }
+  button:hover { background: #e7f2fb; }
+  button.primary:hover { background: #005b9d; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #174c7e; outline-offset: 4px; }
+  .scrub { min-width: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 13px; align-items: center; }
+  .scrub label { font-size: 23px; color: var(--muted); }
+  .scrub input { display: block; width: 100%; height: 30px; margin: 0; accent-color: var(--blue); cursor: ew-resize; }
+  .clock { text-align: right; font-size: 26px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .model {
+    margin: 0;
+    display: flex;
+    gap: 24px;
+    flex-wrap: nowrap;
+    align-items: center;
+    color: var(--muted);
+    font-size: 22px;
+    line-height: 1.25;
+  }
+  .particle-choices {display:inline-flex;align-items:center;gap:7px;margin-left:auto}
+  .particle-choices button {height:37px;padding:0 9px;font-size:20px;line-height:1.2}
+  .particle-choices button[aria-pressed="true"] {color:white;background:#096897;border-color:#096897}
+  .model strong { color: var(--ink); font-weight: 650; }
+  html[data-embed] { --stage-height: 534px; }
+  html[data-embed] body { background: #fff; }
+  html[data-embed] .stage {
+    width: 1208px; padding: 0;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    gap: 10px;
+  }
+  html[data-embed] .controls { grid-template-columns: 118px 118px max-content minmax(0, 1fr) max-content; gap: 12px; }
+  html[data-embed] .controls button { height:44px; border-radius:5px; padding:4px 11px; font-size:21px; }
+  html[data-embed] .controls .primary { background:#08679c; border-color:#08679c; }
+  html[data-embed] .plot { background:#f5f9fc; border-top-color:#387c9d; border-radius:3px; }
+  html[data-embed] .plot h2 { color:#174b66; }
+  html[data-embed] header { display: none; }
+  @media print {
+    @page { size: landscape; margin: 0; }
+    body { background: #fff; }
+    .controls { visibility: hidden; }
+  }
+</style>
+</head>
+<body>
+<main class="stage" aria-label="右行简谐波的空间波形和质点振动">
+  <header>
+    <p class="course">大学物理 / 06　机械波</p>
+    <h1>行波的空间波形与质点振动</h1>
+  </header>
+  <p class="prompt"><strong>先预测</strong>　半个周期后，波峰和质点 <i>P</i> 分别到了哪里？换一个质点，比较它的振动记录。</p>
+
+  <div class="plots">
+    <section class="plot" aria-labelledby="space-title">
+      <h2 id="space-title">同一时刻的弦上波形</h2>
+      <svg id="space-plot" viewBox="0 0 560 292" role="img" aria-labelledby="space-description">
+        <title id="space-description">空间波形图。横轴为弦上质点的平衡位置，纵轴为当前时刻的竖直位移。空心菱形追踪波峰，实心圆表示固定横坐标的质点 P。</title>
+        <g id="space-grid" aria-hidden="true"></g>
+        <path id="wave-curve" class="wave-curve"></path>
+        <line id="particle-guide" class="guide"></line>
+        <line id="crest-guide" class="crest-guide"></line>
+        <path id="crest-dot" class="marker-crest" d="M 0,-14 14,0 0,14 -14,0 Z"></path>
+        <circle id="particle-dot" class="marker-particle" r="6.7"></circle>
+        <text id="crest-label" class="label-crest" text-anchor="middle">波峰</text>
+        <text id="particle-label" class="label-particle" text-anchor="middle">质点 <tspan font-style="italic">P</tspan></text>
+      </svg>
+      <div class="readouts">
+        <span class="crest">◇ 波峰横坐标<output id="crest-readout">1.00 m</output></span>
+        <span class="particle">● <i>P</i> 的横坐标<output id="x-readout">1.00 m</output></span>
+      </div>
+    </section>
+
+    <section class="plot" aria-labelledby="time-title">
+      <h2 id="time-title">质点 <i>P</i> 的位移随时间变化<span class="plot-note">记录到当前时刻</span></h2>
+      <svg id="time-plot" viewBox="0 0 560 292" role="img" aria-labelledby="time-description">
+        <title id="time-description">质点 P 的时间曲线。横轴为时间，纵轴为 P 的竖直位移，只画到当前时刻。</title>
+        <defs>
+          <clipPath id="history-clip" clipPathUnits="userSpaceOnUse">
+            <rect id="history-window" x="57" y="0" width="0" height="292"></rect>
+          </clipPath>
+        </defs>
+        <g id="time-grid" aria-hidden="true"></g>
+        <path id="history-curve" class="history-curve" clip-path="url(#history-clip)"></path>
+        <line id="time-guide" class="guide"></line>
+        <circle id="history-dot" class="marker-particle" r="7.2"></circle>
+      </svg>
+      <div class="readouts">
+        <span class="particle">● <i>P</i> 的竖直位移<output id="y-readout">+2.00 cm</output></span>
+      </div>
+    </section>
+  </div>
+
+  <div class="controls" aria-label="共用时间控制">
+    <button type="button" id="play" class="primary">播放</button>
+    <button type="button" id="reset">重置</button>
+    <button type="button" id="half-period">定位到半周期</button>
+    <div class="scrub">
+      <label for="time">拖动时间</label>
+      <input id="time" type="range" min="0" max="4" step="0.01" value="0" aria-valuetext="0.00 秒">
+    </div>
+    <output id="clock" class="clock" for="time"><i>t</i> = <span id="seconds">0.00</span> s</output>
+  </div>
+  <p class="model">
+    <strong>理想弦上的右行简谐波</strong>
+    <span>波长 2.0 m</span><span>周期 2.0 s</span><span>振幅 2.0 cm</span>
+    <span class="particle-choices" role="group" aria-label="选择观察质点的平衡位置"><span>观察位置 <i>x</i><sub>0</sub></span><button type="button" data-x="1" aria-pressed="true">1 m</button><button type="button" data-x="1.5" aria-pressed="false">1.5 m</button><button type="button" data-x="2" aria-pressed="false">2 m</button></span>
+  </p>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const embedded = new URLSearchParams(location.search).get('embed') === '1';
+  if (embedded) document.documentElement.dataset.embed = '';
+
+  const stage = document.querySelector('.stage');
+  const height = embedded ? 534 : 720;
+  const width = embedded ? 1208 : 1280;
+  const fit = () => stage.style.setProperty('--scale', Math.min(innerWidth / width, innerHeight / height));
+  window.addEventListener('resize', fit);
+  fit();
+
+  const model = Object.freeze({ wavelength: 2, period: 2, amplitude: 2, initialCrestX: 1, duration: 4 });
+  const speed = model.wavelength / model.period;
+  const left = 57;
+  const right = 538;
+  const top = 37;
+  const bottom = 244;
+  const spaceX = x => left + (right - left) * x / 6;
+  const timeX = t => left + (right - left) * t / model.duration;
+  const plotY = y => bottom - (bottom - top) * (y + 2.55) / 5.10;
+  const displacement = (x, t) => model.amplitude * Math.cos(2 * Math.PI * (
+    (x - model.initialCrestX) / model.wavelength - t / model.period
+  ));
+
+  const byId = id => document.getElementById(id);
+  const axisLabel = (x, y, label, anchor = 'middle', className = 'axis-text') =>
+    '<text x="' + x + '" y="' + y + '" text-anchor="' + anchor +
+    '" class="' + className + '">' + label + '</text>';
+  function drawAxes(group, maxX, scaleX, horizontalLabel) {
+    const tickYs = [-2, -1, 0, 1, 2];
+    let markup = '';
+    for (const y of tickYs) {
+      const py = plotY(y);
+      markup += '<path class="' + (y === 0 ? 'axis' : 'grid') +
+        '" d="M' + left + ',' + py + ' H' + right + '"/>';
+      if (y % 2 === 0) markup += axisLabel(left - 12, py + 7, y === -2 ? '−2' : y, 'end');
+    }
+    for (let x = 0; x <= maxX; x++) {
+      const px = scaleX(x);
+      markup += '<path class="grid" d="M' + px + ',' + top + ' V' + bottom + '"/>';
+      markup += axisLabel(px, bottom + 23, x);
+    }
+    markup += '<path class="axis" d="M' + left + ',' + top + ' V' + bottom + ' H' + right + '"/>';
+    markup += axisLabel(10, 27, '<tspan font-style="italic">y</tspan> (cm)', 'start', 'axis-title');
+    markup += axisLabel(right, 286, horizontalLabel, 'end', 'axis-title');
+    group.innerHTML = markup;
+  }
+  drawAxes(byId('space-grid'), 6, spaceX, '平衡位置 <tspan font-style="italic">x</tspan> (m)');
+  drawAxes(byId('time-grid'), 4, timeX, '时间 <tspan font-style="italic">t</tspan> (s)');
+
+  const curve = (span, steps, xPixel, yValue) => {
+    const points = [];
+    for (let i = 0; i <= steps; i++) {
+      const value = span * i / steps;
+      points.push((i === 0 ? 'M' : 'L') + xPixel(value).toFixed(2) + ',' + plotY(yValue(value)).toFixed(2));
+    }
+    return points.join(' ');
+  };
+  const place = (element, x, y) => element.setAttribute('transform', 'translate(' + x + ' ' + y + ')');
+  function line(element, x, y1, y2) {
+    element.setAttribute('x1', x);
+    element.setAttribute('x2', x);
+    element.setAttribute('y1', y1);
+    element.setAttribute('y2', y2);
+  }
+  const play = byId('play');
+  const reset = byId('reset');
+  const slider = byId('time');
+  const seconds = byId('seconds');
+  const waveCurve = byId('wave-curve');
+  const historyWindow = byId('history-window');
+  const crestDot = byId('crest-dot');
+  const particleDot = byId('particle-dot');
+  const historyDot = byId('history-dot');
+  const particleGuide = byId('particle-guide');
+  const crestGuide = byId('crest-guide');
+  const timeGuide = byId('time-guide');
+  const crestLabel = byId('crest-label');
+  const particleLabel = byId('particle-label');
+  const crestReadout = byId('crest-readout');
+  const yReadout = byId('y-readout');
+  const positions = [...document.querySelectorAll('button[data-x]')];
+  let particleX = 1;
+  function observe(x) {
+    particleX = x;
+    byId('x-readout').textContent = x.toFixed(2) + ' m';
+    byId('history-curve').setAttribute('d', curve(model.duration, 240, timeX, t => displacement(x, t)));
+    for (const b of positions) b.setAttribute('aria-pressed', String(Number(b.dataset.x) === x));
+  }
+
+  let time = 0;
+  let frame = 0;
+  let previousTimestamp = null;
+  const signed = n => Math.abs(n) < 0.005 ? '0.00' : (n < 0 ? '−' : '+') + Math.abs(n).toFixed(2);
+  function render() {
+    const sample = Math.floor(100 * time + 1e-8) / 100;
+    const crestX = model.initialCrestX + speed * sample;
+    const particleY = displacement(particleX, sample);
+    const spaceParticle = spaceX(particleX);
+    const spaceCrest = spaceX(crestX);
+    const crestY = plotY(model.amplitude);
+    const py = plotY(particleY);
+    const tx = timeX(sample);
+
+    waveCurve.setAttribute('d', curve(6, 300, spaceX, x => displacement(x, sample)));
+    place(crestDot, spaceCrest, crestY);
+    place(particleDot, spaceParticle, py);
+    place(historyDot, tx, py);
+    line(crestGuide, spaceCrest, 43, crestY - 16);
+    line(particleGuide, spaceParticle, plotY(0), py);
+    line(timeGuide, tx, top, bottom);
+    place(crestLabel, spaceCrest, 39);
+    const labelY = particleY < -1.55 ? py - 16 : Math.min(bottom - 8, py + 32);
+    place(particleLabel, spaceParticle, labelY);
+    historyWindow.setAttribute('width', Math.max(0, tx - left));
+    crestReadout.textContent = crestX.toFixed(2) + ' m';
+    yReadout.textContent = signed(particleY) + ' cm';
+    seconds.textContent = sample.toFixed(2);
+    slider.value = sample;
+    slider.setAttribute('aria-valuetext', sample.toFixed(2) + ' 秒');
+  }
+
+  function pause() {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    previousTimestamp = null;
+    play.textContent = time === model.duration ? '重播' : '播放';
+  }
+  function advance(timestamp) {
+    if (previousTimestamp !== null) time = Math.min(model.duration, time + (timestamp - previousTimestamp) / 1000);
+    previousTimestamp = timestamp;
+    render();
+    if (time === model.duration) pause();
+    else frame = requestAnimationFrame(advance);
+  }
+  play.addEventListener('click', () => {
+    if (frame) {
+      pause();
+      return;
+    }
+    if (time === model.duration) {
+      time = 0;
+      render();
+    }
+    play.textContent = '暂停';
+    frame = requestAnimationFrame(advance);
+  });
+  for (const b of positions) b.addEventListener('click', () => {pause();observe(Number(b.dataset.x));render();});
+  const halfPeriod = byId('half-period');
+  halfPeriod.addEventListener('click', () => {time=model.period/2;pause();render();});
+  reset.addEventListener('click', () => {
+    time = 0;observe(1);
+    pause();
+    render();
+  });
+  slider.addEventListener('input', () => {
+    time = Number(slider.value);
+    pause();
+    render();
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+
+  if (embedded && window.parent !== window) {
+    const origin = location.protocol === 'file:' ? 'null' : location.origin;
+    const targetOrigin = origin === 'null' ? '*' : origin;
+    let returnToSlide = false;
+    window.addEventListener('blur', () => { returnToSlide = false; });
+    const handoff = () => {
+      returnToSlide = true;
+      window.parent.postMessage({ type: 'csu-wave-views:focus' }, targetOrigin);
+    };
+    window.addEventListener('keydown', event => {
+      if (event.key === 'Tab') returnToSlide = false;
+      if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      if (event.target.closest('input,button,select,textarea') && !returnToSlide) return;
+      const next = ['ArrowRight', 'PageDown', ' '].includes(event.key);
+      if (!next && !['ArrowLeft', 'PageUp'].includes(event.key)) return;
+      event.preventDefault();
+      window.parent.postMessage({ type: next ? 'csu-wave-views:next' : 'csu-wave-views:prev' }, targetOrigin);
+    });
+    for (const button of [play, reset, halfPeriod, ...positions]) {
+      button.addEventListener('click', event => { if (event.detail > 0) handoff(); });
+    }
+    let drag = null;
+    slider.addEventListener('pointerdown', event => { drag = event.pointerId; });
+    window.addEventListener('pointerup', event => {
+      if (drag !== event.pointerId) return;
+      drag = null;
+      requestAnimationFrame(handoff);
+    });
+    slider.addEventListener('pointercancel', () => { drag = null; });
+    window.addEventListener('message', event => {
+      if (event.source === window.parent && event.origin === origin &&
+          event.data?.type === 'csu-wave-views:pause') pause();
+    });
+  }
+  observe(1);
+  render();
+})();
+</script>
+</body>
+</html>

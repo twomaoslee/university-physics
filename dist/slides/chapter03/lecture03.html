@@ -1,0 +1,2385 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head>
+<script src="lecture03_files/libs/clipboard/clipboard.min.js"></script>
+<script src="lecture03_files/libs/quarto-html/tabby.min.js"></script>
+<script src="lecture03_files/libs/quarto-html/popper.min.js"></script>
+<script src="lecture03_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="lecture03_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="lecture03_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="lecture03_files/libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.37">
+
+  <title>大学物理 · 第三章：刚体力学</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="lecture03_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="lecture03_files/libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="lecture03_files/libs/revealjs/dist/theme/quarto-2740581606dc327e82f18f789b69d8a0.css">
+  <link rel="stylesheet" href="theme/course.css">
+  <link rel="stylesheet" href="theme/chapter03.css">
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+  <link rel="stylesheet" href="theme/modules.css">
+  <link rel="stylesheet" href="theme/classroom.css">
+  <link rel="stylesheet" href="activities/turntable.css">
+  <link rel="stylesheet" href="activities/gyro-attitude.css">
+  <script defer="" src="assets/katex/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+  <link href="lecture03_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="lecture03_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="lecture03_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="lecture03_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <style id="b1-lab-interface">
+  @media screen {
+    .reveal .lecture-slide .course-interactive {
+      --lab-ink: #173b50;
+      --lab-blue: #08679c;
+      --lab-line: #bfced8;
+      --lab-field: #f5f9fc;
+      --lab-action-width: 118px;
+    }
+
+    .reveal .lecture-slide .course-interactive > :is(.model-prompt,.train-prompt,.settling-prompt,.kepler-prompt,.gyro-task,.osc-task,.lab-task,.res-prompt,.flux-task,.wx-prompt,.doppler-prompt,.optics-question,.michelson-prompt,.stats-prompt,.tl-prompt) {
+      color: var(--lab-ink);
+      background: #edf5f9;
+      border-left: 4px solid var(--lab-blue);
+      text-align: left;
+    }
+
+    .reveal .lecture-slide .course-interactive :is(.lab-panel,.train-panel,.kepler-panel,.osc-panel,.flux-panel,.wx-panel,.doppler-panel,.optics-panel,.michelson-panel,.stats-panel,.tl-panel,.res-panel,.gyro-chart) {
+      background-color: var(--lab-field);
+      border-color: #cedbe3;
+      border-top: 3px solid #387c9d;
+      border-radius: 3px;
+    }
+
+    .reveal .lecture-slide .course-interactive h3 { color: #174b66; }
+    .reveal .lecture-slide .course-interactive button {
+      box-sizing: border-box;
+      min-height: 40px;
+      border: 1px solid #9bb5c5;
+      border-radius: 5px;
+      background-color: #fff;
+      color: #174d69;
+      font-family: inherit;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .reveal .lecture-slide .course-interactive button:hover:enabled { background-color: #e4f1f7; }
+    .reveal .lecture-slide .course-interactive button[aria-pressed="true"] {
+      border-color: #4384a7;
+      background-color: #deedf5;
+      color: #124e6e;
+      font-weight: 650;
+    }
+    .reveal .lecture-slide .course-interactive button:is([data-play],[data-kepler-play],[data-action="play"],.train-play,.doppler-play,.michelson-run) {
+      width: var(--lab-action-width);
+      flex: 0 0 var(--lab-action-width);
+      min-height: 44px;
+      padding: 4px 8px;
+      background-color: var(--lab-blue);
+      border-color: var(--lab-blue);
+      color: #fff;
+      font-size: 21px;
+      font-weight: 650;
+    }
+    .reveal .lecture-slide .course-interactive button:is([data-play],[data-kepler-play],[data-action="play"],.train-play,.doppler-play,.michelson-run):hover:enabled {
+      background-color: #074f79;
+    }
+    .reveal .lecture-slide .course-interactive button:is([data-play],[data-kepler-play],[data-action="play"],.train-play,.doppler-play,.michelson-run) + button {
+      min-width: 118px;
+      min-height: 44px;
+      padding: 4px 8px;
+      font-size: 21px;
+    }
+    .reveal .lecture-slide .course-interactive button:disabled {
+      border-color: #d2dce2;
+      background-color: #eff3f5;
+      color: #617887;
+    }
+    .reveal .lecture-slide .course-interactive :is(button,input,select):focus-visible {
+      outline: 3px solid #0b688f;
+      outline-offset: 3px;
+    }
+    .reveal .lecture-slide .course-interactive input { accent-color: var(--lab-blue); }
+    .reveal .lecture-slide .course-interactive :is(.train-controls,.kepler-controls,.doppler-controls) {
+      grid-template-columns: var(--lab-action-width) max-content auto minmax(0,1fr) max-content;
+    }
+    .reveal .lecture-slide .course-interactive .michelson-controls {
+      grid-template-columns: var(--lab-action-width) max-content minmax(0,1fr) max-content;
+    }
+    .reveal .lecture-slide .course-interactive .osc-key {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      border-top: 1px solid var(--lab-line);
+    }
+    .reveal .lecture-slide [data-oscillation="fourier"] .osc-controls > [data-reset],
+    .reveal .lecture-slide .optics-controls > [data-optics-reset] { margin-left: auto; }
+  }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="l03-cover" class="title-slide slide level1 cover lecture-slide" data-section="none">
+<h1>刚体力学：运动、力矩与守恒定律</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="cover-art"><svg class="science-plot" viewbox="0 0 1100 290" role="img" aria-label="两面镜之间第一与第二驻波的空间分布；曲线高度为示意" xmlns="http://www.w3.org/2000/svg"><line x1="65" y1="48" x2="65" y2="242" stroke="#bdcbd8" stroke-width="2"></line><line x1="485" y1="48" x2="485" y2="242" stroke="#bdcbd8" stroke-width="2"></line><line x1="65" y1="145" x2="485" y2="145" stroke="#bdcbd8" stroke-width="2"></line><path d="M65.00,145.00 L67.10,143.87 L69.20,142.74 L71.30,141.61 L73.40,140.48 L75.50,139.35 L77.60,138.22 L79.70,137.10 L81.80,135.98 L83.90,134.86 L86.00,133.74 L88.10,132.62 L90.20,131.51 L92.30,130.40 L94.40,129.29 L96.50,128.19 L98.60,127.09 L100.70,126.00 L102.80,124.91 L104.90,123.83 L107.00,122.75 L109.10,121.68 L111.20,120.61 L113.30,119.55 L115.40,118.50 L117.50,117.45 L119.60,116.41 L121.70,115.37 L123.80,114.34 L125.90,113.32 L128.00,112.31 L130.10,111.31 L132.20,110.31 L134.30,109.33 L136.40,108.35 L138.50,107.38 L140.60,106.42 L142.70,105.47 L144.80,104.53 L146.90,103.60 L149.00,102.68 L151.10,101.77 L153.20,100.87 L155.30,99.98 L157.40,99.11 L159.50,98.24 L161.60,97.39 L163.70,96.54 L165.80,95.71 L167.90,94.89 L170.00,94.09 L172.10,93.29 L174.20,92.51 L176.30,91.75 L178.40,90.99 L180.50,90.25 L182.60,89.52 L184.70,88.81 L186.80,88.11 L188.90,87.42 L191.00,86.75 L193.10,86.09 L195.20,85.45 L197.30,84.82 L199.40,84.21 L201.50,83.61 L203.60,83.03 L205.70,82.46 L207.80,81.91 L209.90,81.37 L212.00,80.85 L214.10,80.34 L216.20,79.85 L218.30,79.38 L220.40,78.92 L222.50,78.48 L224.60,78.06 L226.70,77.65 L228.80,77.26 L230.90,76.88 L233.00,76.52 L235.10,76.18 L237.20,75.86 L239.30,75.55 L241.40,75.26 L243.50,74.99 L245.60,74.73 L247.70,74.50 L249.80,74.28 L251.90,74.07 L254.00,73.89 L256.10,73.72 L258.20,73.57 L260.30,73.43 L262.40,73.32 L264.50,73.22 L266.60,73.14 L268.70,73.08 L270.80,73.04 L272.90,73.01 L275.00,73.00 L277.10,73.01 L279.20,73.04 L281.30,73.08 L283.40,73.14 L285.50,73.22 L287.60,73.32 L289.70,73.43 L291.80,73.57 L293.90,73.72 L296.00,73.89 L298.10,74.07 L300.20,74.28 L302.30,74.50 L304.40,74.73 L306.50,74.99 L308.60,75.26 L310.70,75.55 L312.80,75.86 L314.90,76.18 L317.00,76.52 L319.10,76.88 L321.20,77.26 L323.30,77.65 L325.40,78.06 L327.50,78.48 L329.60,78.92 L331.70,79.38 L333.80,79.85 L335.90,80.34 L338.00,80.85 L340.10,81.37 L342.20,81.91 L344.30,82.46 L346.40,83.03 L348.50,83.61 L350.60,84.21 L352.70,84.82 L354.80,85.45 L356.90,86.09 L359.00,86.75 L361.10,87.42 L363.20,88.11 L365.30,88.81 L367.40,89.52 L369.50,90.25 L371.60,90.99 L373.70,91.75 L375.80,92.51 L377.90,93.29 L380.00,94.09 L382.10,94.89 L384.20,95.71 L386.30,96.54 L388.40,97.39 L390.50,98.24 L392.60,99.11 L394.70,99.98 L396.80,100.87 L398.90,101.77 L401.00,102.68 L403.10,103.60 L405.20,104.53 L407.30,105.47 L409.40,106.42 L411.50,107.38 L413.60,108.35 L415.70,109.33 L417.80,110.31 L419.90,111.31 L422.00,112.31 L424.10,113.32 L426.20,114.34 L428.30,115.37 L430.40,116.41 L432.50,117.45 L434.60,118.50 L436.70,119.55 L438.80,120.61 L440.90,121.68 L443.00,122.75 L445.10,123.83 L447.20,124.91 L449.30,126.00 L451.40,127.09 L453.50,128.19 L455.60,129.29 L457.70,130.40 L459.80,131.51 L461.90,132.62 L464.00,133.74 L466.10,134.86 L468.20,135.98 L470.30,137.10 L472.40,138.22 L474.50,139.35 L476.60,140.48 L478.70,141.61 L480.80,142.74 L482.90,143.87 L485.00,145.00" fill="none" stroke="#0070c0" stroke-width="4"></path><text x="275.0" y="30" text-anchor="middle" fill="#526b80">模式 m = 1</text><text x="65" y="278" text-anchor="middle" fill="#526b80">0</text><text x="485" y="278" text-anchor="middle" fill="#526b80">L</text><line x1="615" y1="48" x2="615" y2="242" stroke="#bdcbd8" stroke-width="2"></line><line x1="1035" y1="48" x2="1035" y2="242" stroke="#bdcbd8" stroke-width="2"></line><line x1="615" y1="145" x2="1035" y2="145" stroke="#bdcbd8" stroke-width="2"></line><path d="M615.00,145.00 L617.10,142.74 L619.20,140.48 L621.30,138.22 L623.40,135.98 L625.50,133.74 L627.60,131.51 L629.70,129.29 L631.80,127.09 L633.90,124.91 L636.00,122.75 L638.10,120.61 L640.20,118.50 L642.30,116.41 L644.40,114.34 L646.50,112.31 L648.60,110.31 L650.70,108.35 L652.80,106.42 L654.90,104.53 L657.00,102.68 L659.10,100.87 L661.20,99.11 L663.30,97.39 L665.40,95.71 L667.50,94.09 L669.60,92.51 L671.70,90.99 L673.80,89.52 L675.90,88.11 L678.00,86.75 L680.10,85.45 L682.20,84.21 L684.30,83.03 L686.40,81.91 L688.50,80.85 L690.60,79.85 L692.70,78.92 L694.80,78.06 L696.90,77.26 L699.00,76.52 L701.10,75.86 L703.20,75.26 L705.30,74.73 L707.40,74.28 L709.50,73.89 L711.60,73.57 L713.70,73.32 L715.80,73.14 L717.90,73.04 L720.00,73.00 L722.10,73.04 L724.20,73.14 L726.30,73.32 L728.40,73.57 L730.50,73.89 L732.60,74.28 L734.70,74.73 L736.80,75.26 L738.90,75.86 L741.00,76.52 L743.10,77.26 L745.20,78.06 L747.30,78.92 L749.40,79.85 L751.50,80.85 L753.60,81.91 L755.70,83.03 L757.80,84.21 L759.90,85.45 L762.00,86.75 L764.10,88.11 L766.20,89.52 L768.30,90.99 L770.40,92.51 L772.50,94.09 L774.60,95.71 L776.70,97.39 L778.80,99.11 L780.90,100.87 L783.00,102.68 L785.10,104.53 L787.20,106.42 L789.30,108.35 L791.40,110.31 L793.50,112.31 L795.60,114.34 L797.70,116.41 L799.80,118.50 L801.90,120.61 L804.00,122.75 L806.10,124.91 L808.20,127.09 L810.30,129.29 L812.40,131.51 L814.50,133.74 L816.60,135.98 L818.70,138.22 L820.80,140.48 L822.90,142.74 L825.00,145.00 L827.10,147.26 L829.20,149.52 L831.30,151.78 L833.40,154.02 L835.50,156.26 L837.60,158.49 L839.70,160.71 L841.80,162.91 L843.90,165.09 L846.00,167.25 L848.10,169.39 L850.20,171.50 L852.30,173.59 L854.40,175.66 L856.50,177.69 L858.60,179.69 L860.70,181.65 L862.80,183.58 L864.90,185.47 L867.00,187.32 L869.10,189.13 L871.20,190.89 L873.30,192.61 L875.40,194.29 L877.50,195.91 L879.60,197.49 L881.70,199.01 L883.80,200.48 L885.90,201.89 L888.00,203.25 L890.10,204.55 L892.20,205.79 L894.30,206.97 L896.40,208.09 L898.50,209.15 L900.60,210.15 L902.70,211.08 L904.80,211.94 L906.90,212.74 L909.00,213.48 L911.10,214.14 L913.20,214.74 L915.30,215.27 L917.40,215.72 L919.50,216.11 L921.60,216.43 L923.70,216.68 L925.80,216.86 L927.90,216.96 L930.00,217.00 L932.10,216.96 L934.20,216.86 L936.30,216.68 L938.40,216.43 L940.50,216.11 L942.60,215.72 L944.70,215.27 L946.80,214.74 L948.90,214.14 L951.00,213.48 L953.10,212.74 L955.20,211.94 L957.30,211.08 L959.40,210.15 L961.50,209.15 L963.60,208.09 L965.70,206.97 L967.80,205.79 L969.90,204.55 L972.00,203.25 L974.10,201.89 L976.20,200.48 L978.30,199.01 L980.40,197.49 L982.50,195.91 L984.60,194.29 L986.70,192.61 L988.80,190.89 L990.90,189.13 L993.00,187.32 L995.10,185.47 L997.20,183.58 L999.30,181.65 L1001.40,179.69 L1003.50,177.69 L1005.60,175.66 L1007.70,173.59 L1009.80,171.50 L1011.90,169.39 L1014.00,167.25 L1016.10,165.09 L1018.20,162.91 L1020.30,160.71 L1022.40,158.49 L1024.50,156.26 L1026.60,154.02 L1028.70,151.78 L1030.80,149.52 L1032.90,147.26 L1035.00,145.00" fill="none" stroke="#0070c0" stroke-width="4"></path><text x="825.0" y="30" text-anchor="middle" fill="#526b80">模式 m = 2</text><text x="615" y="278" text-anchor="middle" fill="#526b80">0</text><text x="1035" y="278" text-anchor="middle" fill="#526b80">L</text></svg>
+</div><div class="cover-stack"><p class="cover-course">大学物理</p><p class="cover-kicker">第三章</p><p class="cover-title">刚体力学：运动、力矩与守恒定律</p><p class="cover-author">李梓民<br>中南大学物理学院<br>zimin.li@csu.edu.cn</p><p class="cover-web">2027年上半年</p></div>
+</div>
+
+</section>
+<section id="l03-guide" class="title-slide slide level1 guide-slide lecture-slide" data-section="none" data-source-page="2">
+<h1>本讲导读</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<ol class="guide-steps"><li><span class="guide-number">01</span><div><h3 id="刚体运动学">刚体运动学</h3>
+<p>用平动和转动描述一般运动。定轴转动中，各点共享相同的角量。</p></div></li><li><span class="guide-number">02</span><div><h3 id="刚体的转动定律">刚体的转动定律</h3>
+<p>从力矩建立转动定律；转动惯量还取决于质量分布与转轴位置。</p></div></li><li><span class="guide-number">03</span><div><h3 id="刚体定轴转动的动能定理">刚体定轴转动的动能定理</h3>
+<p>力矩做功改变转动动能；只有重力做功时，重力势能与转动动能相互转化。</p></div></li><li><span class="guide-number">04</span><div><h3 id="刚体定轴转动的角动量定理">刚体定轴转动的角动量定理</h3>
+<p>外力矩的角冲量改变轴向角动量；轴向合外力矩为零时，惯量变化仍可改变转速。</p></div></li><li><span class="guide-number">05</span><div><h3 id="刚体的进动">刚体的进动</h3>
+<p>重力矩改变陀螺自转轴的方向。在缓慢进动近似下，同一陀螺自转越快，进动越慢。</p></div></li></ol>
+</div>
+</section>
+
+<section id="l03-nav-kinematics" class="title-slide slide level1 section-index lecture-slide" data-section="kinematics" data-source-page="3">
+<h1>刚体运动学</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="active">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="section-index-layout"><div class="section-index-title"><div class="section-index-cn">目录</div><div class="section-index-en">CONTENTS</div></div><nav class="section-index-list"><a class="section-entry is-current" href="#/l03-nav-kinematics"><span class="section-number">01</span>刚体运动学</a><a class="section-entry " href="#/l03-nav-dynamics"><span class="section-number">02</span>转动定律</a><a class="section-entry " href="#/l03-nav-energy"><span class="section-number">03</span>转动的动能定理</a><a class="section-entry " href="#/l03-nav-momentum"><span class="section-number">04</span>转动的角动量定理</a><a class="section-entry " href="#/l03-nav-precession"><span class="section-number">05</span>刚体的进动</a></nav></div>
+<div class="section-bridge">
+<p>如何描述一个有大小、有形状的物体的一般运动？</p>
+</div>
+</div>
+</section>
+
+<section id="l03-p004" class="title-slide slide level1 lecture-slide" data-section="kinematics" data-source-page="4">
+<h1>如何描述物体的一般运动？</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="active">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns wide-figure pair">
+<div class="column">
+<p><img data-src="assets/source/image4.gif" class="tall-figure"></p>
+</div><div class="column">
+<p><img data-src="assets/source/image3.gif" class="short-figure"></p>
+<p><img data-src="assets/source/image2.gif" class="mini-figure"></p>
+</div></div>
+<p>回想质点运动的描述。观察这些物体的中心怎样移动，物体的朝向是否也在变化。</p>
+</div>
+</section>
+
+<section id="l03-p005" class="title-slide slide level1 lecture-slide" data-section="kinematics" data-source-page="5">
+<h1>刚体：理想模型</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="active">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns wide-text pair">
+<div class="column">
+<div class="definition">
+<h3>刚体</h3>
+<p>在外力作用下，<strong>形状和大小保持不变</strong>的物体。</p>
+</div>
+<p>任意两点距离不变，是一种理想模型。</p>
+<p>刚体是一种特殊的质点系，其上各质点间的<strong>距离保持不变</strong>。</p>
+<p>质点系的规律都可用于刚体；考虑刚体特点后，规律的表示可进一步简化。</p>
+</div><div class="column">
+<p><img data-src="assets/source/image5.jpg" class="tall-figure"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p006" class="title-slide slide level1 lecture-slide" data-section="kinematics" data-source-page="6">
+<h1>刚体的平动</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="active">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<p><strong>平动</strong>：各点位移、速度、加速度均相同，可跟踪任一点。</p>
+<p><img data-src="assets/source/translation-points.svg" class="strip-figure"></p>
+<div class="fragment" data-fragment-index="0">
+<p><strong>质心</strong>是位置的质量加权平均，<span class="math inline">m=\sum_i\Delta m_i</span>：</p>
+<div class="equation"><span class="math display">\vec r_C=\frac1m\sum_i\Delta m_i\vec r_i</span></div>
+<p>均匀细杆取中点，均匀圆盘取圆心。平动时，质心与各质元的运动相同。</p>
+</div>
+</div>
+</section>
+
+<section id="l03-p007" class="title-slide slide level1 lecture-slide" data-section="kinematics" data-source-page="7">
+<h1>刚体的转动</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="active">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p><strong>定轴转动</strong>：各质元均作圆周运动，其圆心都在一条固定不动的直线——<strong>转轴</strong>上。</p>
+<p><img data-src="assets/source/image7.gif" class="short-figure"></p>
+</div><div class="column">
+<p><img data-src="assets/source/fixed-axis.svg" class="tall-figure"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p008" class="title-slide slide level1 lecture-slide" data-section="kinematics" data-source-page="8">
+<h1>刚体的一般运动</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="active">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<p>既平动又转动：<strong>质心的平动＋绕质心的转动</strong>。</p>
+<div class="picture-pair">
+<p><img data-src="assets/source/image3.gif"></p>
+<p><img data-src="assets/source/image8.gif"></p>
+</div>
+</div>
+</section>
+
+<section id="l03-p009" class="title-slide slide level1 flow-compact lecture-slide" data-section="kinematics" data-source-page="9">
+<h1>描述刚体定轴转动的物理量</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="active">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<p>各质元的线速度、加速度一般不同，但<strong>角量都相同</strong>。</p>
+<div class="columns wide-text pair">
+<div class="column">
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>角量</th>
+<th>数学表示</th>
+<th>意义与方向</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>角坐标</td>
+<td><span class="math inline">\theta</span></td>
+<td>刚体的位置状态</td>
+</tr>
+<tr class="even">
+<td>角位移</td>
+<td><span class="math inline">\Delta\theta</span></td>
+<td>逆时针转动为正</td>
+</tr>
+<tr class="odd">
+<td>角速度</td>
+<td><span class="math inline">\omega=\dfrac{d\theta}{dt}</span></td>
+<td>右手螺旋关系</td>
+</tr>
+<tr class="even">
+<td>角加速度</td>
+<td><span class="math inline">\alpha=\dfrac{d\omega}{dt}=\dfrac{d^2\theta}{dt^2}</span></td>
+<td>与角速度变化方向一致</td>
+</tr>
+</tbody>
+</table>
+</div><div class="column">
+<p><img data-src="assets/source/angular-coordinate.svg" class="tall-figure"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p010" class="title-slide slide level1 flow-compact lecture-slide" data-section="kinematics" data-source-page="10">
+<h1>角量与线量的关系</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="active">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<p>回到第一章的圆周运动：半径 <span class="math inline">r</span> 是质元到转轴的距离。固定逆时针为角度增加的方向，沿这个方向的切向分量取正。</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>角量</th>
+<th>对应的线量</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>有符号转角 <span class="math inline">\theta</span></td>
+<td>有符号弧长 <span class="math inline">s=r\theta</span></td>
+</tr>
+<tr class="even">
+<td>角速度 <span class="math inline">\omega=d\theta/dt</span></td>
+<td>切向速度 <span class="math inline">v_\theta=r\omega</span>，速率 <span class="math inline">v=r|\omega|</span></td>
+</tr>
+<tr class="odd">
+<td>角加速度 <span class="math inline">\alpha=d\omega/dt</span></td>
+<td>切向加速度分量 <span class="math inline">a_\theta=dv_\theta/dt=r\alpha</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\omega^2</span></td>
+<td>指向圆心的法向加速度 <span class="math inline">a_n=v^2/r=r\omega^2</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\vec r_\perp</span> 从轴上的垂足指向质元。叉乘 <span class="math inline">\vec v=\vec\omega\times\vec r_\perp</span> 给出大小 <span class="math inline">r|\omega|</span>，方向沿质元实际运动的切线。</p>
+</div>
+</section>
+
+<section id="l03-nav-dynamics" class="title-slide slide level1 section-index lecture-slide" data-section="dynamics" data-source-page="11">
+<h1>刚体的转动定律</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="active">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="section-index-layout"><div class="section-index-title"><div class="section-index-cn">目录</div><div class="section-index-en">CONTENTS</div></div><nav class="section-index-list"><a class="section-entry " href="#/l03-nav-kinematics"><span class="section-number">01</span>刚体运动学</a><a class="section-entry is-current" href="#/l03-nav-dynamics"><span class="section-number">02</span>转动定律</a><a class="section-entry " href="#/l03-nav-energy"><span class="section-number">03</span>转动的动能定理</a><a class="section-entry " href="#/l03-nav-momentum"><span class="section-number">04</span>转动的角动量定理</a><a class="section-entry " href="#/l03-nav-precession"><span class="section-number">05</span>刚体的进动</a></nav></div>
+<div class="section-bridge">
+<p>什么量改变转动状态？转动惯量怎样连接力矩与角加速度？</p>
+</div>
+</div>
+</section>
+
+<section id="l03-p012" class="title-slide slide level1 lecture-slide" data-section="dynamics" data-source-page="12">
+<h1>刚体的定轴转动</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="active">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns wide-text pair">
+<div class="column">
+<p>质点或刚体平动，服从牛顿第二定律：</p>
+<div class="equation"><span class="math display">\vec F=m\vec a</span></div>
+<p>合外力、惯性质量、加速度分别描述作用、惯性与运动变化。</p>
+<div class="question question-box">
+<p>推门时，同样大小的力作用在不同位置，转动效果相同吗？刚体定轴转动服从怎样的规律？</p>
+</div>
+</div><div class="column">
+<p><img data-src="assets/source/door-torque-comparison.svg" class="tall-figure"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p013a" class="title-slide slide level1 lecture-slide" data-section="dynamics" data-source-page="13">
+<h1>力对轴的力矩与合力矩</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="active">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns wide-text pair">
+<div class="column">
+<p>图中 <span class="math inline">O</span> 取在作用点到转轴的垂足，故 <span class="math inline">\vec r</span> 垂直于转轴。</p>
+<div class="equation"><span class="math display">\begin{aligned}\vec M_O&amp;=\vec r\times\vec F\\&amp;=\vec r\times\vec F_\parallel+\vec r\times\vec F_\perp\end{aligned}</span></div>
+<p><span class="math inline">\vec M_1=\vec r\times\vec F_\parallel</span> 垂直于轴，不改变绕轴转动状态。</p>
+<p><span class="math inline">\vec M_2=\vec r\times\vec F_\perp</span> 平行于轴，改变绕轴转动状态。</p>
+<div class="fragment" data-fragment-index="0">
+<p>对同一点取矢量和；对同一轴取轴向分量代数和：</p>
+<div class="equation"><span class="math display">\vec M_O=\sum_i\vec M_{iO},\quad M_z=\sum_iM_{iz}</span></div>
+</div>
+</div><div class="column">
+<p><img data-src="assets/source/torque-axial.svg" class="tall-figure"></p>
+</div></div>
+<div id="l03-p013b" class="legacy-anchor">
+
+</div>
+</div>
+</section>
+
+<section id="l03-p014a" class="title-slide slide level1 lecture-slide" data-section="dynamics" data-source-page="14">
+<h1>从质元的牛顿第二定律出发</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="active">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns wide-text pair">
+<div class="column">
+<p>质元 <span class="math inline">\Delta m_i</span> 所受合外力为 <span class="math inline">\vec F_i</span>、合内力为 <span class="math inline">\vec f_i</span>：</p>
+<div class="equation"><span class="math display">\vec F_i+\vec f_i=\Delta m_i\vec a_i</span></div>
+<p>以转动正向为正切向，取<strong>有符号的切向分量</strong>：</p>
+<div class="equation"><span class="math display">F_{it}+f_{it}=\Delta m_i a_{it}</span></div>
+<p>利用 <span class="math inline">a_{it}=\alpha r_i</span>，两边同乘到轴距离 <span class="math inline">r_i</span>：</p>
+<div class="equation"><span class="math display">r_iF_{it}+r_if_{it}=\Delta m_i r_i^2\alpha</span></div>
+</div><div class="column">
+<p><img data-src="assets/source/rotation-element.svg"></p>
+<p>图中两力均在转动平面内，并指向正切向一侧：<span class="math inline">F_{it}=F_i\sin\theta_i</span>，<span class="math inline">f_{it}=f_i\sin\varphi_i</span>。一般三维力直接取切向投影。</p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p014b" class="title-slide slide level1 lecture-slide" data-section="dynamics" data-source-page="14,15">
+<h1>对所有质元求和：得到转动定律</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="active">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="equation"><span class="math display">\sum_ir_iF_{it}+\sum_ir_if_{it}=\left(\sum_i\Delta m_i r_i^2\right)\alpha</span></div>
+<div class="columns pair">
+<div class="column">
+<p>沿用第二章的成对中心内力模型：每对内力沿两质元连线，合内力矩为零。取轴向分量：</p>
+<div class="equation"><span class="math display">\sum_ir_if_{it}=0</span></div>
+<p>定义转动惯量：</p>
+<div class="equation"><span class="math display">J_z=\sum_i\Delta m_i r_i^2</span></div>
+</div><div class="column">
+<div class="fragment definition" data-fragment-index="0">
+<h3>刚体定轴转动定律</h3>
+<p>刚体绕固定轴 <span class="math inline">z</span> 转动时，合外力矩的轴向分量满足：</p>
+<div class="equation"><span class="math display">M_z=J_z\alpha</span></div>
+<p><span class="math inline">M_z</span> 与 <span class="math inline">J_z</span> 均针对同一转轴。</p>
+</div>
+</div></div>
+<div id="l03-p015" class="legacy-anchor">
+
+</div>
+</div>
+</section>
+
+<section id="l03-p016" class="title-slide slide level1 lecture-slide" data-section="dynamics" data-source-page="16,17">
+<h1>转动惯量：定轴转动的惯性</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="active">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="equation"><span class="math display">M_z=J_z\alpha\qquad\longleftrightarrow\qquad F=ma</span></div>
+<p><span class="math inline">m</span> 反映平动惯性；<span class="math inline">J_z</span> 反映绕指定轴的转动惯性。相同力矩下，<span class="math inline">J_z</span> 越大，角加速度越小。</p>
+<div class="columns pair">
+<div class="column">
+<p>质点系：</p>
+<div class="equation"><span class="math display">J=\sum_i\Delta m_i r_i^2</span></div>
+<p>质量连续分布的刚体：</p>
+<div class="equation"><span class="math display">J=\int r^2\,dm</span></div>
+<p><span class="math inline">r</span>：质元到转轴的距离；<span class="math inline">dm</span>：质量微元。</p>
+</div><div class="column">
+<p><strong>影响转动惯量的因素</strong></p>
+<ul>
+<li>刚体的质量</li>
+<li>质量的分布</li>
+<li>转轴的位置</li>
+</ul>
+<p>三种质量分布：</p>
+<div class="equation"><span class="math display">dm=\lambda\,dl,\quad dm=\sigma\,dS,\quad dm=\rho\,dV</span></div>
+</div></div>
+<div id="l03-p017" class="legacy-anchor">
+
+</div>
+</div>
+</section>
+
+<section id="l03-p018" class="title-slide slide level1 discussion-layout lecture-slide" data-section="dynamics" data-source-page="18">
+<h1>思考与讨论</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="active">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="question question-box">
+<p>将生蛋和熟蛋旋转后，轻按使外壳短暂停止，再松手。怎样据此分辨生熟？同质量、同外半径的飞轮，为什么把质量更多分布在外缘？</p>
+</div>
+<div class="columns pair">
+<div class="column">
+<p><img data-src="assets/source/image11.jpg"></p>
+<div class="fragment" data-fragment-index="0">
+<p><strong>鸡蛋</strong>：熟蛋整体停下；生蛋内部液体仍运动，会再次带动外壳。</p>
+</div>
+</div><div class="column">
+<p><img data-src="assets/source/image10.jpg"></p>
+<div class="fragment" data-fragment-index="0">
+<p><strong>飞轮</strong>：同质量下，质量越集中在外缘，转动惯量越大，越能抵抗转速变化。</p>
+</div>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p019" class="title-slide slide level1 lecture-slide" data-section="dynamics" data-source-page="19">
+<h1>转动惯量示例一</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="active">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="question question-box">
+<p>由长为 <span class="math inline">l</span> 的轻杆连接的质点如图。求质点系对过 <span class="math inline">A</span>、垂直于纸面的轴的转动惯量。</p>
+</div>
+<div class="columns pair">
+<div class="column">
+<div class="fragment" data-fragment-index="0">
+<div class="equation"><span class="math display">\begin{aligned}J&amp;=\sum_i\Delta m_i r_i^2\\&amp;=2ml^2+3m(2l)^2\\&amp;\quad +(4m+5m)(\sqrt2l)^2\\&amp;=32ml^2\end{aligned}</span></div>
+</div>
+</div><div class="column">
+<p><img data-src="assets/source/point-system.svg"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p020a" class="title-slide slide level1 lecture-slide" data-section="dynamics" data-source-page="20">
+<h1>课堂练习一：圆环与薄圆筒</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="active">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="question question-box">
+<p>求质量为 <span class="math inline">m</span>、半径为 <span class="math inline">R</span> 的均匀圆环，对垂直环平面且过圆心的轴的转动惯量。</p>
+</div>
+<div class="columns pair">
+<div class="column">
+<div class="fragment" data-fragment-index="0">
+<p>取 <span class="math inline">dm=\lambda\,dl</span>，各质元到轴的距离均为 <span class="math inline">R</span>。</p>
+<div class="equation"><span class="math display">\begin{aligned}J_C&amp;=\int R^2dm=\int_L R^2\lambda\,dl\\&amp;=R^2\lambda\oint_Ldl\\&amp;=R^2\lambda\,2\pi R=mR^2\end{aligned}</span></div>
+</div>
+</div><div class="column">
+<p><img data-src="assets/source/ring.svg" class="short-figure"></p>
+</div></div>
+<div class="fragment" data-fragment-index="1">
+<div class="result">
+<p>也可用 <span class="math inline">J=R^2\int dm=mR^2</span>。薄圆筒各质元到自身轴的距离也都为 <span class="math inline">R</span>，故同样有 <span class="math inline">J=mR^2</span>。</p>
+</div>
+</div>
+<div id="l03-p020b" class="legacy-anchor">
+
+</div>
+</div>
+</section>
+
+<section id="l03-p021a" class="title-slide slide level1 lecture-slide" data-section="dynamics" data-source-page="21">
+<h1>课堂练习二：圆盘与实心圆柱</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="active">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="question question-box">
+<p>求质量为 <span class="math inline">m</span>、半径为 <span class="math inline">R</span>、厚为 <span class="math inline">l</span> 的均匀圆盘，对垂直盘面且过盘心的轴的转动惯量。</p>
+</div>
+<div class="columns pair">
+<div class="column">
+<div class="fragment" data-fragment-index="0">
+<p>取半径为 <span class="math inline">r</span>、宽为 <span class="math inline">dr</span> 的薄圆环：</p>
+<div class="equation"><span class="math display">dm=\rho\,dV=\rho\,2\pi r\,dr\,l</span></div>
+<div class="equation"><span class="math display">dJ=r^2dm=\rho\,2\pi l r^3dr</span></div>
+<div class="equation"><span class="math display">J=\int_0^R\rho\,2\pi l r^3dr=\frac12\rho\pi R^4l</span></div>
+</div>
+</div><div class="column">
+<p><img data-src="assets/source/disk-element.svg" class="short-figure"></p>
+</div></div>
+<div class="fragment" data-fragment-index="1">
+<div class="result">
+<p>代入 <span class="math inline">\rho=m/(\pi R^2l)</span> 得 <span class="math inline">J=mR^2/2</span>。均匀实心圆柱绕对称轴同理。</p>
+</div>
+</div>
+<div id="l03-p021b" class="legacy-anchor">
+
+</div>
+</div>
+</section>
+
+<section id="l03-p022" class="title-slide slide level1 lecture-slide" data-section="dynamics" data-source-page="22">
+<h1>转动惯量示例二：挖孔圆盘</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="active">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="question question-box">
+<p>质量为 <span class="math inline">m_2</span>、半径为 <span class="math inline">r_2</span> 的均匀圆盘，挖去一个质量为 <span class="math inline">m_1</span>、半径为 <span class="math inline">r_1</span> 的同心圆盘。求剩余部分对图示轴的转动惯量。</p>
+</div>
+<div class="columns pair">
+<div class="column">
+<div class="fragment" data-fragment-index="0">
+<div class="equation"><span class="math display">J_z=J_2-J_1=\frac{m_2r_2^2}{2}-\frac{m_1r_1^2}{2}</span></div>
+<p><strong>对同轴的转动惯量具有可加减性。</strong></p>
+</div>
+</div><div class="column">
+<p><img data-src="assets/source/hollow-disk.svg"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p023" class="title-slide slide level1 lecture-slide" data-section="dynamics" data-source-page="23">
+<h1>圆环、圆盘与圆筒的转动惯量</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="active">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<p>各物体均匀，质量为 <span class="math inline">m</span>；转轴与几何参数见图。</p>
+<div class="inertia-grid">
+<div class="inertia-item">
+<p><img data-src="assets/source/inertia-ring-axis.svg"></p>
+<div class="inertia-copy">
+<p><strong>圆环：中心轴</strong></p>
+<div class="equation"><span class="math display">J=mr^2</span></div>
+</div>
+</div>
+<div class="inertia-item">
+<p><img data-src="assets/source/inertia-ring-diameter.svg"></p>
+<div class="inertia-copy">
+<p><strong>圆环：直径轴</strong></p>
+<div class="equation"><span class="math display">J=\frac12mr^2</span></div>
+</div>
+</div>
+<div class="inertia-item">
+<p><img data-src="assets/source/inertia-disk-axis.svg"></p>
+<div class="inertia-copy">
+<p><strong>圆盘：中心轴</strong></p>
+<div class="equation"><span class="math display">J=\frac12mr^2</span></div>
+</div>
+</div>
+<div class="inertia-item">
+<p><img data-src="assets/source/inertia-hollow-cylinder.svg"></p>
+<div class="inertia-copy">
+<p><strong>厚壁圆筒</strong></p>
+<div class="equation"><span class="math display">J=\frac12m(r_1^2+r_2^2)</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="l03-p023b" class="title-slide slide level1 lecture-slide" data-section="dynamics" data-source-page="23">
+<h1>细棒、圆柱与球的转动惯量</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="active">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<p>各物体均匀，质量为 <span class="math inline">m</span>；转轴与几何参数见图。</p>
+<div class="inertia-grid">
+<div class="inertia-item">
+<p><img data-src="assets/source/inertia-rod-center.svg"></p>
+<div class="inertia-copy">
+<p><strong>均匀细棒</strong></p>
+<div class="equation"><span class="math display">J=\frac1{12}ml^2</span></div>
+</div>
+</div>
+<div class="inertia-item">
+<p><img data-src="assets/source/inertia-cylinder-axis.svg"></p>
+<div class="inertia-copy">
+<p><strong>实心圆柱</strong></p>
+<div class="equation"><span class="math display">J=\frac12mr^2</span></div>
+</div>
+</div>
+<div class="inertia-item">
+<p><img data-src="assets/source/inertia-sphere.svg"></p>
+<div class="inertia-copy">
+<p><strong>实心球</strong></p>
+<div class="equation"><span class="math display">J=\frac25mr^2</span></div>
+</div>
+</div>
+<div class="inertia-item">
+<p><img data-src="assets/source/inertia-shell.svg"></p>
+<div class="inertia-copy">
+<p><strong>薄球壳</strong></p>
+<div class="equation"><span class="math display">J=\frac23mr^2</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="l03-p024a" class="title-slide slide level1 lecture-slide" data-section="dynamics" data-source-page="24">
+<h1>课堂练习三：均匀细棒</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="active">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="question question-box">
+<p>求长为 <span class="math inline">L</span>、质量为 <span class="math inline">m</span> 的均匀细棒，对图中不同转轴的转动惯量。</p>
+</div>
+<div class="columns pair">
+<div class="column">
+<div class="fragment" data-fragment-index="0">
+<p>取如图坐标，<span class="math inline">dm=\lambda\,dx</span>。</p>
+<div class="equation"><span class="math display">J=\int r^2dm</span></div>
+<div class="equation"><span class="math display">J_A=\int_0^Lx^2\lambda\,dx=\frac13mL^2</span></div>
+<div class="equation"><span class="math display">J_C=\int_{-L/2}^{L/2}x^2\lambda\,dx=\frac1{12}mL^2</span></div>
+</div>
+</div><div class="column">
+<p><img data-src="assets/source/rod-axes.svg"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p025" class="title-slide slide level1 lecture-slide" data-section="dynamics" data-source-page="25,26">
+<h1>平行轴定理与薄板的正交轴定理</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="active">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns wide-text pair">
+<div class="column">
+<p><strong>平行轴定理</strong>：<span class="math inline">J_C</span> 对应过质心轴，另一轴与之平行、相距 <span class="math inline">d</span>。</p>
+<div class="equation"><span class="math display">J_D=J_C+md^2</span></div>
+<p>细棒例中，<span class="math inline">d=L/2</span>：</p>
+<div class="equation"><span class="math display">J_A=J_C+m\left(\frac L2\right)^2=\frac13mL^2</span></div>
+</div><div class="column">
+<p><img data-src="assets/source/parallel-axis.svg" class="axis-theorem-figure"></p>
+</div></div>
+<div class="columns wide-text pair">
+<div class="column">
+<p><strong>薄板的正交轴定理</strong>：<span class="math inline">X,Y</span> 轴在薄板面内，<span class="math inline">Z</span> 轴垂直薄板，三轴交于同一点。</p>
+<div class="equation"><span class="math display">J_z=J_x+J_y</span></div>
+</div><div class="column">
+<p><img data-src="assets/source/perpendicular-axis.svg" class="axis-theorem-figure"></p>
+</div></div>
+<div id="l03-p026" class="legacy-anchor">
+
+</div>
+</div>
+</section>
+
+<section id="l03-p027" class="title-slide slide level1 lecture-slide" data-section="dynamics" data-source-page="27">
+<h1>复杂物体的转动惯量</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="active">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="question question-box">
+<p>图示刚体对经过棒端且与棒垂直的轴，其转动惯量如何计算？均匀细棒长 <span class="math inline">L</span>、质量 <span class="math inline">m_L</span>；球半径 <span class="math inline">R</span>、质量 <span class="math inline">m_0</span>，对任一直径有 <span class="math inline">J_0=2m_0R^2/5</span>。</p>
+</div>
+<div class="columns wide-text pair">
+<div class="column">
+<div class="fragment" data-fragment-index="0">
+<div class="equation"><span class="math display">J_{L1}=\frac13m_LL^2</span></div>
+<div class="equation"><span class="math display">J_{L2}=J_0+m_0d^2=J_0+m_0(L+R)^2</span></div>
+<div class="equation"><span class="math display">J=\frac13m_LL^2+\frac25m_0R^2+m_0(L+R)^2</span></div>
+</div>
+</div><div class="column">
+<p><img data-src="assets/source/rod-sphere.svg"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p028" class="title-slide slide level1 flow-compact lecture-slide" data-section="dynamics" data-source-page="28">
+<h1>课堂练习四：正方形框架</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="active">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="question question-box">
+<p>四根均为质量 <span class="math inline">m</span>、长 <span class="math inline">l</span> 的均匀细棒组成正方形框架。求绕过顶点 <span class="math inline">O</span>、垂直框架平面的轴的转动惯量。</p>
+</div>
+<div class="columns wide-text pair">
+<div class="column">
+<div class="fragment" data-fragment-index="0">
+<p>先求一根棒对框架质心 <span class="math inline">C</span> 的转动惯量：</p>
+<div class="equation"><span class="math display">J'_C=\frac1{12}ml^2+m\left(\frac l2\right)^2=\frac13ml^2</span></div>
+<div class="equation"><span class="math display">J_C=4J'_C=\frac43ml^2</span></div>
+<div class="equation"><span class="math display">J_O=\frac43ml^2+4m\left(\frac{\sqrt2}2l\right)^2=\frac{10}3ml^2</span></div>
+</div>
+</div><div class="column">
+<p><img data-src="assets/source/square-frame.svg"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p029" class="title-slide slide level1 lecture-slide" data-section="dynamics" data-source-page="29">
+<h1>课堂练习五：沿盘面切线转动</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="active">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="question question-box">
+<p>质量为 <span class="math inline">m</span>、半径为 <span class="math inline">R</span> 的均匀薄圆盘，绕图示与盘边相切的轴转动，求转动惯量。</p>
+</div>
+<div class="columns pair">
+<div class="column">
+<div class="fragment" data-fragment-index="0">
+<p>已知 <span class="math inline">J_z=mR^2/2</span>。由正交轴定理：</p>
+<div class="equation"><span class="math display">J_x=J_y=\frac12J_z=\frac14mR^2</span></div>
+<p>再由平行轴定理：</p>
+<div class="equation"><span class="math display">J=J_y+mR^2=\frac54mR^2</span></div>
+</div>
+</div><div class="column">
+<p><img data-src="assets/source/tangent-disk.svg"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p031" class="title-slide slide level1 lecture-slide" data-section="dynamics" data-source-page="30,31">
+<h1>转动定律应用：滑轮有质量时</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="active">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="question question-box">
+<p>光滑桌面上，两物体质量分别为 <span class="math inline">m_A,m_B</span>，滑轮为均匀圆盘，半径 <span class="math inline">R</span>、质量 <span class="math inline">m_C</span>。轻绳不可伸长且不打滑，轴无摩擦。求物体加速度与绳的张力。</p>
+</div>
+<div class="columns pair">
+<div class="column">
+<p>令 <span class="math inline">m_1=m_B,m_2=m_A</span>。下面忽略滑轮转动的结果，是否正确？</p>
+<div class="equation"><span class="math display">a=\frac{m_1}{m_1+m_2}g,\qquad T=\frac{m_1m_2}{m_1+m_2}g</span></div>
+<div class="fragment" data-fragment-index="0">
+<p><strong>否。</strong>只有滑轮转动惯量可忽略时，这组结果才适用。</p>
+<p>对平动用牛顿定律，对转动用 <span class="math inline">M_z=J_z\alpha</span>，用角量与线量关系联立。</p>
+</div>
+</div><div class="column">
+<p><img data-src="assets/source/pulley-question.svg"></p>
+</div></div>
+<div id="l03-p030" class="legacy-anchor">
+
+</div>
+</div>
+</section>
+
+<section id="l03-p032a" class="title-slide slide level1 lecture-slide" data-section="dynamics" data-source-page="32">
+<h1>滑轮系统：联立平动与转动方程</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="active">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<p>用隔离法分别分析各物体，取图示坐标；轻绳不伸长、不打滑，轴无摩擦。</p>
+<div class="columns pair">
+<div class="column">
+<div class="equation"><span class="math display">\begin{cases}F_{T1}=m_Aa\\m_Bg-F_{T2}=m_Ba\\R(F_{T2}-F_{T1})=J_C\alpha\\a=R\alpha\end{cases}</span></div>
+<p>均匀圆盘滑轮：</p>
+<div class="equation"><span class="math display">J_C=\frac12m_CR^2</span></div>
+<p>因此 <span class="math inline">F_{T2}-F_{T1}=m_Ca/2</span>；两侧张力之差提供转动力矩。</p>
+</div><div class="column">
+<p><img data-src="assets/source/pulley-forces.svg" class="short-figure"></p>
+<div class="fragment" data-fragment-index="0">
+<div class="equation"><span class="math display">\begin{aligned}a&amp;=\frac{m_Bg}{m_A+m_B+m_C/2}\\F_{T1}&amp;=m_Aa\\F_{T2}&amp;=(m_A+m_C/2)a\end{aligned}</span></div>
+</div>
+</div></div>
+<div id="l03-p032b" class="legacy-anchor">
+
+</div>
+</div>
+</section>
+
+<section id="l03-p033a" class="title-slide slide level1 lecture-slide" data-section="dynamics" data-source-page="33">
+<h1>课堂练习六：绳绕均匀圆盘</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="active">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns wide-text pair">
+<div class="column">
+<div class="question question-box">
+<p>质量为 <span class="math inline">M</span>、半径为 <span class="math inline">R</span> 的定滑轮为均匀圆盘。细绳一端固定在轮边，另一端挂质量 <span class="math inline">m</span> 的物体。绳不可伸长，与轮无相对滑动，忽略轴摩擦。</p>
+<p>求物体从静止下落高度 <span class="math inline">h</span> 时的速度，以及滑轮的角速度。</p>
+</div>
+</div><div class="column">
+<p><img data-src="assets/source/disk-rope.svg" class="tall-figure"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p033b" class="title-slide slide level1 lecture-slide" data-section="dynamics" data-source-page="33">
+<h1>绳绕圆盘：由转动与平动方程求解</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="active">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p>对圆盘和物体分别列方程：</p>
+<div class="equation"><span class="math display">TR=J\alpha,\qquad J=\frac12MR^2</span></div>
+<div class="equation"><span class="math display">mg-T=ma,\qquad a=R\alpha</span></div>
+<div class="equation"><span class="math display">a=\frac{m}{m+M/2}g</span></div>
+</div><div class="column">
+<p><img data-src="assets/source/disk-rope-forces.svg"></p>
+</div></div>
+<div class="equation"><span class="math display">v=\sqrt{2ah}=\sqrt{\frac{4mgh}{2m+M}},\qquad\omega=\frac vR=\frac1R\sqrt{\frac{4mgh}{2m+M}}</span></div>
+</div>
+</section>
+
+<section id="l03-p034" class="title-slide slide level1 lecture-slide" data-section="dynamics" data-source-page="34">
+<h1>课堂练习七：飞轮制动</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="active">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="question question-box">
+<p>飞轮质量集中在轮缘。其质量 <span class="math inline">69\,\mathrm{kg}</span>、半径 <span class="math inline">0.25\,\mathrm m</span>，转速 <span class="math inline">1000\,\mathrm{r/min}</span>。要求 <span class="math inline">5.0\,\mathrm s</span> 内匀减速至停止，摩擦系数 <span class="math inline">0.2</span>。求闸瓦对轮子的压力 <span class="math inline">N</span>。</p>
+</div>
+<div class="columns pair">
+<div class="column">
+<div class="fragment" data-fragment-index="0">
+<div class="equation"><span class="math display">\alpha=\frac{\omega-\omega_0}{t}</span></div>
+<div class="equation"><span class="math display">\omega_0=104.7\,\mathrm{rad/s},\quad\omega=0</span></div>
+<div class="equation"><span class="math display">\alpha=-20.9\,\mathrm{rad/s^2}</span></div>
+</div>
+</div><div class="column">
+<p><img data-src="assets/source/flywheel.svg"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p035" class="title-slide slide level1 lecture-slide" data-section="dynamics" data-source-page="35">
+<h1>飞轮的外力矩是摩擦阻力矩</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="active">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns wide-text pair">
+<div class="column">
+<p>本例按轮缘集中的飞轮模型 <span class="math inline">J=mR^2</span> 计算。取初始角速度方向为正，角加速度为负。</p>
+<div class="equation"><span class="math display">M=-f_rR=-\mu NR=J\alpha=mR^2\alpha</span></div>
+<div class="equation"><span class="math display">-\mu NR=mR^2\alpha</span></div>
+<div class="equation"><span class="math display">N=-\frac{mR\alpha}{\mu}\approx1.80\times10^3\,\mathrm N</span></div>
+</div><div class="column">
+<p><img data-src="assets/source/flywheel-forces.svg" class="tall-figure"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p036a" class="title-slide slide level1 lecture-slide" data-section="dynamics" data-source-page="36">
+<h1>课堂练习八：细棒从水平位置下摆</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="active">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="question question-box">
+<p>长为 <span class="math inline">L</span>、质量为 <span class="math inline">m</span> 的均匀细棒，一端有固定光滑水平轴，可在竖直平面转动。最初静止于水平位置，求下摆 <span class="math inline">\theta</span> 角时的角加速度和角速度。</p>
+</div>
+<p><img data-src="assets/source/falling-rod.svg" class="wide-figure"></p>
+</div>
+</section>
+
+<section id="l03-p036b" class="title-slide slide level1 lecture-slide" data-section="dynamics" data-source-page="36">
+<h1>细棒所受的重力矩</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="active">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p>从水平位置向下量角 <span class="math inline">\theta</span>，并取这一转向为正。线密度 <span class="math inline">\lambda=m/L</span>。距轴 <span class="math inline">l</span> 的质元 <span class="math inline">dm=\lambda\,dl</span>，其重力力臂为水平距离 <span class="math inline">l\cos\theta</span>。</p>
+<div class="equation"><span class="math display">dM=l\cos\theta\,g\,dm=\lambda gl\cos\theta\,dl</span></div>
+<div class="equation"><span class="math display">\begin{aligned}M&amp;=\int_0^L\lambda gl\cos\theta\,dl\\&amp;=\frac\lambda2gL^2\cos\theta\\&amp;=\frac12mgL\cos\theta\end{aligned}</span></div>
+</div><div class="column">
+<p><img data-src="assets/source/falling-rod.svg"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p037" class="title-slide slide level1 flow-compact lecture-slide" data-section="dynamics" data-source-page="37">
+<h1>细棒下摆的角加速度与角速度</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="active">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns wide-text pair">
+<div class="column">
+<div class="equation"><span class="math display">\alpha=\frac MJ=\frac{\frac12mgL\cos\theta}{\frac13mL^2}=\frac{3g\cos\theta}{2L}</span></div>
+<div class="equation"><span class="math display">\alpha=\frac{d\omega}{dt}=\frac{d\omega}{d\theta}\frac{d\theta}{dt}=\omega\frac{d\omega}{d\theta}</span></div>
+<div class="equation"><span class="math display">\alpha\,d\theta=\omega\,d\omega,\qquad\int_0^\theta\alpha\,d\theta=\int_0^\omega\omega\,d\omega</span></div>
+<div class="fragment result" data-fragment-index="0">
+<div class="equation"><span class="math display">\omega=\sqrt{\frac{3g\sin\theta}{L}}</span></div>
+</div>
+</div><div class="column">
+<p><img data-src="assets/source/falling-rod.svg" class="tall-figure"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-nav-energy" class="title-slide slide level1 section-index lecture-slide" data-section="energy" data-source-page="38">
+<h1>刚体定轴转动的动能定理</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="active">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="section-index-layout"><div class="section-index-title"><div class="section-index-cn">目录</div><div class="section-index-en">CONTENTS</div></div><nav class="section-index-list"><a class="section-entry " href="#/l03-nav-kinematics"><span class="section-number">01</span>刚体运动学</a><a class="section-entry " href="#/l03-nav-dynamics"><span class="section-number">02</span>转动定律</a><a class="section-entry is-current" href="#/l03-nav-energy"><span class="section-number">03</span>转动的动能定理</a><a class="section-entry " href="#/l03-nav-momentum"><span class="section-number">04</span>转动的角动量定理</a><a class="section-entry " href="#/l03-nav-precession"><span class="section-number">05</span>刚体的进动</a></nav></div>
+<div class="section-bridge">
+<p>力矩怎样做功？用能量关系求解转动，能否比逐时分析更简洁？</p>
+</div>
+</div>
+</section>
+
+<section id="l03-p039" class="title-slide slide level1 discussion-layout lecture-slide" data-section="energy" data-source-page="39">
+<h1>思考：旋转中的能量与运动</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="active">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p><strong>竹蜻蜓为什么能飞起来？</strong></p>
+<p><img data-src="assets/source/image130.jpeg"></p>
+</div><div class="column">
+<p><strong>洗衣机为什么能甩干衣服？</strong></p>
+<p><img data-src="assets/source/image131.gif"></p>
+</div></div>
+<div class="fragment" data-fragment-index="0">
+<p><strong>竹蜻蜓</strong>的叶片推动空气，空气反作用力提供升力；旋转能量来自启动时做的功。</p>
+<p><strong>甩干</strong>时，衣物由筒壁约束转弯；孔口缺少径向挡壁，水可穿孔，并沿离孔时的运动方向离开。</p>
+</div>
+</div>
+</section>
+
+<section id="l03-p040" class="title-slide slide level1 flow-compact lecture-slide" data-section="energy" data-source-page="40">
+<h1>力矩的功和功率</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="active">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns wide-text pair">
+<div class="column">
+<p>沿 <span class="math inline">\theta</span> 增加的切向取正。弧位移 <span class="math inline">ds_\theta=r\,d\theta</span> 可正可负，<span class="math inline">F_\theta</span> 是力在这一切向的分量。</p>
+<div class="equation"><span class="math display">\begin{aligned}dW&amp;=\vec F\cdot d\vec r
+=F_\theta\,ds_\theta\\&amp;=F_\theta r\,d\theta=M_z\,d\theta.\end{aligned}</span></div>
+<p>图中力的切向分量沿正向，<span class="math inline">F_\theta=F\sin\varphi</span>，<span class="math inline">M_z=rF_\theta</span>。</p>
+<div class="equation"><span class="math display">W=\int_{\theta_1}^{\theta_2}M_z\,d\theta,\qquad
+P=\frac{dW}{dt}=M_z\omega.</span></div>
+<p><span class="math inline">M_z</span> 与 <span class="math inline">\omega</span> 同号，功率为正；反号时，这个力矩从转动中取走能量。</p>
+</div><div class="column">
+<p><img data-src="assets/source/torque-work.svg" class="tall-figure"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p041a" class="title-slide slide level1 lecture-slide" data-section="energy" data-source-page="41">
+<h1>刚体的转动动能</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="active">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns wide-text pair">
+<div class="column">
+<p>线速度与角速度满足 <span class="math inline">v_i=\omega r_i</span>。</p>
+<div class="equation"><span class="math display">E_{ki}=\frac12\Delta m_i v_i^2=\frac12\Delta m_i r_i^2\omega^2</span></div>
+<div class="equation"><span class="math display">\begin{aligned}E_k&amp;=\sum_i\frac12\Delta m_i r_i^2\omega^2\\&amp;=\frac12\left(\sum_i\Delta m_i r_i^2\right)\omega^2\\&amp;=\frac12J\omega^2\end{aligned}</span></div>
+</div><div class="column">
+<p><img data-src="assets/source/kinetic-element.svg" class="tall-figure"></p>
+</div></div>
+<p>比较：平动动能 <span class="math inline">E_k=mv^2/2</span>，定轴转动动能 <span class="math inline">E_k=J\omega^2/2</span>。</p>
+</div>
+</section>
+
+<section id="l03-p042a" class="title-slide slide level1 lecture-slide" data-section="energy" data-source-page="42,43">
+<h1>从转动定律得到动能定理</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="active">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="equation"><span class="math display">M=J\alpha=J\frac{d\omega}{dt}=J\frac{d\omega}{d\theta}\frac{d\theta}{dt}=J\omega\frac{d\omega}{d\theta}</span></div>
+<div class="equation"><span class="math display">W=\int_{\theta_1}^{\theta_2}M\,d\theta=\int_{\omega_1}^{\omega_2}J\omega\,d\omega</span></div>
+<div class="equation"><span class="math display">W=\frac12J\omega_2^2-\frac12J\omega_1^2</span></div>
+<div class="fragment" data-fragment-index="0">
+<div class="result">
+<p><strong>刚体定轴转动的动能定理</strong>：合外力矩所做的功，等于转动动能的增量。</p>
+</div>
+</div>
+<div id="l03-p042b" class="legacy-anchor">
+
+</div>
+<div class="fragment" data-fragment-index="1">
+<p>对照平动：合外力的功 <span class="math inline">W=mv_2^2/2-mv_1^2/2</span>。两者都表达<strong>合外作用做功等于动能增量</strong>。</p>
+</div>
+<div id="l03-p043" class="legacy-anchor">
+
+</div>
+</div>
+</section>
+
+<section id="l03-p044" class="title-slide slide level1 flow-compact lecture-slide" data-section="energy" data-source-page="44">
+<h1>用动能定理求解细棒下摆</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="active">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<p>长 <span class="math inline">L</span>、质量 <span class="math inline">m</span> 的均匀细棒，从水平静止位置绕端点光滑轴下摆 <span class="math inline">\theta</span>。</p>
+<div class="columns wide-text pair">
+<div class="column">
+<div class="equation"><span class="math display">\int_{\theta_1}^{\theta_2}M\,d\theta=\frac12J\omega_2^2-\frac12J\omega_1^2</span></div>
+<div class="equation"><span class="math display">\int_0^\theta\frac12mgL\cos\theta\,d\theta=\frac12J\omega^2</span></div>
+<div class="equation"><span class="math display">\frac12mgL\sin\theta=\frac12J\omega^2,\quad J=\frac13mL^2</span></div>
+<div class="equation"><span class="math display">\omega=\sqrt{\frac{mgL\sin\theta}{J}}=\sqrt{\frac{3g\sin\theta}{L}}</span></div>
+</div><div class="column">
+<p><img data-src="assets/source/falling-rod.svg"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p045" class="title-slide slide level1 lecture-slide" data-section="energy" data-source-page="45">
+<h1>刚体的重力势能</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="active">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns wide-text pair">
+<div class="column">
+<p>在近地面把重力加速度视为常量，刚体的重力势能是各质元重力势能之和：</p>
+<div class="equation"><span class="math display">E_p=\sum_i\Delta m_i gh_i=g\sum_i\Delta m_i h_i</span></div>
+<div class="equation"><span class="math display">E_p=mg\frac{\sum_i\Delta m_i h_i}{m},\qquad h_C=\frac{\sum_i\Delta m_i h_i}{m}</span></div>
+<div class="equation"><span class="math display">E_p=mgh_C</span></div>
+<p>计算<strong>重力势能</strong>时，可将全部质量集中于质心；平动和转动都适用。</p>
+</div><div class="column">
+<p><img data-src="assets/source/potential.svg" class="tall-figure"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p046" class="title-slide slide level1 lecture-slide" data-section="energy" data-source-page="46">
+<h1>机械能守恒定律</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="active">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p><strong>绕固定轴转动</strong>，转动惯量为 <span class="math inline">J_O</span>：</p>
+<div class="equation"><span class="math display">E_k=\frac12J_O\omega^2</span></div>
+<p>加上重力势能：</p>
+<div class="equation"><span class="math display">E=\frac12J_O\omega^2+mgh_C</span></div>
+<div class="result">
+<p>除重力外其余力均不做功时，机械能保持不变。</p>
+</div>
+<p>有其他保守力时，还须计入相应势能。</p>
+</div><div class="column fragment" data-fragment-index="0">
+<p><strong>平面一般运动</strong>，改用质心分解。令 <span class="math inline">\vec u_i=\vec v_i-\vec v_C</span>，由质心定义求导：</p>
+<div class="equation"><span class="math display">\sum_i\Delta m_i\vec u_i=0</span></div>
+<p>展开 <span class="math inline">\sum_i\Delta m_i|\vec v_C+\vec u_i|^2/2</span>，交叉项为零，得到</p>
+<div class="equation"><span class="math display">E_k=\frac12mv_C^2+\frac12J_C\omega^2</span></div>
+<p><span class="math inline">J_C</span> 对应过质心、垂直运动平面的轴；机械能再加 <span class="math inline">mgh_C</span>。</p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p047" class="title-slide slide level1 flow-compact lecture-slide" data-section="energy" data-source-page="47">
+<h1>用机械能守恒求解细棒下摆</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="active">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<p>长 <span class="math inline">L</span>、质量 <span class="math inline">m</span> 的均匀细棒，从水平静止位置绕端点光滑轴下摆 <span class="math inline">\theta</span>。</p>
+<div class="columns wide-text pair">
+<div class="column">
+<div class="equation"><span class="math display">mg\frac L2\sin\theta=\frac12J\omega^2\quad\Rightarrow\quad\omega=\sqrt{\frac{3g\sin\theta}{L}}</span></div>
+<div class="equation"><span class="math display">\omega^2=\frac{3g\sin\theta}{L}</span></div>
+<div class="equation"><span class="math display">2\omega\frac{d\omega}{dt}=\frac{3g\cos\theta}{L}\frac{d\theta}{dt}</span></div>
+<div class="equation"><span class="math display">\alpha=\frac{d\omega}{dt}=\frac{3g\cos\theta}{2L}</span></div>
+<p>释放瞬间由转动定律直接求得 <span class="math inline">\alpha_0=3g/(2L)</span>，与上式连续衔接。</p>
+</div><div class="column">
+<p><img data-src="assets/source/falling-rod.svg"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-nav-momentum" class="title-slide slide level1 section-index lecture-slide" data-section="momentum" data-source-page="48">
+<h1>刚体定轴转动的角动量定理</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="active">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="section-index-layout"><div class="section-index-title"><div class="section-index-cn">目录</div><div class="section-index-en">CONTENTS</div></div><nav class="section-index-list"><a class="section-entry " href="#/l03-nav-kinematics"><span class="section-number">01</span>刚体运动学</a><a class="section-entry " href="#/l03-nav-dynamics"><span class="section-number">02</span>转动定律</a><a class="section-entry " href="#/l03-nav-energy"><span class="section-number">03</span>转动的动能定理</a><a class="section-entry is-current" href="#/l03-nav-momentum"><span class="section-number">04</span>转动的角动量定理</a><a class="section-entry " href="#/l03-nav-precession"><span class="section-number">05</span>刚体的进动</a></nav></div>
+<div class="section-bridge">
+<p>用冲量矩描述转动变化，先判断合外力矩，再选择角动量定理或守恒定律。</p>
+</div>
+</div>
+</section>
+
+<section id="l03-p049" class="title-slide slide level1 discussion-layout lecture-slide" data-section="momentum" data-source-page="49">
+<h1>思考：摆手与荡秋千</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="active">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p><strong>人走路为什么要摆手？</strong></p>
+<div class="picture-pair">
+<img src="assets/source/image133.gif"><img src="assets/source/image132.gif">
+</div>
+</div><div class="column">
+<p><strong>秋千为什么可以越荡越高？</strong></p>
+<p><img data-src="assets/source/image134.gif"></p>
+</div></div>
+<div class="fragment" data-fragment-index="0">
+<p><strong>摆手</strong>可抵消腿部运动带来的部分角动量，减小躯干扭转。</p>
+<p><strong>荡秋千</strong>时，人通过改变姿态并由肌肉做功输入能量；摆幅增大不是机械能自行增加。</p>
+</div>
+</div>
+</section>
+
+<section id="l03-p050a" class="title-slide slide level1 lecture-slide" data-section="momentum" data-source-page="50">
+<h1>角动量定理：由定点到定轴</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="active">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<p>沿用成对中心内力模型，对同一固定参考点，质点系的角动量定理为：</p>
+<div class="columns pair">
+<div class="column">
+<p><strong>总角动量与合外力矩</strong></p>
+<div class="equation"><span class="math display">\vec L=\sum_i\vec r_i\times m_i\vec v_i</span></div>
+<div class="equation"><span class="math display">\vec M_{\rm ext}=\sum_i\vec r_i\times\vec F_i</span></div>
+</div><div class="column">
+<p><strong>微分形式与积分形式</strong></p>
+<div class="equation"><span class="math display">\vec M_{\rm ext}=\frac{d\vec L}{dt}</span></div>
+<div class="equation"><span class="math display">\int_{t_1}^{t_2}\vec M_{\rm ext}\,dt=\vec L_2-\vec L_1</span></div>
+</div></div>
+<div class="fragment" data-fragment-index="0">
+<p>沿过该定点的固定轴 <span class="math inline">z</span> 取分量：</p>
+<div class="equation"><span class="math display">\int_{t_1}^{t_2}M_{{\rm ext},z}\,dt=L_{2z}-L_{1z}</span></div>
+<p>力矩与角动量须针对<strong>同一参考点或同一固定轴</strong>。</p>
+</div>
+<div id="l03-p050b" class="legacy-anchor">
+
+</div>
+</div>
+</section>
+
+<section id="l03-p051" class="title-slide slide level1 lecture-slide" data-section="momentum" data-source-page="51">
+<h1>刚体对转轴的角动量</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="active">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns wide-text pair">
+<div class="column">
+<p>质量元 <span class="math inline">\Delta m_i</span> 距轴 <span class="math inline">r_i</span>。它沿转动正切方向的有符号速度为 <span class="math inline">v_i=r_i\omega</span>。取角动量在轴上的分量：</p>
+<div class="equation"><span class="math display">L_{iz}=r_i\Delta m_i v_i=\Delta m_i r_i^2\omega</span></div>
+<p>各质元的轴向角动量相加。以下质量乘距轴平方的和，就是刚体绕此轴的转动惯量 <span class="math inline">J_z</span>：</p>
+<div class="equation"><span class="math display">L_z=\sum_iL_{iz}=\sum_i\Delta m_i r_i^2\omega=J_z\omega</span></div>
+<div class="equation"><span class="math display">L_z=J_z\omega\quad\longleftrightarrow\quad p=mv</span></div>
+</div><div class="column">
+<p><img data-src="assets/source/angular-momentum.svg" class="tall-figure"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p052a" class="title-slide slide level1 lecture-slide" data-section="momentum" data-source-page="52">
+<h1>定轴转动的角冲量与角动量变化</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="active">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<p>在 <span class="math inline">J_z</span> 不变时，由转动定律：</p>
+<div class="equation"><span class="math display">M_z=J_z\alpha=J_z\frac{d\omega}{dt}=\frac d{dt}(J_z\omega)=\frac{dL_z}{dt}</span></div>
+<p>积分得<strong>冲量矩（角冲量）</strong>与角动量变化的关系：</p>
+<div class="equation"><span class="math display">\int_{t_1}^{t_2}M_z\,dt=J_z\omega_2-J_z\omega_1</span></div>
+<div class="fragment" data-fragment-index="0">
+<p>惯量可变时，若初、末状态各质元分别有共同角速度 <span class="math inline">\omega_1,\omega_2</span>，对同一固定轴仍有</p>
+<div class="equation"><span class="math display">\int_{t_1}^{t_2}M_z\,dt=J_2\omega_2-J_1\omega_1</span></div>
+</div>
+<div id="l03-p052b" class="legacy-anchor">
+
+</div>
+</div>
+</section>
+
+<section id="l03-p053a" class="title-slide slide level1 lecture-slide" data-section="momentum" data-source-page="53">
+<h1>课堂练习：桌面上旋转的细杆</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="active">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="question question-box">
+<p>水平桌面上有均匀细杆，质量 <span class="math inline">m</span>、长度 <span class="math inline">L</span>，滑动摩擦因数为 <span class="math inline">\mu</span>。假设支持力沿杆均匀分布，每段 <span class="math inline">dN=g\,dm</span>。杆以初始角速度 <span class="math inline">\omega_0</span> 绕过质心的竖直轴转动，经过多久停止？</p>
+</div>
+<p><img data-src="assets/source/image137.png" class="wide-figure"></p>
+</div>
+</section>
+
+<section id="l03-p053b" class="title-slide slide level1 flow-compact lecture-slide" data-section="momentum" data-source-page="53">
+<h1>细杆的摩擦力矩与停止时间</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="active">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns wide-text pair">
+<div class="column">
+<p>取正半杆的质元 <span class="math inline">dm=\lambda\,dx</span>。由题设 <span class="math inline">dN=g\,dm</span>，滑动摩擦力 <span class="math inline">df=\mu\,dN</span>：</p>
+<div class="equation"><span class="math display">dM=-\mu gx\,dm</span></div>
+<div class="equation"><span class="math display">M=-2\int_0^{L/2}\lambda\mu gx\,dx=-\frac14\mu mgL</span></div>
+<p>由角动量定理，<span class="math inline">J=mL^2/12</span>：</p>
+<div class="equation"><span class="math display">-\int_0^t\frac14\mu mgL\,dt=0-J\omega_0</span></div>
+<div class="equation"><span class="math display">t=\frac{\omega_0L}{3g\mu}</span></div>
+</div><div class="column">
+<p><img data-src="assets/source/image137.png" class="tall-figure"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p054" class="title-slide slide level1 lecture-slide" data-section="momentum" data-source-page="54,55">
+<h1>角动量守恒：惯量不变与惯量改变</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="active">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<p>由角动量定理：</p>
+<div class="equation"><span class="math display">\int_{t_1}^{t_2}M_z\,dt=J_2\omega_2-J_1\omega_1</span></div>
+<div class="result">
+<p>对同一固定轴，<strong>合外力矩的轴向分量为零</strong>时，轴向角动量守恒：</p>
+<div class="equation"><span class="math display">M_z=0\quad\Rightarrow\quad L_z=J\omega=\text{常量}</span></div>
+</div>
+<div class="fragment" data-fragment-index="0">
+<ul>
+<li>单个刚体的 <span class="math inline">J</span> 不变：<span class="math inline">\omega_2=\omega_1</span>。</li>
+<li>惯量改变、初末各自具有共同角速度：<span class="math inline">J_2\omega_2=J_1\omega_1</span>。收拢使 <span class="math inline">J</span> 减小、<span class="math inline">|\omega|</span> 增大；展开时相反。</li>
+</ul>
+</div>
+<div id="l03-p055" class="legacy-anchor">
+
+</div>
+</div>
+</section>
+
+<section id="l03-turntable-energy" class="title-slide slide level1 lecture-slide" data-section="momentum">
+<h1>转台的角动量与转动动能</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="active">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<p>空台惯量为 <span class="math inline">0.50\,\mathrm{kg\,m^2}</span>，两只配重各 <span class="math inline">0.50\,\mathrm{kg}</span>。从相同初态出发，一组缓慢收拢配重，另一组锁住配重，施加 <span class="math inline">3.0\,\mathrm{N\,m}</span> 的正向外力矩 <span class="math inline">1.0\,\mathrm s</span>。</p>
+<div class="equation"><span class="math display">J=J_0+2mr^2,\qquad L_z=J\omega,\qquad K_{\rm rot}=\frac{L_z^2}{2J}.</span></div>
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">转台状态</th>
+<th style="text-align: left;">半径（m）</th>
+<th style="text-align: left;"><span class="math inline">J</span>（kg·m²）</th>
+<th style="text-align: left;"><span class="math inline">L_z</span>（kg·m²/s）</th>
+<th style="text-align: left;"><span class="math inline">\omega</span>（rad/s）</th>
+<th style="text-align: left;"><span class="math inline">K_{\rm rot}</span>（J）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">共同初态</td>
+<td style="text-align: left;">1.0</td>
+<td style="text-align: left;">1.50</td>
+<td style="text-align: left;">3.00</td>
+<td style="text-align: left;">2.00</td>
+<td style="text-align: left;">3.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">径向收拢后</td>
+<td style="text-align: left;">0.5</td>
+<td style="text-align: left;">0.75</td>
+<td style="text-align: left;">3.00</td>
+<td style="text-align: left;">4.00</td>
+<td style="text-align: left;">6.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">施加外力矩后</td>
+<td style="text-align: left;">1.0</td>
+<td style="text-align: left;">1.50</td>
+<td style="text-align: left;">6.00</td>
+<td style="text-align: left;">4.00</td>
+<td style="text-align: left;">12.00</td>
+</tr>
+</tbody>
+</table>
+<div class="result">
+<p>径向拉力对轴的力矩为零，拉力做功 <span class="math inline">3.0\,\mathrm J</span>。另一组的外力矩做功 <span class="math inline">9.0\,\mathrm J</span>，角冲量 <span class="math inline">3.0\,\mathrm{N\,m\,s}</span> 使角动量增加。</p>
+</div>
+</div>
+</section>
+
+<section id="l03-turntable-lab" class="title-slide slide level1 lecture-slide" data-section="momentum">
+<h1>转台的角动量：径向收拢与外力矩</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="active">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="course-interactive" data-turntable="">
+
+</div>
+</div>
+</section>
+
+<section id="l03-p055-cm" class="title-slide slide level1 lecture-slide" data-section="momentum" data-source-page="55,56">
+<h1>质心移动时，怎样使用角动量定理？</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="active">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<p>取随质心移动的参考点，令 <span class="math inline">\vec\rho_i=\vec r_i-\vec r_C</span>。</p>
+<div class="columns pair">
+<div class="column">
+<p><strong>质心定义给出的关系</strong></p>
+<div class="equation"><span class="math display">\sum_i m_i\vec\rho_i=0,\qquad\vec P=m\vec v_C</span></div>
+<p><strong>对质心的角动量</strong>，<span class="math inline">\vec v_i</span> 为惯性系速度：</p>
+<div class="equation"><span class="math display">\vec L_C=\sum_i\vec\rho_i\times m_i\vec v_i</span></div>
+<p>也可用相对速度 <span class="math inline">\vec v_i-\vec v_C</span>；共同平移的贡献因 <span class="math inline">\sum_i m_i\vec\rho_i=0</span> 而抵消。</p>
+</div><div class="column">
+<p><strong>参考点运动项抵消</strong></p>
+<div class="equation"><span class="math display">\begin{aligned}\frac{d\vec L_C}{dt}&amp;=\vec M_{{\rm ext},C}-\vec v_C\times\vec P\\&amp;=\vec M_{{\rm ext},C}\end{aligned}</span></div>
+<p>由 <span class="math inline">\vec P=m\vec v_C</span>，附加项为零。</p>
+<p><strong>均匀重力对质心的总力矩</strong></p>
+<div class="equation"><span class="math display">\vec M_{g,C}=\left(\sum_i m_i\vec\rho_i\right)\times\vec g=0</span></div>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p056" class="title-slide slide level1 discussion-layout lecture-slide" data-section="momentum" data-source-page="56">
+<h1>角动量守恒的实际应用</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="active">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p><strong>翻腾</strong></p>
+<p><img data-src="assets/source/image139.png" class="tall-figure"></p>
+</div><div class="column">
+<p><strong>跳水</strong></p>
+<p><img data-src="assets/source/image210.png" class="tall-figure"></p>
+</div></div>
+<div class="fragment" data-fragment-index="0">
+<p>腾空时，均匀重力对质心无总力矩，忽略空气阻力矩，角动量 <span class="math inline">\vec L_C</span> 守恒。比较绕同一方向质心轴、各部分近似共同转动的展开与收拢状态：<span class="math inline">J_1\omega_1=J_2\omega_2</span>，收拢转快、展开转慢。</p>
+</div>
+</div>
+</section>
+
+<section id="l03-p057" class="title-slide slide level1 media-slide lecture-slide" data-section="momentum" data-source-page="57">
+<h1>角动量守恒：空间实验与花样滑冰</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="active">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<video id="space-spin" class="course-video" controls="" preload="metadata" poster="assets/source/image211.png"><source src="assets/source/media1.mp4" type="video/mp4"></video>
+
+<button class="media-action course-interactive" data-play-media="space-spin">播放实验并全屏</button>
+</div><div class="column">
+<p><img data-src="assets/source/image212.GIF" class="tall-figure"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p058" class="title-slide slide level1 lecture-slide" data-section="momentum" data-source-page="58">
+<h1>角动量守恒：直升机如何保持平衡？</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="active">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<p><img data-src="assets/source/image215.png" class="wide-figure"></p>
+<div class="fragment" data-fragment-index="0">
+<p>主旋翼受到发动机的驱动力矩，机身受到反向力矩。尾桨借助空气提供反向补偿力矩，使机身维持所需朝向。</p>
+</div>
+</div>
+</section>
+
+<section id="l03-p059" class="title-slide slide level1 media-slide lecture-slide" data-section="momentum" data-source-page="59">
+<h1>直升机平衡：视频演示</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="active">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<video id="helicopter-balance" class="course-video" controls="" preload="metadata" poster="assets/source/helicopter-balance-poster.png"><source src="assets/source/media2.mp4" type="video/mp4"></video>
+
+<button class="media-action course-interactive" data-play-media="helicopter-balance">播放视频并全屏</button>
+</div>
+</section>
+
+<section id="l03-p060" class="title-slide slide level1 media-slide lecture-slide" data-section="momentum" data-source-page="60">
+<h1>拓展：直升机如何飞行？</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="active">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<video id="helicopter-flight" class="course-video" controls="" preload="metadata" poster="assets/source/image219.png"><source src="assets/source/media3.mp4" type="video/mp4"></video>
+
+<button class="media-action course-interactive" data-play-media="helicopter-flight">播放视频并全屏</button>
+</div>
+</section>
+
+<section id="l03-p061a" class="title-slide slide level1 lecture-slide" data-section="momentum" data-source-page="61">
+<h1>课堂练习二：子弹穿过悬杆</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="active">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns wide-text pair">
+<div class="column">
+<div class="question question-box">
+<p>质量为 <span class="math inline">m</span> 的子弹以水平速度 <span class="math inline">v_0</span> 射入静止悬于顶端的均匀细棒下端，穿出后速度损失 <span class="math inline">3/4</span>。穿透时间极短，其间棒的位移可忽略。已知棒长 <span class="math inline">l</span>、质量 <span class="math inline">M</span>，求子弹穿出后棒的角速度 <span class="math inline">\omega</span>。</p>
+</div>
+</div><div class="column">
+<p><img data-src="assets/source/bullet-rod.svg" class="tall-figure"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p061b" class="title-slide slide level1 flow-compact lecture-slide" data-section="momentum" data-source-page="61">
+<h1>用冲量与冲量矩求解</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="active">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns wide-text pair">
+<div class="column">
+<p>以 <span class="math inline">f</span> 表示棒对子弹的阻力，有：</p>
+<div class="equation"><span class="math display">\int f\,dt=m(v-v_0)=-\frac34mv_0</span></div>
+<p>子弹对棒的反作用力大小 <span class="math inline">f'=|f|</span>，其对轴的冲量矩为：</p>
+<div class="equation"><span class="math display">\int f'l\,dt=l\int f'\,dt=J\omega,\qquad J=\frac13Ml^2</span></div>
+<div class="equation"><span class="math display">\omega=\frac{3mv_0l}{4J}=\frac{9mv_0}{4Ml}</span></div>
+</div><div class="column">
+<p><img data-src="assets/source/bullet-rod.svg" class="tall-figure"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p062" class="title-slide slide level1 lecture-slide" data-section="momentum" data-source-page="62">
+<h1>子弹和棒的总动量与总角动量</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="active">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns wide-text pair">
+<div class="column">
+<div class="question question-box">
+<p>子弹质量 <span class="math inline">m</span>，穿过长 <span class="math inline">l</span>、质量 <span class="math inline">M</span> 的均匀细悬杆后，速度由 <span class="math inline">v_0</span> 减为 <span class="math inline">v_0/4</span>。</p>
+<p>系统总动量守恒吗？为什么？对悬点的总角动量守恒吗？守恒方程如何写？</p>
+</div>
+<div class="fragment" data-fragment-index="0">
+<p>碰撞时轴的冲量不能忽略，<strong>总动量不守恒</strong>；对悬点的外力矩冲量可忽略，<strong>总角动量守恒</strong>。</p>
+<div class="equation"><span class="math display">mv_0l=J\omega+mvl</span></div>
+<div class="equation"><span class="math display">J=\frac13Ml^2,\quad v=\frac14v_0\quad\Rightarrow\quad\omega=\frac{9mv_0}{4Ml}</span></div>
+</div>
+</div><div class="column">
+<p><img data-src="assets/source/bullet-rod.svg" class="tall-figure"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p063a" class="title-slide slide level1 lecture-slide" data-section="momentum" data-source-page="63">
+<h1>课堂练习三：单摆与等长细杆弹性碰撞</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="active">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns wide-text pair">
+<div class="column">
+<div class="question question-box">
+<p>单摆与等长匀质直杆悬于同一点，杆和摆锤质量均为 <span class="math inline">m</span>，长度为 <span class="math inline">l</span>。直杆最初自然下垂。摆锤初始位置低于转轴，从最低点以上 <span class="math inline">0&lt;h_0&lt;l</span> 处静止释放，在铅垂位置与直杆弹性碰撞。</p>
+<p>求碰后直杆上摆至瞬时停止时，其下端上升的高度 <span class="math inline">h</span>。</p>
+</div>
+</div><div class="column">
+<p><img data-src="assets/source/pendulum-collision.svg" class="tall-figure"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p063b" class="title-slide slide level1 lecture-slide" data-section="momentum" data-source-page="63">
+<h1>碰撞前的速度与碰撞中的守恒条件</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="active">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns wide-text pair">
+<div class="column">
+<p>碰撞前，摆锤速度为：</p>
+<div class="equation"><span class="math display">v_0=\sqrt{2gh_0}</span></div>
+<ul>
+<li>相撞时，轴 <span class="math inline">A</span> 的作用力不能忽略，故<strong>系统动量不守恒</strong>。</li>
+<li>重力和轴作用力过轴，对轴力矩为零，故<strong>系统角动量守恒</strong>。</li>
+<li>碰撞为弹性碰撞，故碰撞过程中<strong>机械能守恒</strong>。</li>
+</ul>
+</div><div class="column">
+<p><img data-src="assets/source/pendulum-collision.svg" class="tall-figure"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p064a" class="title-slide slide level1 lecture-slide" data-section="momentum" data-source-page="64">
+<h1>弹性碰撞后的角速度与速度</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="active">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns wide-text pair">
+<div class="column">
+<p>取摆锤入射方向为正，碰后有向速度为 <span class="math inline">v'_x</span>，杆角速度为 <span class="math inline">\omega</span>。</p>
+<div class="equation"><span class="math display">ml(v_0-v'_x)=J\omega,\qquad J=\frac13ml^2</span></div>
+<div class="equation"><span class="math display">\frac12m(v_0^2-v_x'^2)=\frac12J\omega^2</span></div>
+<p>取有冲量交换、碰后分离的碰撞解，摆锤继续沿入射方向运动：</p>
+<div class="equation"><span class="math display">v'_x=\frac{v_0}{2},\qquad\omega=\frac{3v_0}{2l}</span></div>
+</div><div class="column">
+<p><img data-src="assets/source/pendulum-collision.svg" class="tall-figure"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p064b" class="title-slide slide level1 lecture-slide" data-section="momentum" data-source-page="64">
+<h1>碰撞后两物体分别上升的高度</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="active">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns wide-text pair">
+<div class="column">
+<p>在 <span class="math inline">0&lt;h_0&lt;l</span> 的低位释放条件下，两物体碰后上摆至瞬时停止。摆锤上升高度为：</p>
+<div class="equation"><span class="math display">h'=\frac{h_0}{4}</span></div>
+<p>杆的质心上升高度满足：</p>
+<div class="equation"><span class="math display">\frac12J\omega^2=mg\Delta h_C</span></div>
+<p>杆下端上升高度为：</p>
+<div class="equation"><span class="math display">h=2\Delta h_C=\frac{3h_0}{2}</span></div>
+</div><div class="column">
+<p><img data-src="assets/source/pendulum-after.svg" class="tall-figure"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p065a" class="title-slide slide level1 flow-compact lecture-slide" data-section="momentum" data-source-page="65">
+<h1>区分两类冲击摆：质点撞质点</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="active">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns wide-text pair">
+<div class="column">
+<p>子弹嵌入被撞物并黏结，碰后以<strong>共同速度</strong> <span class="math inline">v</span> 运动；碰撞时间极短。</p>
+<p>柔绳在最低点无切向力，碰撞期间水平外力冲量可忽略，<span class="math inline">p_x</span> 守恒：</p>
+<div class="equation"><span class="math display">mv_0=(m+M)v</span></div>
+<p>对悬点 <span class="math inline">O</span>，极短碰撞期间外力矩冲量可忽略，角动量守恒：</p>
+<div class="equation"><span class="math display">mv_0l=(m+M)vl</span></div>
+</div><div class="column">
+<p><img data-src="assets/source/pendulum-point.svg" class="tall-figure"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p065b" class="title-slide slide level1 flow-compact lecture-slide" data-section="momentum" data-source-page="65">
+<h1>区分两类冲击摆：质点撞定轴刚体</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="active">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns wide-text pair">
+<div class="column">
+<p>子弹嵌入均匀细杆的杆端并黏结，碰后以<strong>共同角速度</strong> <span class="math inline">\omega</span> 转动；碰撞时间极短。</p>
+<ul>
+<li>轴作用力冲量不能忽略，<strong>动量不守恒</strong>。</li>
+<li>对轴的外力矩冲量可忽略，<strong>角动量守恒</strong>。</li>
+</ul>
+<div class="equation"><span class="math display">mv_0l=\left(ml^2+\frac13Ml^2\right)\omega</span></div>
+<p>子弹碰后的线速度为 <span class="math inline">v=\omega l</span>。</p>
+</div><div class="column">
+<p><img data-src="assets/source/pendulum-rigid.svg" class="tall-figure"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p066a" class="title-slide slide level1 lecture-slide" data-section="momentum" data-source-page="66">
+<h1>课堂练习四：粘土落至圆盘边缘</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="active">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns wide-text pair">
+<div class="column">
+<div class="question question-box">
+<p>初始静止的均匀圆盘绕中心光滑水平轴转动。质量为 <span class="math inline">m</span> 的粘土块从静止下落至盘边并黏住，随后一起转动。已知半径 <span class="math inline">R</span>，圆盘质量 <span class="math inline">M=2m</span>，下落高度 <span class="math inline">h</span>，<span class="math inline">\theta=60^\circ</span>。碰撞很短，重力的角冲量可略。取盘面顺时针为转动正方向。</p>
+<p>（1）求碰撞后瞬间的角速度 <span class="math inline">\omega_0</span>。</p>
+<p>（2）当 <span class="math inline">P</span> 第一次转到 <span class="math inline">+x</span> 轴时，求角速度 <span class="math inline">\omega</span> 和角加速度 <span class="math inline">\beta</span>。</p>
+</div>
+</div><div class="column">
+<p><img data-src="assets/source/clay-disk.svg" class="tall-figure"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p066b" class="title-slide slide level1 flow-compact lecture-slide" data-section="momentum" data-source-page="66">
+<h1>粘土碰撞前后：角动量守恒</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="active">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns wide-text pair">
+<div class="column">
+<p>下落过程中：</p>
+<div class="equation"><span class="math display">mgh=\frac12mv^2,\qquad v=\sqrt{2gh}</span></div>
+<p>顺时针取正。重力角冲量可略。粘土竖直向下，轴到其动量作用线的力臂是 <span class="math inline">R\cos\theta</span>，故其轴向角动量为 <span class="math inline">mvR\cos\theta</span>：</p>
+<div class="equation"><span class="math display">mvR\cos\theta=J\omega_0</span></div>
+<div class="equation"><span class="math display">J=\frac12MR^2+mR^2=2mR^2</span></div>
+<div class="equation"><span class="math display">\omega_0=\frac{\sqrt{2gh}}{2R}\cos\theta</span></div>
+</div><div class="column">
+<p><img data-src="assets/source/clay-disk.svg"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p067a" class="title-slide slide level1 flow-compact lecture-slide" data-section="momentum" data-source-page="67">
+<h1>粘土转到水平位置：角速度与角加速度</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="active">转动的角动量定理</a><a href="#/l03-nav-precession" class="">刚体的进动</a></nav>
+<div class="s-body">
+<p>粘土、圆盘与地球系统只有重力做功，机械能守恒。取顺时针为正，<span class="math inline">P</span> 第一次转至 <span class="math inline">+x</span> 轴时 <span class="math inline">E_p=0</span>。</p>
+<div class="columns wide-text pair">
+<div class="column">
+<div class="equation"><span class="math display">mgR\sin\theta+\frac12J\omega_0^2=\frac12J\omega^2</span></div>
+<div class="equation"><span class="math display">\omega=\sqrt{\frac{gh}{2R^2}\cos^2\theta+\frac gR\sin\theta}</span></div>
+<p>当 <span class="math inline">\theta=60^\circ</span> 时：</p>
+<div class="equation"><span class="math display">\omega=\frac1{2R}\sqrt{\frac g2(h+4\sqrt3R)}</span></div>
+</div><div class="column">
+<p><img data-src="assets/source/clay-disk.svg" class="short-figure"></p>
+<div class="fragment" data-fragment-index="0">
+<p>转至水平位置时，<span class="math inline">J=2mR^2</span>，</p>
+<div class="equation"><span class="math display">\beta=\frac{mgR}{J}=\frac g{2R}</span></div>
+</div>
+</div></div>
+<div id="l03-p067b" class="legacy-anchor">
+
+</div>
+</div>
+</section>
+
+<section id="l03-nav-precession" class="title-slide slide level1 section-index lecture-slide" data-section="precession" data-source-page="68">
+<h1>刚体的进动</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="active">刚体的进动</a></nav>
+<div class="s-body">
+<div class="section-index-layout"><div class="section-index-title"><div class="section-index-cn">目录</div><div class="section-index-en">CONTENTS</div></div><nav class="section-index-list"><a class="section-entry " href="#/l03-nav-kinematics"><span class="section-number">01</span>刚体运动学</a><a class="section-entry " href="#/l03-nav-dynamics"><span class="section-number">02</span>转动定律</a><a class="section-entry " href="#/l03-nav-energy"><span class="section-number">03</span>转动的动能定理</a><a class="section-entry " href="#/l03-nav-momentum"><span class="section-number">04</span>转动的角动量定理</a><a class="section-entry is-current" href="#/l03-nav-precession"><span class="section-number">05</span>刚体的进动</a></nav></div>
+<div class="section-bridge">
+<p>角动量方向也会改变。外力矩怎样使高速旋转物体的自转轴运动？</p>
+</div>
+</div>
+</section>
+
+<section id="l03-p069" class="title-slide slide level1 lecture-slide" data-section="precession" data-source-page="69">
+<h1>为什么旋转的陀螺不容易倒？</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="active">刚体的进动</a></nav>
+<div class="s-body">
+<div class="picture-pair">
+<p><img data-src="assets/source/image231.png"></p>
+<p><img data-src="assets/source/image253.png"></p>
+</div>
+</div>
+</section>
+
+<section id="l03-p070" class="title-slide slide level1 lecture-slide" data-section="precession" data-source-page="70">
+<h1>旋进（进动）</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="active">刚体的进动</a></nav>
+<div class="s-body">
+<p><strong>进动</strong>：高速旋转的物体，其自转轴绕另一个轴转动的现象。</p>
+<p><img data-src="assets/source/image2.gif" class="wide-figure"></p>
+</div>
+</section>
+
+<section id="l03-p071a" class="title-slide slide level1 lecture-slide" data-section="precession" data-source-page="71">
+<h1>玩具陀螺的进动：角动量方向改变</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="active">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns wide-text pair">
+<div class="column">
+<p>取<strong>轴对称陀螺</strong>，自转轴经过固定支点 <span class="math inline">O</span> 和质心 <span class="math inline">C</span>。<span class="math inline">OC=d</span>，该轴惯量为 <span class="math inline">I</span>。</p>
+<p>高速自转、缓慢进动时，忽略进动对角动量的贡献；对称性使主要的自转角动量沿轴：</p>
+<div class="equation"><span class="math display">L_O\simeq I\omega</span></div>
+<p>重力矩垂直自转轴，近似垂直于 <span class="math inline">\vec L_O</span>：</p>
+<div class="equation"><span class="math display">\vec M_O=\overrightarrow{OC}\times m\vec g,\quad d\vec L_O=\vec M_O\,dt</span></div>
+<p>角动量主要改变方向，自转轴绕竖直方向进动。</p>
+</div><div class="column">
+<p><img data-src="assets/source/symmetric-top-model.svg" class="tall-figure"></p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p071b" class="title-slide slide level1 lecture-slide" data-section="precession" data-source-page="71">
+<h1>玩具陀螺的旋进角速度</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="active">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns wide-text pair">
+<div class="column">
+<p>对称陀螺自转很快，角动量 <span class="math inline">\vec L</span> 近似沿自转轴。考虑倾角 <span class="math inline">\theta\ne0</span> 不变的稳定进动。</p>
+<p>角动量端点转过 <span class="math inline">d\phi</span>，横向半径为 <span class="math inline">L\sin\theta</span>：</p>
+<div class="equation"><span class="math display">|d\vec L|=L\sin\theta\,|d\phi|=M\,dt</span></div>
+<div class="equation"><span class="math display">|\Omega_z|=\left|\frac{d\phi}{dt}\right|=\frac{M}{L\sin\theta}</span></div>
+<p>令 <span class="math inline">OC=d</span>，自转沿 <span class="math inline">OC</span> 为正，俯视逆时针进动为正。由 <span class="math inline">M=mgd\sin\theta</span> 和 <span class="math inline">L\simeq I|\omega_s|</span> 得</p>
+<div class="equation"><span class="math display">\Omega_z\simeq\frac{mgd}{I\omega_s}.</span></div>
+</div><div class="column">
+<p><img data-src="assets/source/precession.svg" class="short-figure"></p>
+<div class="result">
+<p>自转越快，进动越慢。保持初始姿态，反转自转，初始重力矩不变，进动方向反转。</p>
+</div>
+</div></div>
+</div>
+</section>
+
+<section id="l03-gyro-precession-lab" class="title-slide slide level1 gyro-angle-comparison lecture-slide" data-section="precession">
+<h1>陀螺自转加倍时的进动角</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="active">刚体的进动</a></nav>
+<div class="s-body">
+<p>同一陀螺从相同姿态出发。把自转速率加倍，在同样的 <span class="math inline">0.10\,\mathrm{s}</span> 内，轴绕竖直方向转过多大角度？</p>
+<p><img data-src="assets/diagrams/gyro-spin-angle.svg" class="gyro-angle-figure reader-figure-summary" alt="左图侧看同一陀螺，轴与竖直方向成30度。中、右图从正上方看，起始轴向均向右。0.10秒后，自转为每秒150弧度的轴逆时针转过18.7度，自转为每秒300弧度的轴转过9.4度。"></p>
+<div class="gyro-model">
+<p>高速自转、稳定进动。取 <span class="math inline">m=0.50\,\mathrm{kg}</span>、<span class="math inline">d=0.10\,\mathrm{m}</span>、<span class="math inline">I=0.001\,\mathrm{kg\,m^2}</span>、<span class="math inline">g=9.8\,\mathrm{m/s^2}</span>。</p>
+</div>
+<div class="result">
+<p>由 <span class="math inline">\Delta\phi\simeq\dfrac{mgd}{I\omega_s}\,\Delta t</span>，自转速率加倍，同一时间内的进动角减半（约 <span class="math inline">18.7^\circ</span> 到 <span class="math inline">9.4^\circ</span>）。</p>
+</div>
+</div>
+</section>
+
+<section id="l03-gyro-attitude-lab" class="title-slide slide level1 lecture-slide" data-section="precession">
+<h1>陀螺自转方向与稳定进动</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="active">刚体的进动</a></nav>
+<div class="s-body">
+<div class="course-interactive" data-gyro-attitude="">
+
+</div>
+</div>
+</section>
+
+<section id="l03-p072a" class="title-slide slide level1 lecture-slide" data-section="precession" data-source-page="72">
+<h1>地轴进动、岁差与古代观测</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="active">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p><strong>岁差</strong>：地球自转轴缓慢改变方向，约 26000 年绕行一周。</p>
+<p><img data-src="assets/source/image259.jpg" class="wide-figure"></p>
+</div><div class="column">
+<p><strong>我国古代对岁差的认识</strong></p>
+<ul>
+<li>东晋虞喜比较不同时代的星象记录，提出并计算岁差，估计每 50 年差 <span class="math inline">1^\circ</span>。</li>
+<li>南朝祖冲之在《大明历》中将岁差引入历法。</li>
+<li>观测年代之间的差别，揭示了肉眼在短时间内难以察觉的缓慢变化。</li>
+</ul>
+<div class="result">
+<p>太阳、月球等对地球赤道隆起部分的引力产生力矩，使地轴缓慢进动。</p>
+</div>
+</div></div>
+<div id="l03-p072b" class="legacy-anchor">
+
+</div>
+</div>
+</section>
+
+<section id="l03-p073" class="title-slide slide level1 lecture-slide" data-section="precession" data-source-page="73">
+<h1>刚体进动的应用</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="active">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p><strong>陀螺仪：自转轴的方向</strong></p>
+<p><img data-src="assets/source/gyroscope-cropped.gif" class="application-figure"></p>
+<div class="fragment" data-fragment-index="0">
+<p>高速自转时，角动量较大。外力矩较小时，自转轴方向改变较慢；受到前述玩具陀螺模型中的重力矩时，自转轴会进动。</p>
+</div>
+</div><div class="column">
+<p><strong>旋转子弹：飞行姿态</strong></p>
+<p><img data-src="assets/source/spinning-projectile.svg" class="application-figure"></p>
+<div class="fragment" data-fragment-index="0">
+<p>膛线使子弹绕长轴自转。气动力矩会改变角动量方向；较大的自转角动量有助于减缓姿态偏转。</p>
+</div>
+</div></div>
+<div class="fragment result" data-fragment-index="1">
+<p>相同横向外力矩在同一短时间内作用时，自转角动量越大，方向改变越小。</p>
+</div>
+</div>
+</section>
+
+<section id="l03-p074" class="title-slide slide level1 lecture-slide" data-section="precession" data-source-page="74">
+<h1>银河系为何成盘状结构？</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="active">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p><img data-src="assets/source/image262.jpg"></p>
+<p><strong>外部视角</strong>：UGC 12158，正面可见的棒旋星系。图像：ESA/Hubble &amp; NASA。</p>
+</div><div class="column">
+<p><img data-src="assets/source/image263.jpeg"></p>
+<p><strong>内部视角</strong>：从银河系内部看到的银河夜空。</p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p075a" class="title-slide slide level1 lecture-slide" data-section="precession" data-source-page="75">
+<h1>盘状气体结构：旋转与能量耗散</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="active">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns wide-text pair">
+<div class="column">
+<p><strong>气云有初始旋转</strong>：原始气云受周围物质的引力作用，获得初始角动量。</p>
+<p><strong>收缩使旋转加快</strong>：在外力矩较小的近似下，气云总角动量近似守恒。对绕轴运动的质元，</p>
+<div class="equation"><span class="math display">L_z=mr v_\varphi</span></div>
+<p>若该质元角动量近似不变，则 <span class="math inline">r</span> 减小，<span class="math inline">v_\varphi</span> 增大。碰撞可交换角动量，故这一局部条件须另作判断。</p>
+</div><div class="column">
+<p><img data-src="assets/source/galaxy-disk.svg" class="short-figure"></p>
+<p><strong>气体还会损失能量</strong>：碰撞和辐射使杂乱运动逐渐减弱；绕轴旋转保留下来，气体逐渐形成盘状分布。</p>
+</div></div>
+<div class="fragment result" data-fragment-index="0">
+<p>盘状结构的形成需要<strong>旋转与能量耗散共同作用</strong>。旋转限制径向收缩，沿轴向的运动可通过耗散逐渐减弱。</p>
+</div>
+<div id="l03-p075b" class="legacy-anchor">
+
+</div>
+<div id="l03-p075c" class="legacy-anchor">
+
+</div>
+</div>
+</section>
+
+<section id="l03-p076a" class="title-slide slide level1 flow-compact lecture-slide" data-section="precession" data-source-page="76">
+<h1>刚体力学小结：转动惯量与动力学</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="active">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p><strong>对固定轴的转动惯量</strong></p>
+<div class="equation"><span class="math display">J_z=\sum_i\Delta m_i r_i^2=\int r^2dm</span></div>
+<p><strong>平行轴定理</strong>：<span class="math inline">J_z=J_C+md^2</span>，其中 <span class="math inline">J_C</span> 对应过质心的平行轴。</p>
+<p><strong>定轴转动动能</strong></p>
+<div class="equation"><span class="math display">E_k=\frac12J_z\omega^2</span></div>
+<p><strong>力对轴的力矩</strong>：<span class="math inline">M_z=F_tr</span></p>
+</div><div class="column">
+<p><strong>刚体定轴转动定律</strong></p>
+<div class="equation"><span class="math display">M_z=J_z\frac{d\omega}{dt}=J_z\alpha</span></div>
+<p><strong>力矩的功</strong></p>
+<div class="equation"><span class="math display">dW=M_z\,d\theta,\quad W=\int_{\theta_1}^{\theta_2}M_z\,d\theta</span></div>
+<p><strong>刚体定轴转动的动能定理</strong></p>
+<div class="equation"><span class="math display">W=\frac12J_z\omega_2^2-\frac12J_z\omega_1^2</span></div>
+<div class="equation"><span class="math display">W=E_{k2}-E_{k1}</span></div>
+</div></div>
+</div>
+</section>
+
+<section id="l03-p077a" class="title-slide slide level1 lecture-slide" data-section="precession" data-source-page="77">
+<h1>刚体力学小结：角动量与角冲量</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="active">刚体的进动</a></nav>
+<div class="s-body">
+<p>以下各量均针对<strong>同一固定轴 <span class="math inline">z</span></strong>。</p>
+<p><strong>轴向角动量</strong>：<span class="math inline">L_z=J_z\omega</span>。</p>
+<p><strong>角动量定理</strong>：<span class="math inline">M_z\,dt=dL_z=d(J_z\omega)</span>。</p>
+<div class="equation"><span class="math display">\int_{t_0}^{t}M_z\,dt=L_z(t)-L_z(t_0)=J_z\omega-(J_z\omega)_0</span></div>
+<p>合外力矩的<strong>轴向冲量矩</strong>，等于轴向角动量的增量。</p>
+<p>合外力矩的轴向分量为零时，轴向角动量守恒：</p>
+<div class="equation"><span class="math display">M_z=0\quad\Rightarrow\quad L_z=\text{常量}</span></div>
+</div>
+</section>
+
+<section id="l03-p078a" class="title-slide slide level1 lecture-slide" data-section="precession" data-source-page="78">
+<h1>质点与定轴转动：动力学、冲量与守恒</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="active">刚体的进动</a></nav>
+<div class="s-body">
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>规律</th>
+<th>质点或质点系</th>
+<th>绕固定轴的刚体或物体系</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>动力学</td>
+<td><span class="math inline">\vec F=m\vec a</span></td>
+<td><span class="math inline">M_z=J_z\alpha</span>（<span class="math inline">J_z</span> 不变）</td>
+</tr>
+<tr class="even">
+<td>冲量</td>
+<td><span class="math inline">\int\vec F_{\rm ext}dt=\Delta\vec p</span></td>
+<td><span class="math inline">\int M_{{\rm ext},z}dt=\Delta L_z</span></td>
+</tr>
+<tr class="odd">
+<td>守恒条件</td>
+<td><span class="math inline">\sum\vec F_{\rm ext}=0</span></td>
+<td><span class="math inline">\sum M_{{\rm ext},z}=0</span></td>
+</tr>
+<tr class="even">
+<td>守恒量</td>
+<td><span class="math inline">\vec p=\sum_i m_i\vec v_i</span></td>
+<td><span class="math inline">L_z=\sum_iJ_i\omega_i</span></td>
+</tr>
+</tbody>
+</table>
+<div class="result">
+<p>先确定研究系统与参考轴，再判断外力或外力矩；守恒来自相应的外作用为零。</p>
+</div>
+<div id="l03-p078b" class="legacy-anchor">
+
+</div>
+</div>
+</section>
+
+<section id="l03-p078c" class="title-slide slide level1 lecture-slide" data-section="precession" data-source-page="78">
+<h1>质点和刚体运动规律对照：能量</h1>
+<nav class="s-nav"><span class="lecture-label">大学物理 / 03　刚体力学</span><a href="#/l03-nav-kinematics" class="">刚体运动学</a><a href="#/l03-nav-dynamics" class="">转动定律</a><a href="#/l03-nav-energy" class="">转动的动能定理</a><a href="#/l03-nav-momentum" class="">转动的角动量定理</a><a href="#/l03-nav-precession" class="active">刚体的进动</a></nav>
+<div class="s-body">
+<div class="columns pair">
+<div class="column">
+<p><strong>质点的动能定理</strong></p>
+<div class="equation"><span class="math display">W=\int\vec F\cdot d\vec r=\frac12mv_2^2-\frac12mv_1^2</span></div>
+<p><strong>刚体定轴转动的动能定理</strong></p>
+<div class="equation"><span class="math display">W=\int M\,d\theta=\frac12J\omega_2^2-\frac12J\omega_1^2</span></div>
+<p>计入系统内保守力对应的势能。</p>
+<div class="equation"><span class="math display">W_{\rm 外}+W_{\rm 非保守内力}=0\quad\Rightarrow\quad E_k+E_p=\text{常量}</span></div>
+</div><div class="column">
+<p><strong>同一细棒下摆，三种求解途径</strong></p>
+<p><img data-src="assets/source/falling-rod.svg" class="short-figure"></p>
+<ul>
+<li>转动定律求 <span class="math inline">\alpha</span>，再积分求 <span class="math inline">\omega</span>。</li>
+<li>力矩做功给出转动动能变化。</li>
+<li>质心下降，重力势能转化为转动动能。</li>
+</ul>
+<p>下一章研究弹簧和摆的往复运动。</p>
+</div></div>
+</div>
+</section>
+
+<section id="l03-closing" class="title-slide slide level1 closing-slide lecture-slide" data-section="none" data-source-page="79">
+<h1>一键三连</h1>
+<div class="s-body">
+<p><img data-src="assets/source/image266.gif" class="source-closing"></p>
+
+<div id="3ade8a4a-fb1d-4a6c-8409-ac45482d5fc9" class="hidden">
+
+</div>
+</div>
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="assets/branding/csu-logo.png" class="slide-logo"></p>
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="lecture03_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="lecture03_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="lecture03_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="lecture03_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="lecture03_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="lecture03_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="lecture03_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="lecture03_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="lecture03_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': false,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: true,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'grid',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0,
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "已复制");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "已复制");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    <script src="theme/media.js"></script>
+    <script src="theme/presentation-focus.js"></script>
+    <script src="theme/deck.js"></script>
+    <script src="theme/classroom.js"></script>
+    <script src="activities/turntable.js"></script>
+    <script src="activities/vendor/three-gyro.min.js"></script>
+    <script src="activities/gyro-attitude.js"></script>
+    
+
+</body></html>

@@ -1,0 +1,17 @@
+.reveal .beat-lab {box-sizing:border-box;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:10px;width:100%;height:534px;color:#213b4a;text-align:left;font:24px/1.32 'PingFang SC','Microsoft YaHei',sans-serif}
+.reveal .beat-lab * {box-sizing:border-box}
+.reveal .beat-lab .lab-task {margin:0;padding:9px 15px;background:#eef5fa;border-left:4px solid #1674a4;font-size:25px;line-height:1.35}
+.reveal .beat-lab .lab-panels {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;min-height:0}
+.reveal .beat-lab .lab-panel {display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-width:0;min-height:0;border:1px solid #c6d8e4;border-top:3px solid #1775a7;background:#fafcfd;padding:10px 12px 8px}
+.reveal .beat-lab .lab-panel h3 {margin:0;color:#125d88;font-family:inherit;font-weight:650;font-size:26px;line-height:1.25;letter-spacing:0}
+.reveal .beat-lab .lab-panel svg {width:100%;height:100%;max-width:none;max-height:none;display:block;overflow:visible}
+.reveal .beat-lab .lab-panel .lab-note {font-size:20px;margin:3px 0 0;color:#395364;line-height:1.35}
+.reveal .beat-lab .lab-controls,.reveal .beat-lab .lab-time {display:flex;gap:12px;align-items:center;min-height:44px;flex-wrap:nowrap;font-size:21px}
+.reveal .beat-lab .lab-time {padding:4px 10px;border-top:1px solid #b4cbd8}
+.reveal .beat-lab label {display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.reveal .beat-lab button,.reveal .beat-lab select {color:#185e85;background:white;border:1px solid #89acc1;border-radius:5px;font:inherit;line-height:1.25;padding:5px 12px;cursor:pointer}
+.reveal .beat-lab button:focus-visible,.reveal .beat-lab input:focus-visible,.reveal .beat-lab select:focus-visible {outline:3px solid #157aad;outline-offset:2px}
+.reveal .beat-lab input {accent-color:#1675a8}
+.reveal .beat-lab input[type=range] {flex:1;min-width:85px}
+.reveal .beat-lab input[type=checkbox] {width:20px;height:20px}
+.reveal .beat-lab output {color:#165e84;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:98px}
