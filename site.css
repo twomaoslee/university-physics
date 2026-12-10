@@ -16,3 +16,6 @@
   .video-entry summary { gap: 4px; }
 }
 .video-entry summary:hover { background: #e3edf6; color: var(--deep); }
+
+/* Keep the launch status visible above the course introduction. */
+.site-status{margin:24px 0 0;padding:18px 24px;border-left:4px solid var(--blue);background:var(--paper);color:var(--deep)}.site-status strong{display:block;font-size:1.05rem}.site-status p{margin:4px 0 0}.site-status+.intro{padding-top:32px}@media(max-width:650px){.site-status{margin-top:18px;padding:14px 16px}.site-status+.intro{padding-top:26px}}

@@ -4,18 +4,24 @@ from pathlib import Path
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from html import escape as e
-import hashlib,json,shutil,subprocess,re,tempfile
+import argparse,hashlib,json,shutil,subprocess,re,tempfile
 from slides import copy_deck, digest
 SITE=Path(__file__).resolve().parents[1];ROOT=SITE.parent;DIST=SITE/'dist'
 materials=json.loads((SITE/'materials.json').read_text())
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--home-only',action='store_true',help='Rebuild site chrome and homepage using the existing published material snapshot')
+args=parser.parse_args()
 DIST.mkdir(exist_ok=True)
 for name in ['site.css','site.js','reader.html','reader.css','reader.js']:shutil.copy2(SITE/name,DIST/name)
 shutil.copytree(SITE/'assets',DIST/'assets',dirs_exist_ok=True)
 (DIST/'pdf').mkdir(exist_ok=True)
 public=[];search=[];hashes={}
+if args.home_only:
+ public=json.loads((DIST/'materials.json').read_text())
+ hashes=json.loads((SITE/'material-state.json').read_text())['sha256']
 slide_stage=tempfile.TemporaryDirectory(prefix='b1-slides-', dir=SITE/'tmp' if (SITE/'tmp').exists() else SITE)
 slide_dir=Path(slide_stage.name)
-for m in materials:
+for m in ([] if args.home_only else materials):
  if m['kind']=='chapter':
   number=f'{m["number"]:02d}'
   assert m['status']=='published' and m['video_status']=='pending'
@@ -40,11 +46,13 @@ for m in materials:
  public.append(data);hashes[m['file']]=data['sha256']
  for n,page in enumerate(pages,1):search.append(dict(id=m['id'],page=n,text=re.sub(r'\s+',' ',page).strip()))
 slides=DIST/'slides'
-if slides.exists():shutil.rmtree(slides)
-shutil.copytree(slide_dir,slides)
+if not args.home_only:
+ if slides.exists():shutil.rmtree(slides)
+ shutil.copytree(slide_dir,slides)
 slide_stage.cleanup()
-(DIST/'materials.json').write_text(json.dumps(public,ensure_ascii=False,separators=(',',':')))
-(DIST/'search-index.json').write_text(json.dumps(search,ensure_ascii=False,separators=(',',':')))
+if not args.home_only:
+ (DIST/'materials.json').write_text(json.dumps(public,ensure_ascii=False,separators=(',',':')))
+ (DIST/'search-index.json').write_text(json.dumps(search,ensure_ascii=False,separators=(',',':')))
 chapters=[m for m in public if m['kind']=='chapter'];parts=[]
 for m in chapters:
  title='绪论' if m['number']==0 else f'第 {m["number"]} 章：{m["title"]}'
